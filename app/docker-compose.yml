@@ -1,0 +1,40 @@
+name: fridge-raid
+
+# TRD 8.2. 실행: app/ 에서 `docker compose up --build`
+# Ollama는 컨테이너가 아니라 Windows에 직접 설치한다 (TD-01).
+services:
+  frontend:
+    build: ./frontend
+    ports: ["3000:3000"]
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on: [backend]
+
+  backend:
+    build: ./backend
+    ports: ["8000:8000"]
+    env_file: .env
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes:
+      - ./backend/app:/app/app
+      - ./data/uploads:/app/uploads
+    depends_on:
+      db: { condition: service_healthy }
+
+  db:
+    image: postgres:16
+    env_file: .env
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

@@ -1,0 +1,27 @@
+# 비밀값·환경
+.env
+!.env.example
+
+# 업로드 사진·테스트 사진 (POL-IMG-03)
+app/data/
+stages/03-ai-validation/references/photos/
+
+# 모델 파일
+*.gguf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+.next/
+next-env.d.ts
+
+# OS·에디터
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

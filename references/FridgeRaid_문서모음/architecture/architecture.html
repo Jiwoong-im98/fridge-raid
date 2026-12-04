@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>냉장고 레시피 기술 아키텍처</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 엔지니어링 도면, 담백하고 정확하게
+   IDEA: 스위스 시간표처럼 단계가 번호로 걸린 기술 도판
+   PICTURE: 시스템 구성도, 요청 흐름, 양자화 실험기, VRAM 타임라인
+   COLOUR and TYPE: 흰 바탕, 검정, 시그널 레드(제약=6GB), 회색 하나 / Archivo 숫자 + Noto Sans KR
+   LAYOUT: 굵은 상단 선, 왼쪽 넓은 번호 열, 그림은 전체 폭 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#d9d9d9,#333);--soft:light-dark(#f3f3f3,#1a1a1a);--red:#e4002b;--red2:light-dark(#e4002b,#ff3b55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header.band{border-top:10px solid var(--ink)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 14px;font-weight:900;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:26px;line-height:1.2;margin:0 0 8px;font-weight:900;letter-spacing:-.01em}
+p{max-width:68ch;margin:0 0 12px}.lead{font-size:17px;color:var(--mute)}
+.sec{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;border-top:3px solid var(--ink);padding-top:22px}
+.num{font:800 72px/0.9 Archivo,sans-serif;font-stretch:112%;color:var(--red2)}
+nav.scroll{display:flex;gap:18px;flex-wrap:nowrap;overflow-x:auto;padding:8px 0;font-size:15px}nav a{color:var(--ink);flex:none}
+figure{margin:18px 0 0}figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+svg.d{width:100%;height:auto;display:block;color:var(--ink);font-family:"Noto Sans KR","Noto Sans CJK KR",sans-serif}
+.cap{background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:14px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{font-weight:700;border-bottom:2px solid var(--ink)}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ctl button{min-height:44px;padding:0 18px;font:700 16px "Noto Sans KR",sans-serif;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl button:focus-visible{outline:3px solid var(--red2);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:1px solid var(--line);margin-top:6px}
+.stats div{padding:12px 14px 10px 0}.stats b{display:block;font:800 32px/1.1 Archivo,sans-serif;font-stretch:112%;white-space:nowrap}.stats span{font-size:14px;color:var(--mute)}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.steps{counter-reset:s;padding:0;list-style:none;max-width:72ch}.steps li{counter-increment:s;padding:6px 0 6px 40px;position:relative}.steps li::before{content:counter(s);position:absolute;left:0;font:800 22px/1.2 Archivo,sans-serif;color:var(--red2)}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:700px){figure.cap{overflow-x:auto}svg.d{min-width:760px}.sec{grid-template-columns:1fr;gap:6px}.num{font-size:48px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band">
+<h1>사진 한 장이 레시피가 되기까지, 6GB 안에서</h1>
+<p class="lead">냉장고 레시피 PRD v0.2 기준 기술 아키텍처입니다. 화면·서버·DB는 Docker Compose로, AI는 Windows에 직접 설치한 Ollama로 돌립니다. 두 모델은 4비트로 양자화해서 RTX 3060 Laptop의 6GB VRAM에 하나씩 번갈아 올립니다.</p>
+<nav class="scroll" aria-label="섹션"><a href="#arch">시스템 구성</a><a href="#flow">요청 흐름</a><a href="#quant">양자화란</a><a href="#vram">VRAM 배치</a></nav>
+</header>
+
+<section class="band" id="arch"><div class="sec"><div class="num">1</div><div>
+<h2>시스템 구성: 컨테이너 3개와 호스트의 Ollama</h2>
+<p>브라우저는 Next.js 화면을 받고, 데이터는 FastAPI(API-01~06)로만 주고받습니다. FastAPI 컨테이너가 <code>host.docker.internal:11434</code>로 Windows의 Ollama를 부르고, Ollama가 GPU에 모델을 올립니다. 사진과 추론은 PC 밖으로 나가지 않습니다(NFR-01).</p>
+<figure class="cap" id="fig-arch">
+<svg class="d" viewBox="0 0 980 540" role="img" aria-label="브라우저, Docker Compose 안의 Next.js·FastAPI·PostgreSQL, Windows 호스트의 Ollama와 6GB GPU로 이루어진 시스템 구성도">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e4002b"/></marker></defs>
+<g font-size="13" fill="currentColor">
+<!-- browser -->
+<rect x="10" y="190" width="150" height="110" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="85" y="226" text-anchor="middle" font-weight="700" font-size="15">브라우저</text>
+<text x="85" y="248" text-anchor="middle">PC · 모바일</text><text x="85" y="268" text-anchor="middle" opacity=".7">사진 업로드·결과</text>
+<!-- host -->
+<rect x="190" y="14" width="780" height="516" fill="none" stroke="currentColor" stroke-width="3"/>
+<text x="206" y="40" font-weight="900" font-size="15">Windows 11 개발 PC</text><text x="206" y="58" opacity=".7">i7-11800H · RAM 16GB · 디스크 여유 259GB</text>
+<!-- compose -->
+<rect x="210" y="76" width="430" height="436" fill="none" stroke="currentColor" stroke-dasharray="6 5" stroke-width="1.5"/>
+<text x="224" y="98" font-weight="700">docker compose up (NFR-04)</text>
+<rect x="230" y="114" width="200" height="78" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-width="2"/>
+<text x="244" y="140" font-weight="700" font-size="15">frontend :3000</text><text x="244" y="160">Next.js · TypeScript</text><text x="244" y="178" opacity=".7">Tailwind · SCR-01~05</text>
+<rect x="230" y="232" width="390" height="150" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-width="2"/>
+<text x="244" y="258" font-weight="700" font-size="15">backend :8000  FastAPI</text>
+<g font-size="12"><rect x="244" y="270" width="176" height="46" fill="var(--bg)" stroke="currentColor"/><text x="254" y="289" font-weight="700">api/ 라우터</text><text x="254" y="306">analyze·recipes·health</text>
+<rect x="430" y="270" width="176" height="46" fill="var(--bg)" stroke="currentColor"/><text x="440" y="289" font-weight="700">이미지 처리</text><text x="440" y="306">검증·1280px 리사이즈</text>
+<rect x="244" y="324" width="176" height="46" fill="var(--bg)" stroke="currentColor"/><text x="254" y="343" font-weight="700">매칭 (코드)</text><text x="254" y="360">AI-02 정규화·POL-MATCH</text>
+<rect x="430" y="324" width="176" height="46" fill="var(--bg)" stroke="#e4002b" stroke-width="2"/><text x="440" y="343" font-weight="700">Ollama 클라이언트</text><text x="440" y="360">스키마 검증·재시도 1회</text></g>
+<rect x="230" y="420" width="200" height="74" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-width="2"/>
+<text x="244" y="446" font-weight="700" font-size="15">db :5432</text><text x="244" y="466">PostgreSQL</text><text x="244" y="484" opacity=".7">recipes·analyses 외</text>
+<g><ellipse cx="530" cy="430" rx="80" ry="10" fill="none" stroke="currentColor"/><path d="M450 430v52a80 10 0 0 0 160 0v-52" fill="none" stroke="currentColor"/>
+<text x="530" y="458" text-anchor="middle" font-weight="700">볼륨</text><text x="530" y="476" text-anchor="middle">pgdata · uploads/</text></g>
+<!-- ollama -->
+<rect x="680" y="76" width="270" height="236" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-width="2"/>
+<text x="696" y="102" font-weight="700" font-size="15">Ollama :11434</text><text x="696" y="120" opacity=".7">Windows 직접 설치 · /api/chat</text>
+<rect x="696" y="134" width="238" height="70" fill="var(--bg)" stroke="currentColor"/><text x="708" y="156" font-weight="700">qwen2.5vl:3b  Q4_K_M</text><text x="708" y="175">AI-01 재료 인식 · 약 3.2GB</text><text x="708" y="193" opacity=".7">temperature 0</text>
+<rect x="696" y="216" width="238" height="80" fill="var(--bg)" stroke="currentColor"/><text x="708" y="238" font-weight="700">7B급 텍스트  Q4_K_M</text><text x="708" y="257">AI-03 레시피 생성 · 약 4.7GB</text><text x="708" y="276" opacity=".7">모델 미정 D-01 · temp 0.7</text>
+<!-- gpu -->
+<rect x="680" y="356" width="270" height="156" fill="none" stroke="#e4002b" stroke-width="3"/>
+<text x="696" y="382" font-weight="900" font-size="15" fill="#e4002b">RTX 3060 Laptop · 6GB VRAM</text>
+<text x="696" y="402">한 번에 모델 1개만 (NFR-02)</text>
+<rect x="696" y="416" width="238" height="26" fill="none" stroke="currentColor"/><rect x="696" y="416" width="127" height="26" fill="currentColor" fill-opacity=".25"/><text x="704" y="434" font-size="12">인식 단계: 비전 모델</text>
+<rect x="696" y="452" width="238" height="26" fill="none" stroke="currentColor"/><rect x="696" y="452" width="198" height="26" fill="currentColor" fill-opacity=".25"/><text x="704" y="470" font-size="12">생성 단계: 텍스트 모델</text>
+<text x="696" y="500" font-size="12" opacity=".7">keep_alive로 교대 로드</text>
+<!-- arrows -->
+<line x1="160" y1="228" x2="228" y2="160" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/><text x="14" y="180" font-size="12">화면 HTTP</text>
+<line x1="160" y1="270" x2="228" y2="300" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/><text x="14" y="320" font-size="12">REST /api/*</text>
+<text x="14" y="336" font-size="12">사진 multipart</text>
+<line x1="330" y1="192" x2="330" y2="230" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ar)"/><text x="338" y="216" font-size="12">API_BASE_URL</text>
+<line x1="330" y1="382" x2="330" y2="418" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)" marker-start="url(#ar)"/><text x="338" y="405" font-size="12">SQLAlchemy</text>
+<line x1="530" y1="382" x2="530" y2="418" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/><text x="538" y="405" font-size="12">사진 저장</text>
+<path d="M606 347H658V180H678" fill="none" stroke="#e4002b" stroke-width="2" marker-end="url(#arr)"/>
+<text x="448" y="140" font-size="12" fill="#e4002b" font-weight="700">host.docker.internal:11434</text><text x="448" y="158" font-size="12" fill="#e4002b">base64 이미지</text><text x="448" y="176" font-size="12" fill="#e4002b">format = JSON 스키마</text>
+<line x1="815" y1="312" x2="815" y2="354" stroke="#e4002b" stroke-width="2" marker-end="url(#arr)"/><text x="824" y="338" font-size="12" fill="#e4002b">CUDA 로드</text>
+</g></svg>
+<figcaption>그림 1. 빨간 선이 이 시스템의 제약입니다. 컨테이너에서 호스트로 넘어가는 Ollama 호출, 그리고 6GB VRAM. 나머지는 일반 웹 3계층 구조입니다.</figcaption>
+</figure>
+</div></div></section>
+
+<section class="band" id="flow"><div class="sec"><div class="num">2</div><div>
+<h2>요청 흐름: 두 번의 API 호출 사이에 사람이 끼어든다</h2>
+<p>PRD 6.5의 8단계를 시간 순서로 그렸습니다. API-01이 재료 목록을 돌려주면 사용자가 SCR-03에서 고친 뒤에야 API-02가 추천을 시작합니다. 오른쪽 끝 글자는 그 순간의 <code>analyses.status</code>입니다.</p>
+<figure class="cap" id="fig-flow"><svg class="d" id="flowSvg" viewBox="0 0 980 700" role="img" aria-label="브라우저, FastAPI, PostgreSQL, Ollama 사이의 8단계 요청 흐름 시퀀스 다이어그램"></svg>
+<figcaption>그림 2. 점선 화살표는 조건부입니다. DB에서 표시 기준(D-03, 권장 50%)을 넘는 레시피가 3개 미만일 때만 텍스트 모델을 부릅니다(POL-GEN-01, AC-07).</figcaption></figure>
+</div></div></section>
+
+<section class="band" id="quant"><div class="sec"><div class="num">3</div><div>
+<h2>양자화: 숫자를 덜 정밀하게 적어서 모델을 작게 만든다</h2>
+<p>LLM은 수십억 개의 가중치(숫자)로 이루어져 있습니다. 원래는 숫자 하나를 16비트(FP16)로 저장하는데, 7B 모델이면 약 15GB라 6GB GPU에 들어가지 않습니다. 양자화는 이 숫자들을 4비트 같은 더 적은 칸에 맞춰 반올림하는 일입니다.</p>
+<ol class="steps">
+<li><b>묶기.</b> 가중치를 32개씩 한 블록으로 묶습니다.</li>
+<li><b>눈금 정하기.</b> 블록에서 절댓값이 가장 큰 값을 찾아 스케일 s를 정합니다. 4비트면 정수 칸이 -8부터 7까지 16개이므로 s = 최댓값 ÷ 7.</li>
+<li><b>반올림.</b> 각 가중치를 q = round(w ÷ s)로 바꿔 4비트 정수로 저장합니다. 블록마다 s 하나만 16비트로 따로 저장합니다.</li>
+<li><b>복원.</b> 추론할 때 w' = q × s로 되돌려 계산합니다. w'와 원래 w의 차이가 양자화 오차이고, 이것이 품질 손실의 원인입니다.</li>
+</ol>
+<p>아래에서 비트 수를 바꿔 보세요. 점(원래 값)이 가로 눈금선(저장 가능한 값)으로 끌려가고, 비트가 줄수록 눈금이 성겨져 오차가 커집니다.</p>
+<div class="ctl" role="group" aria-label="비트 수"><button data-b="16">16비트 FP16</button><button data-b="8">8비트 Q8</button><button data-b="4" aria-pressed="true">4비트 Q4</button><button data-b="2">2비트</button></div>
+<figure class="cap" id="fig-quant"><div class="fig"><svg id="qSvg" role="img" aria-label="가중치 16개가 선택한 비트 수의 눈금으로 반올림되는 모습"></svg></div>
+<div class="stats" id="qStats"></div>
+<figcaption>그림 3. 실제 Ollama의 Q4_K_M은 블록 안에 작은 블록을 두고 중요한 층은 6비트로 남기는 혼합 방식이라 가중치당 평균 약 4.8비트입니다. 원리는 위 그림과 같습니다.</figcaption></figure>
+<table class="stack"><thead><tr><th>모델</th><th>FP16</th><th>Q8_0</th><th>Q4_K_M (사용)</th><th>6GB에 올라가나</th></tr></thead><tbody>
+<tr><td>Qwen2.5-VL 3B (비전, AI-01)</td><td class="n">약 7.5GB</td><td class="n">약 4.4GB</td><td class="n">약 3.2GB</td><td>Q4는 여유 있음, Q8도 가능</td></tr>
+<tr><td>7B급 텍스트 (AI-03)</td><td class="n">약 15GB</td><td class="n">약 8.1GB</td><td class="n">약 4.7GB</td><td>Q4만 가능, 여유 1GB 안팎</td></tr>
+</tbody></table>
+<p class="note">크기는 Ollama 라이브러리 표기와 매개변수 수 기준 근사치입니다. 실제 사용량은 1주차에 nvidia-smi로 측정합니다(PRD 6.7).</p>
+</div></div></section>
+
+<section class="band" id="vram"><div class="sec"><div class="num">4</div><div>
+<h2>VRAM 배치: 두 모델을 동시에 올리면 6GB를 넘는다</h2>
+<p>비전 3.2GB와 텍스트 4.7GB를 합치면 가중치만 7.9GB입니다. 그래서 인식이 끝나면 비전 모델을 내리고(<code>keep_alive</code> 짧게) 텍스트 모델을 올립니다. 모델 교체에 몇 초가 들지만, 넘치면 Ollama가 일부 층을 CPU로 넘겨 훨씬 느려집니다.</p>
+<figure class="cap" id="fig-vram"><svg class="d" id="vSvg" viewBox="0 0 980 400" role="img" aria-label="단계별 VRAM 사용량. 동시 로드는 6GB를 넘고, 교대 로드는 6GB 안에 머문다"></svg>
+<figcaption>그림 4. 막대 하나가 한 시점의 VRAM입니다. KV 캐시와 작업 메모리, Windows 화면 예약분은 가정값입니다. 생성 단계는 여유가 0.3GB 정도라 num_ctx를 4096 이하로 유지해야 합니다.</figcaption></figure>
+</div></div></section>
+
+<script>{
+const NS='http://www.w3.org/2000/svg',esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* flow */
+const L=[['브라우저',90],['FastAPI',360],['PostgreSQL',620],['Ollama (GPU)',860]];
+const S=[
+[0,1,'1  POST /api/analyze  사진','API-01',''],
+[1,1,'2  검증·리사이즈·저장','FR-UPL-04',''],
+[1,2,'analyses 생성','','업로드완료'],
+[1,3,'3  AI-01 비전 호출 (재료 JSON 스키마)','','인식중'],
+[3,1,'재료 JSON · 위반 시 1회 재시도','',''],
+[1,2,'4  AI-02 정규화 (재료 사전·동의어)','','확인대기'],
+[1,0,'재료 목록 + analysis_id','',''],
+['gap','사용자 확인·수정  SCR-03  (재료 칩 추가·삭제·수정)'],
+[0,1,'5  POST /api/recipes/recommend  확정 재료','API-02','추천중'],
+[1,2,'6  후보 조회 → 일치율 정렬','POL-MATCH',''],
+[1,3,'7  3개 미만이면 AI-03 생성','POL-GEN','',1],
+[3,1,'레시피 JSON → 검증 후 recipes 저장','','',1],
+[1,2,'8  recommendations 저장','','추천완료'],
+[1,0,'추천 카드 (일치율·부족 재료·AI 배지)','SCR-04','']];
+let y=78,o='<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><g font-size="13" fill="currentColor">';
+L.forEach(([n,x])=>{o+=`<rect x="${x-70}" y="14" width="140" height="36" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="2"/><text x="${x}" y="37" text-anchor="middle" font-weight="700">${esc(n)}</text><line x1="${x}" y1="50" x2="${x}" y2="2000" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/>`});
+for(const s of S){
+ if(s[0]==='gap'){o+=`<rect x="20" y="${y-14}" width="940" height="40" fill="#e4002b" fill-opacity=".1" stroke="#e4002b"/><text x="490" y="${y+11}" text-anchor="middle" font-weight="700" fill="#e4002b">${esc(s[1])}</text>`;y+=60;continue}
+ const [a,b,t,id,st,dash]=s,x1=L[a][1],x2=L[b][1];
+ if(a===b){o+=`<path d="M${x1} ${y-6}h40v18h-36" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#fa)"/><text x="${x1+48}" y="${y+8}">${esc(t)}</text>`}
+ else{const r=x2<x1,lx=Math.min(x1,x2)+12,dx=r?6:-6;o+=`<line x1="${x1}" y1="${y}" x2="${x2+dx}" y2="${y}" stroke="${dash?'#e4002b':'currentColor'}" stroke-width="1.6" ${dash?'stroke-dasharray="6 4"':''} ${r?'opacity=".75"':''} marker-end="url(#fa)"/><text x="${lx}" y="${y-7}" ${dash?'fill="#e4002b"':''}>${esc(t)}</text>`}
+ if(id)o+=`<text x="${a===b?x1+48:Math.min(x1,x2)+12}" y="${y+(a===b?26:16)}" font-size="11" opacity=".6">${esc(id)}</text>`;
+ if(st)o+=`<text x="975" y="${y+4}" text-anchor="end" font-weight="900" fill="#e4002b" font-size="12">${esc(st)}</text>`;
+ y+=a===b?58:46}
+const fs=document.getElementById('flowSvg');fs.setAttribute('viewBox','0 0 980 '+(y-10));fs.innerHTML=o+'</g>';
+
+/* quant */
+const W=[0.82,-0.31,0.12,-0.67,0.45,0.05,-0.93,0.28,-0.14,0.71,-0.52,0.36,-0.08,0.59,-0.22,0.97];
+const qs=document.getElementById('qSvg'),st=document.getElementById('qStats');let bits=4;
+const quant=b=>{if(b>=16)return{v:W.slice(),lv:null,s:null};const m=Math.max(...W.map(Math.abs)),qm=2**(b-1)-1||1,s=m/qm;return{v:W.map(w=>Math.max(-qm-1,Math.min(qm,Math.round(w/s)))*s),s,qm}};
+const draw=()=>{const w=qs.clientWidth,h=qs.clientHeight,p=w<520?28:46,top=20,bot=h-30,Y=v=>top+(1-(v+1)/2)*(bot-top),X=i=>p+(i+.5)*(w-p*1.4)/16,r=quant(bits);let g='<g font-size="12" fill="currentColor">';
+ if(r.s){for(let k=-r.qm-1;k<=r.qm;k++){const v=k*r.s;if(v<-1.05||v>1.05)continue;g+=`<line x1="${p}" x2="${w-8}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity="${bits<=4?.35:.12}"/>`;if(bits<=4&&w>=520)g+=`<text x="${p-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" opacity=".6">${k}</text>`}}
+ g+=`<line x1="${p}" x2="${w-8}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor"/>`;
+ W.forEach((v,i)=>{const x=X(i);g+=`<line x1="${x}" x2="${x}" y1="${Y(v)}" y2="${Y(r.v[i])}" stroke="#e4002b" stroke-width="2"/><circle cx="${x}" cy="${Y(v)}" r="5" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><rect x="${x-5}" y="${Y(r.v[i])-2.5}" width="10" height="5" fill="#e4002b"/>`});
+ g+=`<text x="${p}" y="${h-8}" opacity=".7">원래 값 ○  →  저장되는 값 ▬  (가중치 16개, 범위 -1~1)</text></g>`;qs.innerHTML=g;
+ const err=W.reduce((a,v,i)=>a+Math.abs(v-r.v[i]),0)/W.length,bpw=bits>=16?16:bits+16/32,gb=n=>(n*bpw/8).toFixed(1);
+ st.innerHTML=[[`${bpw.toFixed(1)}비트`,'가중치 1개당 저장 크기 (스케일 포함)'],[`${err.toFixed(3)}`,'평균 오차 |w − w′|'],[`${gb(7.6)}GB`,'7B 모델이면 (이론값)'],[`${gb(3.8)}GB`,'3B 비전 모델이면 (이론값)']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')};
+const ro=new ResizeObserver(draw);ro.observe(qs);
+document.querySelectorAll('.ctl button').forEach(btn=>btn.addEventListener('click',()=>{bits=+btn.dataset.b;document.querySelectorAll('.ctl button').forEach(x=>x.setAttribute('aria-pressed',x===btn));draw()}));
+
+/* vram */
+const P=[['대기',[[.5,'Windows 예약']]],['동시 로드라면',[[.5,'Windows'],[3.2,'비전 3B'],[4.7,'텍스트 7B']],1],['① 재료 인식',[[.5,'Windows'],[3.2,'비전 3B 가중치'],[.8,'이미지 토큰·작업']]],['교체 중',[[.5,'Windows'],[0,'']],0,'unload → load'],['④ 레시피 생성',[[.5,'Windows'],[4.7,'텍스트 7B 가중치'],[.5,'KV 4096·작업']]],['결과 후',[[.5,'Windows']]]];
+let v='<g font-size="12" fill="currentColor">';const top=30,bot=340,cap=9,Yv=g=>bot-g/cap*(bot-top),bw=110,gap=(900-6*bw)/5;
+for(let g=0;g<=9;g+=1.5)v+=`<line x1="60" x2="970" y1="${Yv(g)}" y2="${Yv(g)}" stroke="currentColor" stroke-opacity=".12"/><text x="52" y="${Yv(g)+4}" text-anchor="end" opacity=".7">${g}GB</text>`;
+v+=`<line x1="60" x2="970" y1="${Yv(6)}" y2="${Yv(6)}" stroke="#e4002b" stroke-width="2.5"/><text x="968" y="${Yv(6)-8}" text-anchor="end" font-weight="900" fill="#e4002b">6GB 한도</text>`;
+P.forEach(([n,segs,over,note],i)=>{const x=70+i*(bw+gap);let acc=0;segs.forEach(([g,l],k)=>{if(!g)return;const y1=Yv(acc+g),hh=Yv(acc)-y1;v+=`<rect x="${x}" y="${y1}" width="${bw}" height="${hh}" fill="${over&&acc+g>6?'#e4002b':'currentColor'}" fill-opacity="${k===0?.15:k===1?.45:.28}" stroke="var(--bg)"/>`;if(hh>18)v+=`<text x="${x+bw/2}" y="${y1+hh/2+4}" text-anchor="middle" font-size="11">${esc(l)}</text>`;acc+=g});
+ const ty=Math.abs(Yv(acc)-8-Yv(6))<16?Yv(acc)+18:Yv(acc)-8;v+=`<text x="${x+bw/2}" y="${ty}" text-anchor="middle" font-weight="900" ${over?'fill="#e4002b"':''}>${acc.toFixed(1)}GB${over?' 초과':''}</text><text x="${x+bw/2}" y="${bot+22}" text-anchor="middle" font-weight="700">${esc(n)}</text>`;if(note)v+=`<text x="${x+bw/2}" y="${Yv(3)}" text-anchor="middle" opacity=".7">${esc(note)}</text>`});
+document.getElementById('vSvg').innerHTML=v+'</g>';
+}</script>
+</body></html>

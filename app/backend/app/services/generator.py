@@ -60,14 +60,15 @@ def reject_reason(recipe: GeneratedRecipe) -> str | None:
 
 
 async def generate(
-    llm: OllamaClient, settings: Settings, *, ingredients: list[str], filters: Filters, count: int, budget: Budget
+    llm: OllamaClient, settings: Settings, *, ingredients: list[str], filters: Filters, count: int, budget: Budget,
+    avoid_titles: list[str] = (),
 ) -> Generation:
     gen = Generation(requested=count, model_version=settings.text_model, prompt_version=settings.generate_prompt)
     if count <= 0:
         return gen
     template = prompts.load(settings.generate_prompt)
     options = {"temperature": 0.7, "num_ctx": settings.ollama_num_ctx}
-    titles: set[str] = set()
+    titles: set[str] = {key(t) for t in avoid_titles}  # DB 결과와 같은 제목은 버린다
 
     while gen.shortfall and gen.calls < MAX_CALLS:
         need = gen.shortfall

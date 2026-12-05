@@ -61,7 +61,9 @@ class RecommendResponse(BaseModel):
     status: str
     recommendations: list[RecommendationOut]
     generated_count: int
-    shortfall: int = Field(0, description="요청한 생성 개수보다 부족한 수 (decisions #7)")
+    db_count: int = Field(0, description="DB(seed·검수된 AI) 매칭 결과 수 (POL-GEN-01)")
+    shortfall: int = Field(0, description="목표 3개보다 부족한 수 (decisions #7)")
+    generation_error: str | None = Field(None, description="DB 결과가 있어 그대로 돌려줬지만 AI 생성은 실패한 경우의 오류 코드")
     empty_reason: Literal["no_match"] | None = Field(None, description="ERR-08: 추천 0건 (decisions #3)")
     elapsed_ms: int
 

@@ -48,7 +48,9 @@ export type RecommendResponse = {
   status: string;
   recommendations: Recommendation[];
   generated_count: number;
+  db_count?: number;
   shortfall: number;
+  generation_error?: string | null;
   empty_reason: "no_match" | null;
   elapsed_ms: number;
 };

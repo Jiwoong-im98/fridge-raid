@@ -93,3 +93,13 @@ def recipe(title="계란 볶음", ingredients=(("계란", "2개"), ("대파", "1
         "difficulty": "쉬움",
         "servings": 2,
     }
+
+
+@pytest.fixture
+def seeded(session_factory):
+    """실제 seed 파일(app/db/seed)을 SQLite 에 넣는다."""
+    from app.services import seed
+
+    with session_factory() as db:
+        added = seed.load(db, seed.seed_dir())
+    return added

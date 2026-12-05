@@ -1,8 +1,8 @@
-# 냉장고 레시피 기술 요구사항 정의서 (TRD) v0.1.2
+# 냉장고 레시피 기술 요구사항 정의서 (TRD) v0.1.3
 
 > 시스템 아키텍처 · 로컬 AI 런타임(양자화) · API · 데이터 · 운영
 >
-> 원본: `references/` 의 docx를 md로 변환. 01-planning 결정(`decisions.md` #1~8)과 03-ai-validation 1차 측정을 반영한 v0.1.2.
+> 원본: `references/` 의 docx를 md로 변환. 01-planning 결정(`decisions.md` #1~8)과 03-ai-validation 1차 측정, 06-db-matching 결정을 반영한 v0.1.3.
 
 ## 0. 문서 관리
 
@@ -25,6 +25,7 @@ PRD의 ID(G, FR, POL, AI, NFR, API, SCR, AC, D)는 그대로 쓰고, 이 문서�
 
 | 버전 | 일자 | 변경 내용 |
 |---|---|---|
+| v0.1.3 | 2026-12-05 | 06-db-matching 반영: D-02·03·04 확정, 재료 비교 규칙(사전 ID → 뒷부분·낱말 일치), 후보 조회는 seed+검수된 AI 레시피 전체를 읽어 계산(50개 규모), 생성 실패 시 DB 결과 반환, 변경 기록 러너(`app/migrations.py`) |
 | v0.1.2 | 2026-12-04 | 03-ai-validation 1차 측정 반영: 3.2·3.3·4.2 실측값, D-01 텍스트 모델 확정(exaone3.5:7.8b), Ollama 서버 설정(Flash Attention·KV 캐시 q8_0), 영어 인식 → 영한 변환 → 대응표 밖 이름 미등록 처리(D-06 확정) |
 | v0.1.1 | 2026-12-04 | md 변환. 01-planning 결정 반영: LLM 시간 예산(#1), 필수 재료 0개 제외(#2), ERR-08 정상 완료(#3), VRAM 표기(#4), `app/` 구조(#5), 생성 개수 검증(#7) |
 | v0.1 | 2026-12-04 | 최초 작성. PRD v0.2 기준. 양자화(Q4) 모델 교대 로드 방식 확정 반영 |
@@ -229,7 +230,7 @@ Q4_K_M 크기는 Ollama 라이브러리 표기, FP16·Q8_0은 매개변수 수 �
 | 테이블 | 컬럼 | 비고 |
 |---|---|---|
 | ingredients | id PK, name UNIQUE, aliases TEXT[], category, is_basic_seasoning BOOL | 재료 사전. aliases에 GIN 인덱스 (POL-MATCH-02) |
-| recipes | id PK, title, description, cook_time_min INT, difficulty (쉬움\|보통\|어려움), servings INT, steps JSONB, source (seed\|ai), model_version, prompt_version, reviewed BOOL, created_at | source=ai는 reviewed=false로 저장 (D-04) |
+| recipes | id PK, title, description, cook_time_min INT, difficulty (쉬움\|보통\|어려움), servings INT, steps JSONB, source (seed\|ai), model_version, prompt_version, reviewed BOOL, created_at | source=ai는 reviewed=false로 저장, reviewed=true만 재사용 (D-04 확정) |
 | recipe_ingredients | recipe_id FK, ingredient_id FK NULL, raw_name, amount, is_optional BOOL | PK(recipe_id, raw_name). 미등록 재료는 ingredient_id NULL |
 | analyses | id UUID PK, image_path, status, detected_json JSONB, confirmed_json JSONB, basic_seasoning_on, model_version, prompt_version, timings JSONB, error_code, failed_step, created_at | PRD 3.4 상태 |
 | recommendations | analysis_id FK, recipe_id FK, rank, match_rate NUMERIC(4,3), missing_ingredients JSONB | PK(analysis_id, rank) |
@@ -239,9 +240,11 @@ Q4_K_M 크기는 Ollama 라이브러리 표기, FP16·Q8_0은 매개변수 수 �
 
 - 확정 재료 이름을 ingredients.name 또는 aliases와 비교해 ID 집합 H로 바꾼다 (AI-02). 영어 이름은 영한 대응표로 먼저 바꾼다.
 - 기본 양념 토글이 켜져 있으면 is_basic_seasoning인 재료를 모두 보유로 본다.
-- SQL로 H의 재료를 하나 이상 포함한 레시피 후보를 가져온다 (source=ai는 D-04 결정 전까지 reviewed=true만).
+- 후보는 source=seed 또는 reviewed=true인 레시피다 (D-04 확정). 레시피가 적은 동안(seed 50개)은 모두 읽어 계산하고, 수천 개가 되면 아래 SQL로 H의 재료를 포함한 레시피만 가져온다.
+- 사전에 없는 이름은 공백 무시 일치, 뒷부분 일치(표고버섯 ↔ 버섯), 띄어 쓴 낱말 일치(다진 마늘 ↔ 마늘)로 비교한다. 앞부분만 같으면 다른 재료다(오이 ↔ 오이피클).
+- AI 생성이 실패해도 DB 결과가 있으면 그 결과로 응답하고 `generation_error`, `shortfall`을 담는다.
 - 레시피별 필수 재료 R(선택 재료 제외, 토글이 켜져 있으면 기본 양념 제외)에 대해 일치율 = |R ∩ H| ÷ |R|, 부족 재료 = R − H. |R| = 0인 레시피는 후보에서 제외한다 (#2).
-- 일치율 ≥ 표시 기준(D-03, 기본 0.5)만 남기고, 일치율 내림차순 → 부족 재료 수 오름차순 → 조리 시간 오름차순으로 정렬해 최대 10개 (POL-MATCH-03·05).
+- 일치율 ≥ 표시 기준(D-03 확정, 0.5)만 남기고, 일치율 내림차순 → 부족 재료 수 오름차순 → 조리 시간 오름차순으로 정렬해 최대 10개 (POL-MATCH-03·05).
 - 결과가 3개 미만이면 3 − n개를 AI-03으로 생성한다 (POL-GEN-01). 생성 레시피도 같은 방식으로 일치율·부족 재료를 계산해 목록 끝에 붙인다.
 ```sql
 -- 후보 조회 (예시)
@@ -254,7 +257,7 @@ GROUP BY r.id;
 
 ### 6.3 seed 데이터
 
-db/seed/에 ingredients.csv(재료 사전, 동의어 포함)와 recipes.json(한식 위주 50개로 시작, D-02)을 두고, backend 시작 시 테이블이 비어 있으면 적재한다. 출처와 라이선스는 seed 파일 머리에 기록한다 (PRD 8.3).
+db/seed/에 ingredients.csv(재료 사전, 동의어 포함)와 recipes.json(직접 작성한 한식 가정식 50개, D-02 확정)을 두고, backend 시작 시 테이블이 비어 있으면 적재한다. 출처와 라이선스는 seed 파일 머리에 기록한다 (PRD 8.3).
 
 ## 7. AI 연동 상세
 

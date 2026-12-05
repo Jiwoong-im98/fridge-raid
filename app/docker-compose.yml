@@ -22,6 +22,7 @@ services:
     volumes:
       - ./backend/app:/app/app
       - ./data/uploads:/app/uploads
+      - ./db/seed:/app/seed:ro
     depends_on:
       db: { condition: service_healthy }
 

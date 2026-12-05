@@ -177,3 +177,61 @@ def test_ingredient_autocomplete(client, session_factory):
     assert names == ["파프리카", "대파"]  # 이름 일치가 먼저, 그다음 aliases 일치
     assert client.get("/api/ingredients", params={"q": "피"}).json()[0]["name"] == "파프리카"
     assert client.get("/api/ingredients", params={"q": ""}).status_code == 422
+
+
+# --- 06: DB 우선 추천 (POL-GEN-01, AC-06·07) ---
+
+def test_db_three_or_more_skips_llm(client, llm, session_factory, seeded, caplog):
+    """AC-07: DB 결과가 3개 이상이면 LLM 을 부르지 않는다 (로그로 확인)"""
+    caplog.set_level("INFO", logger="app.api.recipes")
+    aid = new_analysis(session_factory)
+    body = recommend(client, aid, ["계란", "대파"]).json()
+    assert llm.calls == []
+    assert "LLM 생성 생략" in caplog.text
+    assert body["db_count"] == len(body["recommendations"]) == 10  # POL-MATCH-05 최대 10개
+    assert body["generated_count"] == 0 and body["shortfall"] == 0
+    assert {r["source"] for r in body["recommendations"]} == {"seed"}
+    rates = [r["match_rate"] for r in body["recommendations"]]
+    assert rates == sorted(rates, reverse=True) and min(rates) >= 0.5
+
+
+def test_db_two_generates_only_one(client, llm, session_factory, seeded):
+    """AC-06: DB 2개 → 1개만 생성해 3개. 생성 레시피는 목록 끝에 붙는다"""
+    aid = new_analysis(session_factory)
+    llm.push({"recipes": [recipe("미역 소고기 볶음", (("미역", "10g"), ("소고기", "100g"), ("간장", "1큰술")))]})
+    body = recommend(client, aid, ["미역", "소고기"]).json()
+    assert len(llm.calls) == 1
+    assert "1" in llm.calls[0]["prompt"]
+    assert (body["db_count"], body["generated_count"], body["shortfall"]) == (2, 1, 0)
+    assert [r["source"] for r in body["recommendations"]] == ["seed", "seed", "ai"]
+    assert [r["title"] for r in body["recommendations"]][:2] == ["소고기미역국", "소고기장조림"]
+
+
+def test_generation_failure_still_returns_db_results(client, llm, session_factory, seeded):
+    aid = new_analysis(session_factory)
+    llm.push(AppError("ERR-04", "recommend"))
+    res = recommend(client, aid, ["미역", "소고기"])
+    assert res.status_code == 200
+    body = res.json()
+    assert body["generation_error"] == "ERR-04"
+    assert (body["db_count"], body["shortfall"]) == (2, 1)
+    assert client.get(f"/api/analyses/{aid}").json()["status"] == "completed"
+
+
+def test_generated_title_same_as_db_is_dropped(client, llm, session_factory, seeded):
+    aid = new_analysis(session_factory)
+    llm.push({"recipes": [recipe("소고기미역국", (("미역", "10g"), ("소고기", "100g")))]},
+             {"recipes": [recipe("미역 소고기 볶음", (("미역", "10g"), ("소고기", "100g")))]})
+    body = recommend(client, aid, ["미역", "소고기"]).json()
+    assert [r["title"] for r in body["recommendations"]] == ["소고기미역국", "소고기장조림", "미역 소고기 볶음"]
+
+
+def test_seed_recipe_detail_marks_seasoning_from_dictionary(client, llm, session_factory, seeded):
+    aid = new_analysis(session_factory)
+    first = recommend(client, aid, ["계란", "대파"]).json()["recommendations"]
+    rid = next(r["recipe_id"] for r in first if r["title"] == "계란찜")
+    detail = client.get(f"/api/recipes/{rid}", params={"analysis_id": aid}).json()
+    rows = {i["name"]: (i["is_basic_seasoning"], i["owned"], i["is_optional"]) for i in detail["ingredients"]}
+    assert rows["물"] == (True, True, False)
+    assert rows["참기름"] == (True, True, True)
+    assert rows["계란"] == (False, True, False)

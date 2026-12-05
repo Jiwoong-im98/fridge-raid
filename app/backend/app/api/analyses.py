@@ -9,6 +9,7 @@ from app.db import get_db
 from app.errors import ERRORS, AppError
 from app.models import Analysis
 from app.schemas.api import AnalysisDetail
+from app.services.matcher import Match
 from app.services.recommender import to_out
 
 router = APIRouter()
@@ -24,6 +25,6 @@ def analysis_detail(analysis_id: uuid.UUID, db: Session = Depends(get_db)) -> An
         error = {"code": a.error_code, "message": ERRORS.get(a.error_code, (0, ""))[1], "step": a.failed_step}
     return AnalysisDetail(
         id=a.id, status=a.status, detected=a.detected_json, confirmed=a.confirmed_json, timings=a.timings or {},
-        recommendations=[to_out(r.recipe, r.rank, r.match_rate, r.missing_ingredients) for r in a.recommendations],
+        recommendations=[to_out(Match(r.recipe, float(r.match_rate), r.missing_ingredients), r.rank) for r in a.recommendations],
         error=error,
     )

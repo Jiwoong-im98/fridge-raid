@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     recognize_prompt: str = "recognize_v3"
     generate_prompt: str = "generate_v1"
 
+    seed_dir: str = ""  # 비우면 /app/seed → 저장소 app/db/seed 순서로 찾는다 (TRD 6.3)
+    min_match_rate: float = 0.5  # D-03 표시 최소 일치율 (POL-MATCH-04)
+    max_results: int = 10  # POL-MATCH-05
     upload_dir: str = "uploads"  # 컨테이너에서는 /app/uploads (docker-compose 볼륨)
 
     max_upload_mb: int = 10

@@ -64,8 +64,10 @@ export default function ResultsScreen({ params }: { params: Promise<{ id: string
               ))}
             </ol>
             {result.shortfall > 0 ? (
-              <p className="text-sm text-zinc-600">
-                레시피를 {recs.length}개만 찾았어요. 재료를 더 추가하면 더 많이 추천받을 수 있어요.
+              <p role="status" className="text-sm text-zinc-600">
+                {result.generation_error
+                  ? `AI 레시피 생성에 실패해서 저장된 레시피 ${recs.length}개만 보여 드려요. 잠시 뒤 '재료 다시 고르기'에서 다시 추천받을 수 있어요.`
+                  : `레시피를 ${recs.length}개만 찾았어요. 재료를 더 추가하면 더 많이 추천받을 수 있어요.`}
               </p>
             ) : null}
             {recs.some((r) => r.source === "ai") ? <AiNotice /> : null}

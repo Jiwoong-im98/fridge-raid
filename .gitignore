@@ -5,6 +5,7 @@
 # 업로드 사진·테스트 사진 (POL-IMG-03)
 app/data/
 stages/03-ai-validation/references/photos/
+app/backend/uploads/
 
 # 모델 파일
 *.gguf

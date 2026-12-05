@@ -1,0 +1,112 @@
+"""AI-03 레시피 생성 (PRD 5.2·5.5, TRD 7.3, decisions #1·#2·#7)."""
+
+import logging
+from dataclasses import dataclass, field
+
+from pydantic import ValidationError
+
+from app.config import Settings
+from app.errors import AppError
+from app.schemas.api import Filters
+from app.schemas.llm import GeneratedRecipe, GeneratedRecipes
+from app.services import prompts
+from app.services.budget import Budget
+from app.services.normalizer import key, same_ingredient
+from app.services.ollama_client import OllamaClient
+
+log = logging.getLogger(__name__)
+SCHEMA = GeneratedRecipes.model_json_schema()
+MAX_CALLS = 2  # 첫 요청 + (스키마 위반 재시도 또는 부족분 재요청) 1회
+MIN_STEPS, MAX_STEPS = 3, 15  # PRD 5.5: 2개 이하 또는 15개 초과는 비정상
+
+
+@dataclass
+class Generation:
+    recipes: list[GeneratedRecipe] = field(default_factory=list)
+    requested: int = 0
+    calls: int = 0
+    schema_failures: int = 0
+    rejected: list[str] = field(default_factory=list)  # 버린 레시피와 이유 (로그·api-notes 용)
+    llm_ms: int = 0
+    model_version: str = ""
+    prompt_version: str = ""
+
+    @property
+    def shortfall(self) -> int:
+        return max(0, self.requested - len(self.recipes))
+
+
+def describe_filters(f: Filters) -> str:
+    parts = []
+    if f.max_time:
+        parts.append(f"조리 시간 {f.max_time}분 이내")
+    if f.difficulty:
+        parts.append(f"난이도 {f.difficulty}")
+    if f.servings:
+        parts.append(f"{f.servings}인분")
+    return ", ".join(parts) if parts else "없음"
+
+
+def is_seasoning(name: str) -> bool:
+    return any(same_ingredient(name, s) for s in prompts.BASIC_SEASONINGS)
+
+
+def reject_reason(recipe: GeneratedRecipe) -> str | None:
+    if not MIN_STEPS <= len(recipe.steps) <= MAX_STEPS:
+        return f"단계 수 {len(recipe.steps)}"
+    if not any(not is_seasoning(i.name) for i in recipe.ingredients):
+        return "기본 양념 외 재료 0개 (#2)"
+    return None
+
+
+async def generate(
+    llm: OllamaClient, settings: Settings, *, ingredients: list[str], filters: Filters, count: int, budget: Budget
+) -> Generation:
+    gen = Generation(requested=count, model_version=settings.text_model, prompt_version=settings.generate_prompt)
+    if count <= 0:
+        return gen
+    template = prompts.load(settings.generate_prompt)
+    options = {"temperature": 0.7, "num_ctx": settings.ollama_num_ctx}
+    titles: set[str] = set()
+
+    while gen.shortfall and gen.calls < MAX_CALLS:
+        need = gen.shortfall
+        prompt = template.format(
+            count=need,
+            ingredients=", ".join(ingredients),
+            seasonings=", ".join(prompts.BASIC_SEASONINGS),
+            filters=describe_filters(filters),
+        )
+        gen.calls += 1
+        try:
+            res = await llm.chat(model=settings.text_model, prompt=prompt, schema=SCHEMA, budget=budget, options=options)
+        except AppError as e:
+            # 부족분 재요청이 시간 초과·실패하면 이미 받은 레시피만 돌려준다 (#1, #7)
+            if gen.recipes and e.code in ("ERR-05", "ERR-06"):
+                log.warning("AI-03 재요청 실패(%s), 받은 %d개만 반환", e.code, len(gen.recipes))
+                break
+            if e.code == "ERR-05" and gen.calls < MAX_CALLS:
+                gen.schema_failures += 1
+                continue
+            raise
+        gen.llm_ms += res.wall_ms
+        try:
+            parsed = GeneratedRecipes.model_validate_json(res.content)
+        except ValidationError as e:
+            gen.schema_failures += 1
+            log.warning("AI-03 스키마 위반 (호출 %d): %s", gen.calls, str(e).splitlines()[0])
+            continue
+        for recipe in parsed.recipes:
+            reason = reject_reason(recipe)
+            if reason is None and key(recipe.title) in titles:
+                reason = "같은 제목"
+            if reason:
+                gen.rejected.append(f"{recipe.title}: {reason}")
+                continue
+            if len(gen.recipes) < count:
+                titles.add(key(recipe.title))
+                gen.recipes.append(recipe)
+
+    if not gen.recipes and gen.schema_failures == gen.calls:
+        raise AppError("ERR-05", "recommend", detail=f"schema failures {gen.schema_failures}")
+    return gen

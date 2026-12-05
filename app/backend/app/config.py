@@ -15,6 +15,15 @@ class Settings(BaseSettings):
     text_model: str = ""
     ollama_keep_alive: str = "30s"
     llm_timeout_sec: int = 60
+    ollama_num_ctx: int = 4096  # 03 측정으로 확정 (TRD 3.5)
+    # 인식 출력 토큰 상한. 3B 모델이 같은 이름을 반복하는 루프를 끊는다 (03 D-06)
+    recognize_num_predict: int = 1024
+
+    # 프롬프트 버전 (app/prompts/<버전>.txt). 03 측정에서 고른 값
+    recognize_prompt: str = "recognize_v3"
+    generate_prompt: str = "generate_v1"
+
+    upload_dir: str = "uploads"  # 컨테이너에서는 /app/uploads (docker-compose 볼륨)
 
     max_upload_mb: int = 10
     min_match_rate: float = 0.5

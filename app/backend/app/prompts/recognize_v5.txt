@@ -1,0 +1,12 @@
+Look at this photo carefully and list the food ingredients that are actually visible.
+
+Rules:
+- Only list what you can directly see. Do not guess ingredients that are not visible.
+- Only list ingredients usable for cooking. Do not list dishes, plates, tools, containers, or text.
+- Do not list drinks or products you can only identify by a brand name or label.
+- Use a short, common English name in singular form (e.g. the name a grocery store would use).
+- Say "bell pepper" or "chili pepper", not just "pepper".
+- List each ingredient only once. Never repeat a name. At most 15 items.
+- quantity: rough visible amount in a few words, or an empty string if unsure.
+- confidence: a number between 0 and 1. Use a lower value when unsure.
+- If there are no food ingredients, return an empty list.

@@ -1,0 +1,334 @@
+{
+ "model": "exaone3.5:7.8b",
+ "prompt_version": "generate_v1",
+ "options": {
+  "temperature": 0.7,
+  "num_ctx": 2048
+ },
+ "server_env": {
+  "OLLAMA_FLASH_ATTENTION": "1",
+  "OLLAMA_KV_CACHE_TYPE": "q8_0"
+ },
+ "seasonings": [
+  "소금",
+  "후추",
+  "설탕",
+  "간장",
+  "식용유",
+  "참기름",
+  "식초",
+  "물",
+  "고춧가루",
+  "다진 마늘"
+ ],
+ "results": [
+  {
+   "case": "c1",
+   "first_after_vision": true,
+   "wall_sec": 31.1,
+   "load_sec": 8.22,
+   "prompt_tokens": 260,
+   "eval_tokens": 617,
+   "tokens_per_sec": 27.5,
+   "schema_ok": true,
+   "count": 3,
+   "count_ok": true,
+   "steps_ok": true,
+   "recipes_with_outside": 0,
+   "uses_main_ok": true,
+   "hangul_ratio": 1.0,
+   "has_cjk": false,
+   "recipes": [
+    {
+     "title": "대파 계란 프라이",
+     "steps": 5,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    },
+    {
+     "title": "양파 간장 계란 볶음",
+     "steps": 4,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    },
+    {
+     "title": "대파 식초 계란 샐러드",
+     "steps": 4,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    }
+   ],
+   "raw": "{\"recipes\": [\n    {\n        \"title\": \"대파 계란 프라이\",\n        \"ingredients\": [\n            { \"name\": \"계란\", \"amount\": \"2개\" },\n            { \"name\": \"대파\", \"amount\": \"반개 (중간 크기)\" },\n            { \"name\": \"식용유\", \"amount\": \"1큰술\" }\n        ],\n        \"steps\": [\n            \"대파를 얇게 채 썰어 준비합니다.\",\n            \"팬에 식용유를 두르고 중간 불로 달군 후, 계란을 깨 넣습니다.\",\n            \"계란 위에 채 썬 대파를 고루 얹습니다.\",\n            \"소금과 후추로 간을 맞추고 약 2분간 뒤집어 가며 익힙니다.\",\n            \"완성되면 참기름을 살짝 뿌려 마무리합니다.\"\n        ],\n        \"cook_time_min\": 10,\n        \"difficulty\": \"쉬움\",\n        \"servings\": 1\n    },\n    {\n        \"title\": \"양파 간장 계란 볶음\",\n        \"ingredients\": [\n            { \"name\": \"계란\", \"amount\": \"2개\" },\n            { \"name\": \"양파\", \"amount\": \"1/2개\" },\n            { \"name\": \"간장\", \"amount\": \"1큰술\" }\n        ],\n        \"steps\": [\n            \"양파를 얇게 슬라이스하고 팬에 약간의 식용유를 넣어 볶습니다.\",\n            \"양파가 투명해지면 계란을 넣고 고루 섞어줍니다.\",\n            \"간장을 넣고 소금과 후추로 간을 맞추며 계란이 완전히 익을 때까지 볶습니다.\",\n            \"마지막에 참기름을 살짝 두르고 섞어 완성합니다.\"\n        ],\n        \"cook_time_min\": 8,\n        \"difficulty\": \"보통\",\n        \"servings\": 1\n    },\n    {\n        \"title\": \"대파 식초 계란 샐러드\",\n        \"ingredients\": [\n            { \"name\": \"계란\", \"amount\": \"2개\" },\n            { \"name\": \"대파\", \"amount\": \"1개 (중간 크기)\" },\n            { \"name\": \"식초\", \"amount\": \"1큰술\" }\n        ],\n        \"steps\": [\n            \"계란을 삶아 완전히 익힌 후 껍질을 벗겨 잘게 썰어 준비합니다.\",\n            \"대파는 잘게 다지고, 계란과 함께 볼에 담습니다.\",\n            \"식초, 설탕 약간, 소금으로 간을 맞추고 잘 섞어줍니다.\",\n            \"마지막에 참기름을 살짝 뿌려 마무리합니다.\"\n        ],\n        \"cook_time_min\": 15,\n        \"difficulty\": \"쉬움\",\n        \"servings\": 1\n    }\n]}",
+   "gpu": {
+    "loaded": true,
+    "size_gb": 5.09,
+    "size_vram_gb": 4.25,
+    "gpu_ratio": 0.834,
+    "context_length": 2048,
+    "nvidia_smi_used_mib": "4182"
+   }
+  },
+  {
+   "case": "c2",
+   "first_after_vision": false,
+   "wall_sec": 28.22,
+   "load_sec": 0.01,
+   "prompt_tokens": 262,
+   "eval_tokens": 739,
+   "tokens_per_sec": 26.4,
+   "schema_ok": true,
+   "count": 3,
+   "count_ok": true,
+   "steps_ok": true,
+   "recipes_with_outside": 0,
+   "uses_main_ok": true,
+   "hangul_ratio": 1.0,
+   "has_cjk": false,
+   "recipes": [
+    {
+     "title": "두부 간장 볶음",
+     "steps": 5,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    },
+    {
+     "title": "애호박 두부 볶음",
+     "steps": 4,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    },
+    {
+     "title": "감자 두부 간장 스프",
+     "steps": 5,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    }
+   ],
+   "raw": "{\"recipes\": [\n    {\n        \"title\": \"두부 간장 볶음\",\n        \"ingredients\": [\n            {\"name\": \"두부\", \"amount\": \"200g\"},\n            {\"name\": \"양파\", \"amount\": \"1개\"},\n            {\"name\": \"간장\", \"amount\": \"2큰술\"},\n            {\"name\": \"식용유\", \"amount\": \"1큰술\"},\n            {\"name\": \"다진 마늘\", \"amount\": \"약간\"}\n        ],\n        \"steps\": [\n            \"두부를 적당한 크기로 자르고 물기를 제거한다.\",\n            \"팬에 식용유를 두르고 다진 마늘을 볶아 향을 낸다.\",\n            \"양파를 넣고 투명해질 때까지 볶는다.\",\n            \"두부를 넣고 간장을 부어 골고루 섞는다.\",\n            \"약한 불로 3-5분간 볶아 완성한다.\"\n        ],\n        \"cook_time_min\": 20,\n        \"difficulty\": \"쉬움\",\n        \"servings\": 2\n    },\n    {\n        \"title\": \"애호박 두부 볶음\",\n        \"ingredients\": [\n            {\"name\": \"애호박\", \"amount\": \"1개\"},\n            {\"name\": \"두부\", \"amount\": \"200g\"},\n            {\"name\": \"설탕\", \"amount\": \"약간\"},\n            {\"name\": \"식초\", \"amount\": \"1큰술\"},\n            {\"name\": \"참기름\", \"amount\": \"1큰술\"}\n        ],\n        \"steps\": [\n            \"애호박을 얇게 채 썰어 준비한다.\",\n            \"팬에 약간의 식용유를 두르고 애호박을 볶아 반투명해지면 두부를 넣는다.\",\n            \"설탕과 식초를 넣고 잘 섞어 맛을 낸다.\",\n            \"마지막으로 참기름을 두르고 부드럽게 섞어 완성한다.\"\n        ],\n        \"cook_time_min\": 15,\n        \"difficulty\": \"보통\",\n        \"servings\": 2\n    },\n    {\n        \"title\": \"감자 두부 간장 스프\",\n        \"ingredients\": [\n            {\"name\": \"감자\", \"amount\": \"200g\"},\n            {\"name\": \"두부\", \"amount\": \"1개\"},\n            {\"name\": \"간장\", \"amount\": \"2큰술\"},\n            {\"name\": \"물\", \"amount\": \"4컵\"},\n            {\"name\": \"소금\", \"amount\": \"약간\"},\n            {\"name\": \"후추\", \"amount\": \"약간\"},\n            {\"name\": \"식용유\", \"amount\": \"1큰술\"}\n        ],\n        \"steps\": [\n            \"감자는 껍질을 벗기고 작은 조각으로 나눈다.\",\n            \"팬에 식용유를 두르고 감자 조각을 볶아 약간 갈색이 될 때까지 다룬다.\",\n            \"물을 붓고 중불에서 끓인다.\",\n            \"두부를 넣고 간장, 소금, 후추로 간을 맞춘다.\",\n            \"약 10분간 더 끓여 완성한다.\"\n        ],\n        \"cook_time_min\": 30,\n        \"difficulty\": \"보통\",\n        \"servings\": 3\n    }\n]}"
+  },
+  {
+   "case": "c3",
+   "first_after_vision": false,
+   "wall_sec": 22.21,
+   "load_sec": 0.01,
+   "prompt_tokens": 260,
+   "eval_tokens": 567,
+   "tokens_per_sec": 25.8,
+   "schema_ok": true,
+   "count": 2,
+   "count_ok": true,
+   "steps_ok": true,
+   "recipes_with_outside": 0,
+   "uses_main_ok": true,
+   "hangul_ratio": 1.0,
+   "has_cjk": false,
+   "recipes": [
+    {
+     "title": "김치 돼지고기 볶음",
+     "steps": 4,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    },
+    {
+     "title": "두부 김치 찜",
+     "steps": 5,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    }
+   ],
+   "raw": "{\"recipes\": [\n    {\n        \"title\": \"김치 돼지고기 볶음\",\n        \"ingredients\": [\n            {\"name\": \"돼지고기\", \"amount\": \"200g\"},\n            {\"name\": \"김치\", \"amount\": \"1개 (중간 크기)\"},\n            {\"name\": \"다진 마늘\", \"amount\": \"2큰술\"},\n            {\"name\": \"간장\", \"amount\": \"2큰술\"},\n            {\"name\": \"설탕\", \"amount\": \"약간\"},\n            {\"name\": \"식용유\", \"amount\": \"1큰술\"},\n            {\"name\": \"참기름\", \"amount\": \"1큰술\"}\n        ],\n        \"steps\": [\n            \"돼지고기를 얇게 썰어 팬에 식용유로 볶아 익힌다.\",\n            \"김치를 넣고 함께 볶다가 다진 마늘을 추가한다.\",\n            \"간장과 설탕을 넣고 물을 조금씩 넣으며 국물을 만든다.\",\n            \"양념이 잘 배게 중간 불에서 5분간 더 볶고, 참기름을 넣어 마무리한다.\"\n        ],\n        \"cook_time_min\": 25,\n        \"difficulty\": \"쉬움\",\n        \"servings\": 2\n    },\n    {\n        \"title\": \"두부 김치 찜\",\n        \"ingredients\": [\n            {\"name\": \"두부\", \"amount\": \"200g\"},\n            {\"name\": \"김치\", \"amount\": \"1개 (중간 크기)\"},\n            {\"name\": \"간장\", \"amount\": \"1큰술\"},\n            {\"name\": \"고춧가루\", \"amount\": \"1큰술\"},\n            {\"name\": \"다진 마늘\", \"amount\": \"1큰술\"},\n            {\"name\": \"후추\", \"amount\": \"약간\"},\n            {\"name\": \"물\", \"amount\": \"약간\"}\n        ],\n        \"steps\": [\n            \"두부를 적당한 크기로 자르고, 그릇에 담는다.\",\n            \"김치를 잘게 썰어 두부 위에 고루 얹는다.\",\n            \"간장, 고춧가루, 다진 마늘, 후추를 섞어 양념을 만든다.\",\n            \"양념을 두부와 김치 위에 골고루 뿌린 후 물을 약간 붓는다.\",\n            \"중불에서 약 15분간 천천히 조리하여 두부가 부드럽게 익힌다.\"\n        ],\n        \"cook_time_min\": 20,\n        \"difficulty\": \"보통\",\n        \"servings\": 2\n    }\n]}"
+  },
+  {
+   "case": "c4",
+   "first_after_vision": false,
+   "wall_sec": 31.35,
+   "load_sec": 0.01,
+   "prompt_tokens": 262,
+   "eval_tokens": 810,
+   "tokens_per_sec": 26.1,
+   "schema_ok": true,
+   "count": 3,
+   "count_ok": true,
+   "steps_ok": true,
+   "recipes_with_outside": 0,
+   "uses_main_ok": true,
+   "hangul_ratio": 1.0,
+   "has_cjk": false,
+   "recipes": [
+    {
+     "title": "닭가슴살 간장 볶음",
+     "steps": 5,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    },
+    {
+     "title": "브로콜리 당근 참기름 볶음",
+     "steps": 4,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    },
+    {
+     "title": "매콤한 닭가슴살 야채 샐러드",
+     "steps": 5,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    }
+   ],
+   "raw": "{\"recipes\": [\n    {\n        \"title\": \"닭가슴살 간장 볶음\",\n        \"ingredients\": [\n            {\"name\": \"닭가슴살\", \"amount\": \"1개\"},\n            {\"name\": \"브로콜리\", \"amount\": \"약간\"},\n            {\"name\": \"당근\", \"amount\": \"1개\"},\n            {\"name\": \"간장\", \"amount\": \"2큰술\"},\n            {\"name\": \"식용유\", \"amount\": \"1큰술\"},\n            {\"name\": \"다진 마늘\", \"amount\": \"1작은술\"}\n        ],\n        \"steps\": [\n            \"닭가슴살을 얇게 썰어 준비한다.\",\n            \"식용유를 팬에 두르고 중불에서 닭가슴살을 볶아 익힌다.\",\n            \"당근과 브로콜리를 넣고 살짝 볶다가 간장과 다진 마늘을 넣는다.\",\n            \"모든 재료가 잘 어우러지도록 약 5분간 볶는다.\",\n            \"참기름을 뿌려 마무리한다.\"\n        ],\n        \"cook_time_min\": 25,\n        \"difficulty\": \"쉬움\",\n        \"servings\": 2\n    },\n    {\n        \"title\": \"브로콜리 당근 참기름 볶음\",\n        \"ingredients\": [\n            {\"name\": \"브로콜리\", \"amount\": \"약간\"},\n            {\"name\": \"당근\", \"amount\": \"1개\"},\n            {\"name\": \"간장\", \"amount\": \"1큰술\"},\n            {\"name\": \"설탕\", \"amount\": \"약간\"},\n            {\"name\": \"식용유\", \"amount\": \"1큰술\"},\n            {\"name\": \"참기름\", \"amount\": \"1큰술\"}\n        ],\n        \"steps\": [\n            \"브로콜리와 당근을 먹기 좋은 크기로 자른다.\",\n            \"팬에 식용유를 두르고 중간 불에서 당근을 먼저 볶는다.\",\n            \"브로콜리를 추가하여 함께 볶다가 간장과 설탕을 넣는다.\",\n            \"재료가 부드러워질 때까지 약 7분간 볶고 참기름을 뿌려 마무리한다.\"\n        ],\n        \"cook_time_min\": 20,\n        \"difficulty\": \"보통\",\n        \"servings\": 2\n    },\n    {\n        \"title\": \"매콤한 닭가슴살 야채 샐러드\",\n        \"ingredients\": [\n            {\"name\": \"닭가슴살\", \"amount\": \"1개\"},\n            {\"name\": \"브로콜리\", \"amount\": \"약간\"},\n            {\"name\": \"당근\", \"amount\": \"1개\"},\n            {\"name\": \"간장\", \"amount\": \"1큰술\"},\n            {\"name\": \"식초\", \"amount\": \"1큰술\"},\n            {\"name\": \"고춧가루\", \"amount\": \"약간\"},\n            {\"name\": \"후추\", \"amount\": \"약간\"},\n            {\"name\": \"참기름\", \"amount\": \"1큰술\"}\n        ],\n        \"steps\": [\n            \"닭가슴살을 얇게 썰고 간장, 고춧가루, 후추로 간을 한다.\",\n            \"브로콜리와 당근을 적당한 크기로 썬다.\",\n            \"팬에 식용유를 두르고 닭가슴살을 볶다가 브로콜리와 당근을 추가한다.\",\n            \"간장, 식초를 넣고 빠르게 볶은 후 참기름을 뿌려 마무리한다.\",\n            \"모든 재료를 그릇에 담고 살짝 섞는다.\"\n        ],\n        \"cook_time_min\": 20,\n        \"difficulty\": \"쉬움\",\n        \"servings\": 2\n    }\n]}"
+  },
+  {
+   "case": "c5",
+   "first_after_vision": false,
+   "wall_sec": 23.56,
+   "load_sec": 0.01,
+   "prompt_tokens": 262,
+   "eval_tokens": 604,
+   "tokens_per_sec": 25.8,
+   "schema_ok": true,
+   "count": 3,
+   "count_ok": true,
+   "steps_ok": true,
+   "recipes_with_outside": 0,
+   "uses_main_ok": true,
+   "hangul_ratio": 1.0,
+   "has_cjk": false,
+   "recipes": [
+    {
+     "title": "계란 스팸 볶음밥",
+     "steps": 4,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    },
+    {
+     "title": "김치 스팸 프라이",
+     "steps": 4,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    },
+    {
+     "title": "밥과 김치 스팸 샐러드",
+     "steps": 4,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    }
+   ],
+   "raw": "{\"recipes\": [\n    {\n        \"title\": \"계란 스팸 볶음밥\",\n        \"ingredients\": [\n            {\"name\": \"계란\", \"amount\": \"2개\"},\n            {\"name\": \"스팸\", \"amount\": \"100g\"},\n            {\"name\": \"밥\", \"amount\": \"200g\"}\n        ],\n        \"steps\": [\n            \"스팸을 작은 조각으로 자르고, 팬에 식용유를 두르고 스팸을 볶아 익힙니다.\",\n            \"스팸이 익으면 밥을 넣고 잘 섞어줍니다.\",\n            \"계란을 깨서 따로 볶다가 스팸과 밥에 넣고 고루 섞습니다.\",\n            \"간장과 약간의 소금으로 간을 맞추고 참기름을 뿌려 완성합니다.\"\n        ],\n        \"cook_time_min\": 20,\n        \"difficulty\": \"쉬움\",\n        \"servings\": 1\n    },\n    {\n        \"title\": \"김치 스팸 프라이\",\n        \"ingredients\": [\n            {\"name\": \"스팸\", \"amount\": \"150g\"},\n            {\"name\": \"김치\", \"amount\": \"1컵\"},\n            {\"name\": \"계란\", \"amount\": \"2개\"}\n        ],\n        \"steps\": [\n            \"팬에 식용유를 두르고 스팸을 볶아 노릇하게 만듭니다.\",\n            \"스팸이 익으면 김치를 넣고 함께 볶아 김치의 맛을 끌어내줍니다.\",\n            \"계란을 따로 프라이팬에 프라이하여 스팸과 김치 위에 올려줍니다.\",\n            \"간장과 고춧가루로 간을 맞추고 참기름을 뿌려 마무리합니다.\"\n        ],\n        \"cook_time_min\": 25,\n        \"difficulty\": \"보통\",\n        \"servings\": 1\n    },\n    {\n        \"title\": \"밥과 김치 스팸 샐러드\",\n        \"ingredients\": [\n            {\"name\": \"스팸\", \"amount\": \"100g\"},\n            {\"name\": \"김치\", \"amount\": \"1컵\"},\n            {\"name\": \"밥\", \"amount\": \"1개\"}\n        ],\n        \"steps\": [\n            \"스팸을 얇게 썰어 팬에 식용유를 두르고 볶아줍니다.\",\n            \"볶은 스팸과 김치를 섞어줍니다.\",\n            \"밥을 따로 준비하고 스팸과 김치 믹스 위에 올려줍니다.\",\n            \"간장, 참기름, 약간의 설탕과 식초로 드레싱을 만들어 뿌려 마무리합니다.\"\n        ],\n        \"cook_time_min\": 15,\n        \"difficulty\": \"쉬움\",\n        \"servings\": 1\n    }\n]}"
+  },
+  {
+   "case": "c6",
+   "first_after_vision": false,
+   "wall_sec": 11.37,
+   "load_sec": 0.01,
+   "prompt_tokens": 258,
+   "eval_tokens": 286,
+   "tokens_per_sec": 25.7,
+   "schema_ok": true,
+   "count": 1,
+   "count_ok": true,
+   "steps_ok": true,
+   "recipes_with_outside": 0,
+   "uses_main_ok": true,
+   "hangul_ratio": 1.0,
+   "has_cjk": false,
+   "recipes": [
+    {
+     "title": "양배추 베이컨 볶음",
+     "steps": 6,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    }
+   ],
+   "raw": "{\"recipes\": [\n    {\n        \"title\": \"양배추 베이컨 볶음\",\n        \"ingredients\": [\n            {\"name\": \"양배추\", \"amount\": \"1개 (중간 크기)\"},\n            {\"name\": \"베이컨\", \"amount\": \"200g\"},\n            {\"name\": \"식용유\", \"amount\": \"2큰술\"},\n            {\"name\": \"간장\", \"amount\": \"2큰술\"},\n            {\"name\": \"다진 마늘\", \"amount\": \"약간\"},\n            {\"name\": \"고춧가루\", \"amount\": \"약간\"}\n        ],\n        \"steps\": [\n            \"양배추를 얇게 썰어 준비한다.\",\n            \"베이컨을 작은 조각으로 잘라 따로 볶아준다.\",\n            \"팬에 식용유를 두르고 중불에서 다진 마늘을 볶아 향을 낸다.\",\n            \"양배추를 넣고 살짝 볶다가 베이컨을 넣고 함께 볶는다.\",\n            \"간장과 고춧가루를 넣고 잘 섞어 간을 맞춘다.\",\n            \"모든 재료가 골고루 익으면 참기름을 뿌려 마무리한다.\"\n        ],\n        \"cook_time_min\": 25,\n        \"difficulty\": \"쉬움\",\n        \"servings\": 2\n    }\n]}"
+  },
+  {
+   "case": "c7",
+   "first_after_vision": false,
+   "wall_sec": 31.49,
+   "load_sec": 0.01,
+   "prompt_tokens": 260,
+   "eval_tokens": 807,
+   "tokens_per_sec": 25.8,
+   "schema_ok": true,
+   "count": 3,
+   "count_ok": true,
+   "steps_ok": true,
+   "recipes_with_outside": 0,
+   "uses_main_ok": true,
+   "hangul_ratio": 1.0,
+   "has_cjk": false,
+   "recipes": [
+    {
+     "title": "소고기 무 볶음",
+     "steps": 5,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    },
+    {
+     "title": "소고기 무 샐러드",
+     "steps": 5,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    },
+    {
+     "title": "소고기 무 국물 요리",
+     "steps": 4,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    }
+   ],
+   "raw": "{\"recipes\": [\n    {\n        \"title\": \"소고기 무 볶음\",\n        \"ingredients\": [\n            {\"name\": \"소고기\", \"amount\": \"100g\"},\n            {\"name\": \"무\", \"amount\": \"1개 (중간 크기)\"},\n            {\"name\": \"대파\", \"amount\": \"1큰술 (다진 것)\"},\n            {\"name\": \"간장\", \"amount\": \"2큰술\"},\n            {\"name\": \"참기름\", \"amount\": \"1큰술\"},\n            {\"name\": \"후추\", \"amount\": \"약간\"}\n        ],\n        \"steps\": [\n            \"소고기를 얇게 썰어 팬에 식용유로 볶아 익힙니다.\",\n            \"무는 얇게 채 썰어 소고기 옆에서 볶습니다.\",\n            \"간장, 다진 마늘을 넣고 잘 섞어줍니다.\",\n            \"대파를 넣고 참기름과 후추로 마무리합니다.\",\n            \"약한 불로 5분간 더 볶아 완성합니다.\"\n        ],\n        \"cook_time_min\": 25,\n        \"difficulty\": \"쉬움\",\n        \"servings\": 2\n    },\n    {\n        \"title\": \"소고기 무 샐러드\",\n        \"ingredients\": [\n            {\"name\": \"소고기\", \"amount\": \"200g\"},\n            {\"name\": \"무\", \"amount\": \"1개 (얇게 채 썬 것)\"},\n            {\"name\": \"식초\", \"amount\": \"2큰술\"},\n            {\"name\": \"설탕\", \"amount\": \"1큰술\"},\n            {\"name\": \"참기름\", \"amount\": \"1큰술\"},\n            {\"name\": \"고춧가루\", \"amount\": \"약간\"},\n            {\"name\": \"다진 마늘\", \"amount\": \"1작은술\"}\n        ],\n        \"steps\": [\n            \"소고기를 살짝 볶아 준비합니다.\",\n            \"무채와 볶은 소고기를 그릇에 담습니다.\",\n            \"식초와 설탕을 섞어 드레싱을 만듭니다.\",\n            \"드레싱에 참기름, 고춧가루, 다진 마늘을 넣어 잘 섞습니다.\",\n            \"드레싱을 소고기와 무에 골고루 뿌리고 섞어줍니다.\"\n        ],\n        \"cook_time_min\": 15,\n        \"difficulty\": \"보통\",\n        \"servings\": 2\n    },\n    {\n        \"title\": \"소고기 무 국물 요리\",\n        \"ingredients\": [\n            {\"name\": \"소고기\", \"amount\": \"200g (얇게 썬 것)\"},\n            {\"name\": \"무\", \"amount\": \"200g (얇게 썬 것)\"},\n            {\"name\": \"물\", \"amount\": \"4컵\"},\n            {\"name\": \"간장\", \"amount\": \"2큰술\"},\n            {\"name\": \"설탕\", \"amount\": \"1큰술\"},\n            {\"name\": \"식용유\", \"amount\": \"1큰술\"},\n            {\"name\": \"다진 마늘\", \"amount\": \"1작은술\"}\n        ],\n        \"steps\": [\n            \"팬에 식용유를 두르고 소고기를 볶아 익힙니다.\",\n            \"무를 넣고 물, 간장, 설탕을 부어 끓입니다.\",\n            \"중불에서 약 15분간 끓입니다.\",\n            \"다진 마늘을 넣고 5분간 더 끓여 마무리합니다.\"\n        ],\n        \"cook_time_min\": 30,\n        \"difficulty\": \"보통\",\n        \"servings\": 4\n    }\n]}"
+  },
+  {
+   "case": "c8",
+   "first_after_vision": false,
+   "wall_sec": 21.16,
+   "load_sec": 0.01,
+   "prompt_tokens": 258,
+   "eval_tokens": 542,
+   "tokens_per_sec": 25.9,
+   "schema_ok": true,
+   "count": 2,
+   "count_ok": true,
+   "steps_ok": true,
+   "recipes_with_outside": 0,
+   "uses_main_ok": true,
+   "hangul_ratio": 1.0,
+   "has_cjk": false,
+   "recipes": [
+    {
+     "title": "토마토 계란 스튜",
+     "steps": 5,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    },
+    {
+     "title": "토마토 계란 샐러드",
+     "steps": 4,
+     "steps_ok": true,
+     "outside": [],
+     "uses_main": true
+    }
+   ],
+   "raw": "{\"recipes\": [\n    {\n        \"title\": \"토마토 계란 스튜\",\n        \"ingredients\": [\n            {\"name\": \"토마토\", \"amount\": \"2개\"},\n            {\"name\": \"계란\", \"amount\": \"2개\"},\n            {\"name\": \"식용유\", \"amount\": \"2큰술\"},\n            {\"name\": \"다진 마늘\", \"amount\": \"약간\"},\n            {\"name\": \"간장\", \"amount\": \"1큰술\"},\n            {\"name\": \"소금\", \"amount\": \"약간\"},\n            {\"name\": \"후추\", \"amount\": \"약간\"}\n        ],\n        \"steps\": [\n            \"토마토를 반으로 자르고 씨앗을 제거한다.\",\n            \"팬에 식용유를 두르고 다진 마늘을 볶아 향을낸다.\",\n            \"토마토를 넣고 중간 불로 익힌다.\",\n            \"토마토가 부드럽게 익으면 계란을 하나씩 넣고 양면을 익힌다.\",\n            \"간장, 소금, 후추로 간을 맞추고 참기름을 뿌려 완성한다.\"\n        ],\n        \"cook_time_min\": 25,\n        \"difficulty\": \"쉬움\",\n        \"servings\": 2\n    },\n    {\n        \"title\": \"토마토 계란 샐러드\",\n        \"ingredients\": [\n            {\"name\": \"토마토\", \"amount\": \"200g\"},\n            {\"name\": \"계란\", \"amount\": \"2개\"},\n            {\"name\": \"식초\", \"amount\": \"1큰술\"},\n            {\"name\": \"설탕\", \"amount\": \"1큰술\"},\n            {\"name\": \"참기름\", \"amount\": \"1큰술\"},\n            {\"name\": \"고춧가루\", \"amount\": \"약간\"},\n            {\"name\": \"소금\", \"amount\": \"약간\"}\n        ],\n        \"steps\": [\n            \"토마토는 작은 조각으로 자르고, 계란은 삶아서 차갑게 식힌다.\",\n            \"계란을 얇게 썰거나 잘게 부순다.\",\n            \"토마토 조각과 계란을 볼에 넣고, 식초, 설탕, 참기름을 섞어 드레싱을 만든다.\",\n            \"고춧가루와 소금으로 맛을 조절하고 잘 섞어 완성한다.\"\n        ],\n        \"cook_time_min\": 15,\n        \"difficulty\": \"보통\",\n        \"servings\": 2\n    }\n]}"
+  }
+ ]
+}

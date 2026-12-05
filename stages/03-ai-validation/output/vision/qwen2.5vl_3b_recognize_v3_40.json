@@ -1,0 +1,2866 @@
+{
+ "model": "qwen2.5vl:3b",
+ "prompt_version": "recognize_v3",
+ "options": {
+  "temperature": 0,
+  "num_ctx": 4096
+ },
+ "results": [
+  {
+   "file": "f01.jpg",
+   "scene": "냉장고",
+   "set": "open-images",
+   "wall_sec": 14.88,
+   "load_sec": 10.29,
+   "eval_tokens": 94,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "carrots",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "celery",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "dill",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "onions",
+     "quantity": null,
+     "confidence": 0.6
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "당근",
+    "오이"
+   ],
+   "predicted": [
+    "당근",
+    "딜",
+    "셀러리",
+    "양파"
+   ],
+   "hit": [
+    "당근"
+   ],
+   "missed": [
+    "오이"
+   ],
+   "false_positive": [
+    "셀러리",
+    "양파"
+   ],
+   "recall": 0.5,
+   "fp_rate": 0.5,
+   "gpu": {
+    "loaded": true,
+    "size_gb": 2.69,
+    "size_vram_gb": 2.69,
+    "gpu_ratio": 1.0,
+    "context_length": 4096,
+    "nvidia_smi_used_mib": "4409"
+   }
+  },
+  {
+   "file": "m01.jpg",
+   "scene": "재료",
+   "set": "open-images",
+   "wall_sec": 2.58,
+   "load_sec": 0.01,
+   "eval_tokens": 115,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "broccoli",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "carrots",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "asparagus",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "lettuce",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "bell pepper",
+     "quantity": null,
+     "confidence": 0.8
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "당근",
+    "배추",
+    "브로콜리",
+    "아스파라거스",
+    "파프리카"
+   ],
+   "predicted": [
+    "당근",
+    "브로콜리",
+    "아스파라거스",
+    "양상추",
+    "파프리카"
+   ],
+   "hit": [
+    "당근",
+    "브로콜리",
+    "아스파라거스",
+    "파프리카"
+   ],
+   "missed": [
+    "배추"
+   ],
+   "false_positive": [
+    "양상추"
+   ],
+   "recall": 0.8,
+   "fp_rate": 0.2
+  },
+  {
+   "file": "m02.jpg",
+   "scene": "재료",
+   "set": "open-images",
+   "wall_sec": 1.91,
+   "load_sec": 0.01,
+   "eval_tokens": 52,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "zucchini",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "tomato",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "가지",
+    "애호박",
+    "토마토"
+   ],
+   "predicted": [
+    "애호박",
+    "토마토"
+   ],
+   "hit": [
+    "애호박",
+    "토마토"
+   ],
+   "missed": [
+    "가지"
+   ],
+   "false_positive": [],
+   "recall": 0.667,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "m03.jpg",
+   "scene": "재료",
+   "set": "open-images",
+   "wall_sec": 3.3,
+   "load_sec": 0.01,
+   "eval_tokens": 178,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "cucumber",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "red onion",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "tomato",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "mayonnaise",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "vinegar",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "sugar",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "salt",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "black pepper",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "양파",
+    "오이",
+    "토마토"
+   ],
+   "predicted": [
+    "마요네즈",
+    "설탕",
+    "소금",
+    "식초",
+    "양파",
+    "오이",
+    "토마토",
+    "후추"
+   ],
+   "hit": [
+    "양파",
+    "오이",
+    "토마토"
+   ],
+   "missed": [],
+   "false_positive": [
+    "소금",
+    "식초"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.25
+  },
+  {
+   "file": "m04.jpg",
+   "scene": "재료",
+   "set": "open-images",
+   "wall_sec": 2.17,
+   "load_sec": 0.01,
+   "eval_tokens": 73,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "zucchini",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "carrots",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "celery",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "당근",
+    "셀러리",
+    "애호박"
+   ],
+   "predicted": [
+    "당근",
+    "셀러리",
+    "애호박"
+   ],
+   "hit": [
+    "당근",
+    "셀러리",
+    "애호박"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "m05.jpg",
+   "scene": "재료",
+   "set": "open-images",
+   "wall_sec": 2.37,
+   "load_sec": 0.01,
+   "eval_tokens": 95,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "cucumber",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "green bell pepper",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "green beans",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "tomato",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "대파",
+    "오이",
+    "토마토",
+    "파프리카"
+   ],
+   "predicted": [
+    "그린빈",
+    "오이",
+    "토마토",
+    "파프리카"
+   ],
+   "hit": [
+    "오이",
+    "토마토",
+    "파프리카"
+   ],
+   "missed": [
+    "대파"
+   ],
+   "false_positive": [
+    "그린빈"
+   ],
+   "recall": 0.75,
+   "fp_rate": 0.25
+  },
+  {
+   "file": "m06.jpg",
+   "scene": "재료",
+   "set": "open-images",
+   "wall_sec": 2.13,
+   "load_sec": 0.01,
+   "eval_tokens": 52,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "cucumber",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "tomato",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "오이",
+    "토마토"
+   ],
+   "predicted": [
+    "오이",
+    "토마토"
+   ],
+   "hit": [
+    "오이",
+    "토마토"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "m07.jpg",
+   "scene": "재료",
+   "set": "open-images",
+   "wall_sec": 2.34,
+   "load_sec": 0.01,
+   "eval_tokens": 52,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "radish",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "zucchini",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "무",
+    "애호박"
+   ],
+   "predicted": [
+    "무",
+    "애호박"
+   ],
+   "hit": [
+    "무",
+    "애호박"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "m08.jpg",
+   "scene": "재료",
+   "set": "open-images",
+   "wall_sec": 2.61,
+   "load_sec": 0.01,
+   "eval_tokens": 117,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "green beans",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "radishes",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "cucumbers",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "eggplants",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "broccoli",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "가지",
+    "그린빈",
+    "무",
+    "브로콜리",
+    "오이"
+   ],
+   "predicted": [
+    "가지",
+    "그린빈",
+    "무",
+    "브로콜리",
+    "오이"
+   ],
+   "hit": [
+    "가지",
+    "그린빈",
+    "무",
+    "브로콜리",
+    "오이"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "m09.jpg",
+   "scene": "요리",
+   "set": "open-images",
+   "wall_sec": 2.6,
+   "load_sec": 0.01,
+   "eval_tokens": 115,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "broccoli",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "tomato",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "cucumber",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "mango",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "peas",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "브로콜리",
+    "양상추",
+    "오이",
+    "토마토",
+    "호박"
+   ],
+   "predicted": [
+    "망고",
+    "브로콜리",
+    "오이",
+    "완두콩",
+    "토마토"
+   ],
+   "hit": [
+    "브로콜리",
+    "오이",
+    "토마토"
+   ],
+   "missed": [
+    "양상추",
+    "호박"
+   ],
+   "false_positive": [
+    "망고"
+   ],
+   "recall": 0.6,
+   "fp_rate": 0.2
+  },
+  {
+   "file": "m10.jpg",
+   "scene": "재료",
+   "set": "open-images",
+   "wall_sec": 2.49,
+   "load_sec": 0.01,
+   "eval_tokens": 95,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "bananas",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "coconut",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "apples",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "pumpkin",
+     "quantity": null,
+     "confidence": 0.6
+    }
+   ],
+   "non_korean": [
+    "coconut"
+   ],
+   "required": [
+    "감자",
+    "바나나",
+    "양배추"
+   ],
+   "predicted": [
+    "coconut",
+    "바나나",
+    "사과",
+    "호박"
+   ],
+   "hit": [
+    "바나나"
+   ],
+   "missed": [
+    "감자",
+    "양배추"
+   ],
+   "false_positive": [
+    "coconut",
+    "사과",
+    "호박"
+   ],
+   "recall": 0.333,
+   "fp_rate": 0.75
+  },
+  {
+   "file": "m11.jpg",
+   "scene": "재료",
+   "set": "open-images",
+   "wall_sec": 2.42,
+   "load_sec": 0.01,
+   "eval_tokens": 93,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "zucchini",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "cucumber",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "squash",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "melon",
+     "quantity": null,
+     "confidence": 0.6
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "애호박",
+    "호박"
+   ],
+   "predicted": [
+    "멜론",
+    "애호박",
+    "오이",
+    "호박"
+   ],
+   "hit": [
+    "애호박",
+    "호박"
+   ],
+   "missed": [],
+   "false_positive": [
+    "멜론",
+    "오이"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.5
+  },
+  {
+   "file": "m12.jpg",
+   "scene": "요리",
+   "set": "open-images",
+   "wall_sec": 2.91,
+   "load_sec": 0.01,
+   "eval_tokens": 136,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "cucumber",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "tomato",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "onion",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "olive",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "cheese",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "lettuce",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "바질",
+    "양파",
+    "오이",
+    "올리브",
+    "치즈",
+    "토마토"
+   ],
+   "predicted": [
+    "양상추",
+    "양파",
+    "오이",
+    "올리브",
+    "치즈",
+    "토마토"
+   ],
+   "hit": [
+    "양파",
+    "오이",
+    "올리브",
+    "치즈",
+    "토마토"
+   ],
+   "missed": [
+    "바질"
+   ],
+   "false_positive": [
+    "양상추"
+   ],
+   "recall": 0.833,
+   "fp_rate": 0.167
+  },
+  {
+   "file": "m13.jpg",
+   "scene": "요리",
+   "set": "open-images",
+   "wall_sec": 2.35,
+   "load_sec": 0.01,
+   "eval_tokens": 93,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "tomato",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "shrimp",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "avocado",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "bread",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "빵",
+    "새우",
+    "아보카도",
+    "토마토"
+   ],
+   "predicted": [
+    "빵",
+    "새우",
+    "아보카도",
+    "토마토"
+   ],
+   "hit": [
+    "빵",
+    "새우",
+    "아보카도",
+    "토마토"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "m14.jpg",
+   "scene": "재료",
+   "set": "open-images",
+   "wall_sec": 1.67,
+   "load_sec": 0.01,
+   "eval_tokens": 31,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "pepper",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "파프리카"
+   ],
+   "predicted": [
+    "고추"
+   ],
+   "hit": [],
+   "missed": [
+    "파프리카"
+   ],
+   "false_positive": [
+    "고추"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0
+  },
+  {
+   "file": "m15.jpg",
+   "scene": "요리",
+   "set": "open-images",
+   "wall_sec": 2.46,
+   "load_sec": 0.01,
+   "eval_tokens": 95,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "strawberries",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "cucumber",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "lettuce",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "onions",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "딸기",
+    "양상추",
+    "양파",
+    "오이"
+   ],
+   "predicted": [
+    "딸기",
+    "양상추",
+    "양파",
+    "오이"
+   ],
+   "hit": [
+    "딸기",
+    "양상추",
+    "양파",
+    "오이"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "m16.jpg",
+   "scene": "요리",
+   "set": "open-images",
+   "wall_sec": 3.14,
+   "load_sec": 0.01,
+   "eval_tokens": 156,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "cucumber",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "orange",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "lettuce",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "chicken",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "green beans",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "carrots",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "noodles",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "대파",
+    "돼지고기",
+    "양상추",
+    "오렌지",
+    "오이"
+   ],
+   "predicted": [
+    "그린빈",
+    "당근",
+    "돼지고기",
+    "면",
+    "양상추",
+    "오렌지",
+    "오이"
+   ],
+   "hit": [
+    "돼지고기",
+    "양상추",
+    "오렌지",
+    "오이"
+   ],
+   "missed": [
+    "대파"
+   ],
+   "false_positive": [
+    "그린빈",
+    "당근",
+    "면"
+   ],
+   "recall": 0.8,
+   "fp_rate": 0.429
+  },
+  {
+   "file": "m17.jpg",
+   "scene": "재료",
+   "set": "open-images",
+   "wall_sec": 2.13,
+   "load_sec": 0.01,
+   "eval_tokens": 73,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "oysters",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "shrimp",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "lemons",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "굴",
+    "레몬",
+    "새우"
+   ],
+   "predicted": [
+    "굴",
+    "레몬",
+    "새우"
+   ],
+   "hit": [
+    "굴",
+    "레몬",
+    "새우"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "m18.jpg",
+   "scene": "요리",
+   "set": "open-images",
+   "wall_sec": 1.92,
+   "load_sec": 0.01,
+   "eval_tokens": 51,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "lobster",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "lime",
+     "quantity": null,
+     "confidence": 0.8
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "가재",
+    "라임"
+   ],
+   "predicted": [
+    "가재",
+    "라임"
+   ],
+   "hit": [
+    "가재",
+    "라임"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "m19.jpg",
+   "scene": "요리",
+   "set": "open-images",
+   "wall_sec": 1.92,
+   "load_sec": 0.01,
+   "eval_tokens": 50,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "egg",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "bread",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "계란",
+    "빵"
+   ],
+   "predicted": [
+    "계란",
+    "빵"
+   ],
+   "hit": [
+    "계란",
+    "빵"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "f02.jpg",
+   "scene": "냉장고",
+   "set": "openverse",
+   "wall_sec": 4.75,
+   "load_sec": 0.01,
+   "eval_tokens": 284,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "water",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "tomato",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "lettuce",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "pepper",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "egg",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "orange",
+     "quantity": null,
+     "confidence": 0.6
+    },
+    {
+     "name": "milk",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cheese",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "jalapeno",
+     "quantity": null,
+     "confidence": 0.6
+    },
+    {
+     "name": "tomato paste",
+     "quantity": null,
+     "confidence": 0.5
+    },
+    {
+     "name": "peanut butter",
+     "quantity": null,
+     "confidence": 0.4
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.3
+    },
+    {
+     "name": "yogurt",
+     "quantity": null,
+     "confidence": 0.2
+    }
+   ],
+   "non_korean": [
+    "cereal"
+   ],
+   "required": [
+    "계란",
+    "양상추",
+    "우유"
+   ],
+   "predicted": [
+    "cereal",
+    "계란",
+    "고추",
+    "물",
+    "버터",
+    "양상추",
+    "오렌지",
+    "요거트",
+    "우유",
+    "치즈",
+    "토마토"
+   ],
+   "hit": [
+    "계란",
+    "양상추",
+    "우유"
+   ],
+   "missed": [],
+   "false_positive": [
+    "cereal",
+    "고추",
+    "물",
+    "치즈"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.364
+  },
+  {
+   "file": "f03.jpg",
+   "scene": "냉장고",
+   "set": "openverse",
+   "wall_sec": 9.11,
+   "load_sec": 0.01,
+   "eval_tokens": 641,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "parsley",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "tropicana",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "homestyle",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "orange juice",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "canned",
+     "quantity": null,
+     "confidence": 0.7
+    }
+   ],
+   "non_korean": [
+    "tropicana",
+    "homestyle",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned",
+    "canned"
+   ],
+   "required": [
+    "파슬리"
+   ],
+   "predicted": [
+    "canned",
+    "homestyle",
+    "tropicana",
+    "오렌지주스",
+    "파슬리"
+   ],
+   "hit": [
+    "파슬리"
+   ],
+   "missed": [],
+   "false_positive": [
+    "canned",
+    "homestyle",
+    "tropicana"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.6
+  },
+  {
+   "file": "f04.jpg",
+   "scene": "냉장고",
+   "set": "openverse",
+   "wall_sec": 9.57,
+   "load_sec": 0.01,
+   "eval_tokens": 693,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "Coca-Cola Zero",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Silk Soy Milk",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Ocean Spray Light",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "7 Up",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Pineapple",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Carrots",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanuts",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "Peanut Butter",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [
+    "Ocean Spray Light",
+    "7 Up",
+    "Peanuts"
+   ],
+   "required": [
+    "당근",
+    "두유",
+    "파인애플"
+   ],
+   "predicted": [
+    "7Up",
+    "OceanSprayLight",
+    "Peanuts",
+    "당근",
+    "두유",
+    "버터",
+    "콜라",
+    "파인애플"
+   ],
+   "hit": [
+    "당근",
+    "두유",
+    "파인애플"
+   ],
+   "missed": [],
+   "false_positive": [
+    "7Up",
+    "OceanSprayLight",
+    "Peanuts",
+    "버터"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.5
+  },
+  {
+   "file": "f05.jpg",
+   "scene": "냉장고",
+   "set": "openverse",
+   "wall_sec": 9.18,
+   "load_sec": 0.02,
+   "eval_tokens": 643,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "apples",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "carrots",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "canned food",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "peanut butter",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "eggs",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "tomatoes",
+     "quantity": null,
+     "confidence": 0.6
+    },
+    {
+     "name": "jalapenos",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cereal",
+     "quantity": null,
+     "confidence": 0.8
+    }
+   ],
+   "non_korean": [
+    "canned food",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal",
+    "cereal"
+   ],
+   "required": [
+    "계란",
+    "사과",
+    "우유",
+    "치즈"
+   ],
+   "predicted": [
+    "cannedfood",
+    "cereal",
+    "계란",
+    "고추",
+    "당근",
+    "버터",
+    "사과",
+    "토마토"
+   ],
+   "hit": [
+    "계란",
+    "사과"
+   ],
+   "missed": [
+    "우유",
+    "치즈"
+   ],
+   "false_positive": [
+    "cannedfood",
+    "cereal",
+    "고추",
+    "버터",
+    "토마토"
+   ],
+   "recall": 0.5,
+   "fp_rate": 0.625
+  },
+  {
+   "file": "f06.jpg",
+   "scene": "냉장고",
+   "set": "openverse",
+   "wall_sec": 9.68,
+   "load_sec": 0.01,
+   "eval_tokens": 668,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "cucumber",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "lettuce",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "tomato",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "coca-cola",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned tomatoes",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned corn",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned beans",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned corn",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned beans",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned corn",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned beans",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned corn",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned beans",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned corn",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned beans",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned corn",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned beans",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned corn",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned beans",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned corn",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned beans",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned corn",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned beans",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned corn",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned beans",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned corn",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned beans",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned corn",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned beans",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "canned corn",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "계란",
+    "양상추",
+    "요거트"
+   ],
+   "predicted": [
+    "양상추",
+    "오이",
+    "옥수수",
+    "콜라",
+    "콩",
+    "토마토"
+   ],
+   "hit": [
+    "양상추"
+   ],
+   "missed": [
+    "계란",
+    "요거트"
+   ],
+   "false_positive": [
+    "오이",
+    "옥수수",
+    "콩"
+   ],
+   "recall": 0.333,
+   "fp_rate": 0.5
+  },
+  {
+   "file": "f07.jpg",
+   "scene": "냉장고",
+   "set": "openverse",
+   "wall_sec": 4.05,
+   "load_sec": 0.01,
+   "eval_tokens": 220,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "apple juice",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "apple sauce",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "home style pom",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "soy milk",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "eggs",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "bread",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "jelly",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "mayo",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "butter",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "beer",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [
+    "home style pom",
+    "jelly",
+    "mayo",
+    "beer"
+   ],
+   "required": [
+    "계란",
+    "빵"
+   ],
+   "predicted": [
+    "beer",
+    "homestylepom",
+    "jelly",
+    "mayo",
+    "계란",
+    "두유",
+    "버터",
+    "빵",
+    "사과",
+    "사과주스"
+   ],
+   "hit": [
+    "계란",
+    "빵"
+   ],
+   "missed": [],
+   "false_positive": [
+    "beer",
+    "homestylepom",
+    "jelly",
+    "mayo",
+    "버터"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.5
+  },
+  {
+   "file": "f08.jpg",
+   "scene": "냉장고",
+   "set": "openverse",
+   "wall_sec": 3.06,
+   "load_sec": 0.01,
+   "eval_tokens": 136,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "broccoli",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "celery",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "onions",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "garlic",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "peppers",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "lettuce",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "마늘",
+    "브로콜리",
+    "양상추",
+    "양파"
+   ],
+   "predicted": [
+    "고추",
+    "마늘",
+    "브로콜리",
+    "셀러리",
+    "양상추",
+    "양파"
+   ],
+   "hit": [
+    "마늘",
+    "브로콜리",
+    "양상추",
+    "양파"
+   ],
+   "missed": [],
+   "false_positive": [
+    "셀러리"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.167
+  },
+  {
+   "file": "f09.jpg",
+   "scene": "냉장고",
+   "set": "openverse",
+   "wall_sec": 3.23,
+   "load_sec": 0.01,
+   "eval_tokens": 159,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "carrots",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "cucumbers",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "lettuce",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "mango",
+     "quantity": null,
+     "confidence": 0.6
+    },
+    {
+     "name": "onions",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "peppers",
+     "quantity": null,
+     "confidence": 0.5
+    },
+    {
+     "name": "apples",
+     "quantity": null,
+     "confidence": 0.4
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "당근",
+    "망고",
+    "오이"
+   ],
+   "predicted": [
+    "고추",
+    "당근",
+    "망고",
+    "사과",
+    "양상추",
+    "양파",
+    "오이"
+   ],
+   "hit": [
+    "당근",
+    "망고",
+    "오이"
+   ],
+   "missed": [],
+   "false_positive": [
+    "고추",
+    "사과",
+    "양파"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.429
+  },
+  {
+   "file": "k01.jpg",
+   "scene": "재료",
+   "set": "openverse",
+   "wall_sec": 3.7,
+   "load_sec": 0.01,
+   "eval_tokens": 179,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "carrots",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "onions",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "garlic",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "ginger",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "green onions",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "sesame seeds",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "red chili powder",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "oil",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "고춧가루",
+    "당근",
+    "대파",
+    "마늘",
+    "생강",
+    "양파"
+   ],
+   "predicted": [
+    "고춧가루",
+    "당근",
+    "대파",
+    "마늘",
+    "생강",
+    "식용유",
+    "양파",
+    "참깨"
+   ],
+   "hit": [
+    "고춧가루",
+    "당근",
+    "대파",
+    "마늘",
+    "생강",
+    "양파"
+   ],
+   "missed": [],
+   "false_positive": [
+    "식용유"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.125
+  },
+  {
+   "file": "k02.jpg",
+   "scene": "재료",
+   "set": "openverse",
+   "wall_sec": 2.98,
+   "load_sec": 0.01,
+   "eval_tokens": 115,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "carrot",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "onion",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "ginger",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "green onion",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "radish",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "당근",
+    "대파",
+    "무",
+    "배추",
+    "생강"
+   ],
+   "predicted": [
+    "당근",
+    "대파",
+    "무",
+    "생강",
+    "양파"
+   ],
+   "hit": [
+    "당근",
+    "대파",
+    "무",
+    "생강"
+   ],
+   "missed": [
+    "배추"
+   ],
+   "false_positive": [
+    "양파"
+   ],
+   "recall": 0.8,
+   "fp_rate": 0.2
+  },
+  {
+   "file": "k03.jpg",
+   "scene": "재료",
+   "set": "openverse",
+   "wall_sec": 2.92,
+   "load_sec": 0.01,
+   "eval_tokens": 118,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "spinach",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "strawberries",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "green onions",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "rosemary",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "bok choy",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "대파",
+    "딸기",
+    "시금치",
+    "청경채"
+   ],
+   "predicted": [
+    "대파",
+    "딸기",
+    "로즈마리",
+    "시금치",
+    "청경채"
+   ],
+   "hit": [
+    "대파",
+    "딸기",
+    "시금치",
+    "청경채"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "k04.jpg",
+   "scene": "재료",
+   "set": "openverse",
+   "wall_sec": 1.82,
+   "load_sec": 0.01,
+   "eval_tokens": 31,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "radish",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "무"
+   ],
+   "predicted": [
+    "무"
+   ],
+   "hit": [
+    "무"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "k05.jpg",
+   "scene": "재료",
+   "set": "openverse",
+   "wall_sec": 1.79,
+   "load_sec": 0.01,
+   "eval_tokens": 38,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "green onions",
+     "quantity": "many",
+     "confidence": 1.0
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "대파"
+   ],
+   "predicted": [
+    "대파"
+   ],
+   "hit": [
+    "대파"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "k06.jpg",
+   "scene": "재료",
+   "set": "openverse",
+   "wall_sec": 2.04,
+   "load_sec": 0.01,
+   "eval_tokens": 53,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "tofu",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "sesame seeds",
+     "quantity": null,
+     "confidence": 0.8
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "두부"
+   ],
+   "predicted": [
+    "두부",
+    "참깨"
+   ],
+   "hit": [
+    "두부"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "k07.jpg",
+   "scene": "요리",
+   "set": "openverse",
+   "wall_sec": 2.57,
+   "load_sec": 0.01,
+   "eval_tokens": 95,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "kimchi",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "sesame seeds",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "green onions",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "tofu",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "김치",
+    "두부"
+   ],
+   "predicted": [
+    "김치",
+    "대파",
+    "두부",
+    "참깨"
+   ],
+   "hit": [
+    "김치",
+    "두부"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "k08.jpg",
+   "scene": "재료",
+   "set": "openverse",
+   "wall_sec": 1.78,
+   "load_sec": 0.01,
+   "eval_tokens": 31,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "leaves",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [
+    "leaves"
+   ],
+   "required": [
+    "깻잎"
+   ],
+   "predicted": [
+    "leaves"
+   ],
+   "hit": [],
+   "missed": [
+    "깻잎"
+   ],
+   "false_positive": [
+    "leaves"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0
+  },
+  {
+   "file": "m20.jpg",
+   "scene": "재료",
+   "set": "openverse",
+   "wall_sec": 4.64,
+   "load_sec": 0.01,
+   "eval_tokens": 198,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "onions",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "green beans",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "eggplant",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "potatoes",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "squash",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "tomatoes",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "green peppers",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "corn",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "green onions",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "가지",
+    "감자",
+    "고추",
+    "그린빈",
+    "대파",
+    "옥수수",
+    "토마토",
+    "호박"
+   ],
+   "predicted": [
+    "가지",
+    "감자",
+    "그린빈",
+    "대파",
+    "양파",
+    "옥수수",
+    "토마토",
+    "파프리카",
+    "호박"
+   ],
+   "hit": [
+    "가지",
+    "감자",
+    "그린빈",
+    "대파",
+    "옥수수",
+    "토마토",
+    "호박"
+   ],
+   "missed": [
+    "고추"
+   ],
+   "false_positive": [
+    "양파"
+   ],
+   "recall": 0.875,
+   "fp_rate": 0.111
+  },
+  {
+   "file": "m21.jpg",
+   "scene": "재료",
+   "set": "openverse",
+   "wall_sec": 2.49,
+   "load_sec": 0.01,
+   "eval_tokens": 73,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "tomato",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "onion",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "lemon",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "레몬",
+    "양파",
+    "토마토"
+   ],
+   "predicted": [
+    "레몬",
+    "양파",
+    "토마토"
+   ],
+   "hit": [
+    "레몬",
+    "양파",
+    "토마토"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "m22.jpg",
+   "scene": "재료",
+   "set": "openverse",
+   "wall_sec": 2.31,
+   "load_sec": 0.01,
+   "eval_tokens": 73,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "cucumber",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "pepper",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "tomato",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "가지",
+    "오이",
+    "토마토",
+    "파프리카"
+   ],
+   "predicted": [
+    "고추",
+    "오이",
+    "토마토"
+   ],
+   "hit": [
+    "오이",
+    "토마토"
+   ],
+   "missed": [
+    "가지",
+    "파프리카"
+   ],
+   "false_positive": [],
+   "recall": 0.5,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "m23.jpg",
+   "scene": "재료",
+   "set": "openverse",
+   "wall_sec": 1.82,
+   "load_sec": 0.01,
+   "eval_tokens": 31,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "peppers",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "파프리카"
+   ],
+   "predicted": [
+    "고추"
+   ],
+   "hit": [],
+   "missed": [
+    "파프리카"
+   ],
+   "false_positive": [
+    "고추"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0
+  }
+ ]
+}

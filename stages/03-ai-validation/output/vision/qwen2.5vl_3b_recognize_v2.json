@@ -1,0 +1,2614 @@
+{
+ "model": "qwen2.5vl:3b",
+ "prompt_version": "recognize_v2",
+ "options": {
+  "temperature": 0,
+  "num_ctx": 4096
+ },
+ "results": [
+  {
+   "file": "f01.jpg",
+   "scene": "냉장고",
+   "wall_sec": 11.13,
+   "load_sec": 8.47,
+   "eval_tokens": 94,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "carrots",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "cucumber",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "dill",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "onions",
+     "quantity": null,
+     "confidence": 0.7
+    }
+   ],
+   "non_korean": [
+    "carrots",
+    "cucumber",
+    "dill",
+    "onions"
+   ],
+   "required": [
+    "당근",
+    "오이"
+   ],
+   "predicted": [
+    "carrots",
+    "cucumber",
+    "dill",
+    "onions"
+   ],
+   "hit": [],
+   "missed": [
+    "당근",
+    "오이"
+   ],
+   "false_positive": [
+    "carrots",
+    "cucumber",
+    "dill",
+    "onions"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0,
+   "gpu": {
+    "loaded": true,
+    "size_gb": 2.76,
+    "size_vram_gb": 2.76,
+    "gpu_ratio": 1.0,
+    "context_length": 4096,
+    "nvidia_smi_used_mib": "4038"
+   }
+  },
+  {
+   "file": "m01.jpg",
+   "scene": "재료",
+   "wall_sec": 2.51,
+   "load_sec": 0.01,
+   "eval_tokens": 115,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "broccoli",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "carrot",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "asparagus",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "lettuce",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "bell pepper",
+     "quantity": null,
+     "confidence": 0.8
+    }
+   ],
+   "non_korean": [
+    "broccoli",
+    "carrot",
+    "asparagus",
+    "lettuce",
+    "bell pepper"
+   ],
+   "required": [
+    "당근",
+    "배추",
+    "브로콜리",
+    "아스파라거스",
+    "파프리카"
+   ],
+   "predicted": [
+    "asparagus",
+    "bellpepper",
+    "broccoli",
+    "carrot",
+    "lettuce"
+   ],
+   "hit": [],
+   "missed": [
+    "당근",
+    "배추",
+    "브로콜리",
+    "아스파라거스",
+    "파프리카"
+   ],
+   "false_positive": [
+    "asparagus",
+    "bellpepper",
+    "broccoli",
+    "carrot",
+    "lettuce"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0
+  },
+  {
+   "file": "m02.jpg",
+   "scene": "재료",
+   "wall_sec": 8.14,
+   "load_sec": 0.01,
+   "eval_tokens": 641,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.8
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "가지",
+    "애호박",
+    "토마토"
+   ],
+   "predicted": [
+    "토마토",
+    "호박"
+   ],
+   "hit": [
+    "토마토"
+   ],
+   "missed": [
+    "가지",
+    "애호박"
+   ],
+   "false_positive": [
+    "호박"
+   ],
+   "recall": 0.333,
+   "fp_rate": 0.5
+  },
+  {
+   "file": "m03.jpg",
+   "scene": "재료",
+   "wall_sec": 5.46,
+   "load_sec": 0.01,
+   "eval_tokens": 400,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "크림",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "양파",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "마요네즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "마늘",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "마늘가루",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "물엿",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "설탕",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "소금",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "후추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "양파",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "마요네즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "물엿",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "설탕",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "소금",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "후추",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "양파",
+    "오이",
+    "토마토"
+   ],
+   "predicted": [
+    "마늘",
+    "마늘가루",
+    "마요네즈",
+    "물엿",
+    "설탕",
+    "소금",
+    "양파",
+    "크림",
+    "토마토",
+    "후추"
+   ],
+   "hit": [
+    "양파",
+    "토마토"
+   ],
+   "missed": [
+    "오이"
+   ],
+   "false_positive": [
+    "마늘",
+    "마늘가루",
+    "물엿",
+    "소금",
+    "크림"
+   ],
+   "recall": 0.667,
+   "fp_rate": 0.5
+  },
+  {
+   "file": "m04.jpg",
+   "scene": "재료",
+   "wall_sec": 8.22,
+   "load_sec": 0.01,
+   "eval_tokens": 640,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "당근",
+    "셀러리",
+    "애호박"
+   ],
+   "predicted": [
+    "호박"
+   ],
+   "hit": [],
+   "missed": [
+    "당근",
+    "셀러리",
+    "애호박"
+   ],
+   "false_positive": [
+    "호박"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0
+  },
+  {
+   "file": "m05.jpg",
+   "scene": "재료",
+   "wall_sec": 8.21,
+   "load_sec": 0.01,
+   "eval_tokens": 641,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "대파",
+    "오이",
+    "토마토",
+    "파프리카"
+   ],
+   "predicted": [
+    "고추",
+    "토마토"
+   ],
+   "hit": [
+    "토마토"
+   ],
+   "missed": [
+    "대파",
+    "오이",
+    "파프리카"
+   ],
+   "false_positive": [],
+   "recall": 0.25,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "m06.jpg",
+   "scene": "재료",
+   "wall_sec": 8.55,
+   "load_sec": 0.01,
+   "eval_tokens": 643,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "구이자리",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "오이",
+    "토마토"
+   ],
+   "predicted": [
+    "구이자리",
+    "토마토",
+    "호박"
+   ],
+   "hit": [
+    "토마토"
+   ],
+   "missed": [
+    "오이"
+   ],
+   "false_positive": [
+    "구이자리",
+    "호박"
+   ],
+   "recall": 0.5,
+   "fp_rate": 0.667
+  },
+  {
+   "file": "m07.jpg",
+   "scene": "재료",
+   "wall_sec": 10.78,
+   "load_sec": 0.01,
+   "eval_tokens": 820,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "파란색 토마토",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "무",
+    "애호박"
+   ],
+   "predicted": [
+    "토마토"
+   ],
+   "hit": [],
+   "missed": [
+    "무",
+    "애호박"
+   ],
+   "false_positive": [
+    "토마토"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0
+  },
+  {
+   "file": "m08.jpg",
+   "scene": "재료",
+   "wall_sec": 8.38,
+   "load_sec": 0.01,
+   "eval_tokens": 640,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "고추",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.8
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "가지",
+    "그린빈",
+    "무",
+    "브로콜리",
+    "오이"
+   ],
+   "predicted": [
+    "고추",
+    "버섯"
+   ],
+   "hit": [],
+   "missed": [
+    "가지",
+    "그린빈",
+    "무",
+    "브로콜리",
+    "오이"
+   ],
+   "false_positive": [
+    "고추",
+    "버섯"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0
+  },
+  {
+   "file": "m09.jpg",
+   "scene": "요리",
+   "wall_sec": 2.67,
+   "load_sec": 0.01,
+   "eval_tokens": 115,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "broccoli",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "tomato",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "cucumber",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "mango",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "peas",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [
+    "broccoli",
+    "tomato",
+    "cucumber",
+    "mango",
+    "peas"
+   ],
+   "required": [
+    "브로콜리",
+    "양상추",
+    "오이",
+    "토마토",
+    "호박"
+   ],
+   "predicted": [
+    "broccoli",
+    "cucumber",
+    "mango",
+    "peas",
+    "tomato"
+   ],
+   "hit": [],
+   "missed": [
+    "브로콜리",
+    "양상추",
+    "오이",
+    "토마토",
+    "호박"
+   ],
+   "false_positive": [
+    "broccoli",
+    "cucumber",
+    "mango",
+    "peas",
+    "tomato"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0
+  },
+  {
+   "file": "m10.jpg",
+   "scene": "재료",
+   "wall_sec": 8.48,
+   "load_sec": 0.01,
+   "eval_tokens": 641,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "바나나",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "사과",
+     "quantity": null,
+     "confidence": 0.8
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "감자",
+    "바나나",
+    "배추"
+   ],
+   "predicted": [
+    "바나나",
+    "사과",
+    "호박"
+   ],
+   "hit": [
+    "바나나"
+   ],
+   "missed": [
+    "감자",
+    "배추"
+   ],
+   "false_positive": [
+    "사과",
+    "호박"
+   ],
+   "recall": 0.333,
+   "fp_rate": 0.667
+  },
+  {
+   "file": "m11.jpg",
+   "scene": "재료",
+   "wall_sec": 8.3,
+   "load_sec": 0.01,
+   "eval_tokens": 640,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "호박",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "애호박",
+    "호박"
+   ],
+   "predicted": [
+    "호박"
+   ],
+   "hit": [
+    "호박"
+   ],
+   "missed": [
+    "애호박"
+   ],
+   "false_positive": [],
+   "recall": 0.5,
+   "fp_rate": 0.0
+  },
+  {
+   "file": "m12.jpg",
+   "scene": "요리",
+   "wall_sec": 9.62,
+   "load_sec": 0.01,
+   "eval_tokens": 699,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크림치즈",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "바질",
+    "양파",
+    "오이",
+    "올리브",
+    "치즈",
+    "토마토"
+   ],
+   "predicted": [
+    "크림치즈",
+    "토마토"
+   ],
+   "hit": [
+    "토마토"
+   ],
+   "missed": [
+    "바질",
+    "양파",
+    "오이",
+    "올리브",
+    "치즈"
+   ],
+   "false_positive": [
+    "크림치즈"
+   ],
+   "recall": 0.167,
+   "fp_rate": 0.5
+  },
+  {
+   "file": "m13.jpg",
+   "scene": "요리",
+   "wall_sec": 3.01,
+   "load_sec": 0.01,
+   "eval_tokens": 147,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "토마토",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "크랩 스프리트",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "아보카도",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "밀크",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "버터",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "버거 빵",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "빵",
+    "새우",
+    "아보카도",
+    "토마토"
+   ],
+   "predicted": [
+    "밀크",
+    "버거빵",
+    "버터",
+    "아보카도",
+    "크랩스프리트",
+    "토마토"
+   ],
+   "hit": [
+    "아보카도",
+    "토마토"
+   ],
+   "missed": [
+    "빵",
+    "새우"
+   ],
+   "false_positive": [
+    "밀크",
+    "버거빵",
+    "버터",
+    "크랩스프리트"
+   ],
+   "recall": 0.5,
+   "fp_rate": 0.667
+  },
+  {
+   "file": "m14.jpg",
+   "scene": "재료",
+   "wall_sec": 1.73,
+   "load_sec": 0.01,
+   "eval_tokens": 36,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "오렌지 페퍼",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "파프리카"
+   ],
+   "predicted": [
+    "오렌지페퍼"
+   ],
+   "hit": [],
+   "missed": [
+    "파프리카"
+   ],
+   "false_positive": [
+    "오렌지페퍼"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0
+  },
+  {
+   "file": "m15.jpg",
+   "scene": "요리",
+   "wall_sec": 2.43,
+   "load_sec": 0.01,
+   "eval_tokens": 95,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "strawberries",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "cucumber",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "lettuce",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "onions",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [
+    "strawberries",
+    "cucumber",
+    "lettuce",
+    "onions"
+   ],
+   "required": [
+    "딸기",
+    "양상추",
+    "양파",
+    "오이"
+   ],
+   "predicted": [
+    "cucumber",
+    "lettuce",
+    "onions",
+    "strawberries"
+   ],
+   "hit": [],
+   "missed": [
+    "딸기",
+    "양상추",
+    "양파",
+    "오이"
+   ],
+   "false_positive": [
+    "cucumber",
+    "lettuce",
+    "onions",
+    "strawberries"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0
+  },
+  {
+   "file": "m16.jpg",
+   "scene": "요리",
+   "wall_sec": 9.29,
+   "load_sec": 0.01,
+   "eval_tokens": 641,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "오렌지",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "감자",
+     "quantity": null,
+     "confidence": 0.8
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    },
+    {
+     "name": "버섯",
+     "quantity": null,
+     "confidence": 0.7
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "대파",
+    "돼지고기",
+    "양상추",
+    "오렌지",
+    "오이"
+   ],
+   "predicted": [
+    "감자",
+    "버섯",
+    "오렌지"
+   ],
+   "hit": [
+    "오렌지"
+   ],
+   "missed": [
+    "대파",
+    "돼지고기",
+    "양상추",
+    "오이"
+   ],
+   "false_positive": [
+    "감자",
+    "버섯"
+   ],
+   "recall": 0.2,
+   "fp_rate": 0.667
+  },
+  {
+   "file": "m17.jpg",
+   "scene": "재료",
+   "wall_sec": 2.17,
+   "load_sec": 0.01,
+   "eval_tokens": 74,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "오징어",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "새우",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "레몬",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "굴",
+    "레몬",
+    "새우"
+   ],
+   "predicted": [
+    "레몬",
+    "새우",
+    "오징어"
+   ],
+   "hit": [
+    "레몬",
+    "새우"
+   ],
+   "missed": [
+    "굴"
+   ],
+   "false_positive": [
+    "오징어"
+   ],
+   "recall": 0.667,
+   "fp_rate": 0.333
+  },
+  {
+   "file": "m18.jpg",
+   "scene": "요리",
+   "wall_sec": 9.13,
+   "load_sec": 0.01,
+   "eval_tokens": 639,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "물",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "고기",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "가재",
+    "라임"
+   ],
+   "predicted": [
+    "돼지고기",
+    "물"
+   ],
+   "hit": [],
+   "missed": [
+    "가재",
+    "라임"
+   ],
+   "false_positive": [
+    "돼지고기",
+    "물"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0
+  },
+  {
+   "file": "m19.jpg",
+   "scene": "요리",
+   "wall_sec": 2.09,
+   "load_sec": 0.01,
+   "eval_tokens": 52,
+   "schema_ok": true,
+   "detected": [
+    {
+     "name": "토스트",
+     "quantity": null,
+     "confidence": 0.9
+    },
+    {
+     "name": "계란",
+     "quantity": null,
+     "confidence": 0.9
+    }
+   ],
+   "non_korean": [],
+   "required": [
+    "계란",
+    "빵"
+   ],
+   "predicted": [
+    "계란",
+    "빵"
+   ],
+   "hit": [
+    "계란",
+    "빵"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  }
+ ]
+}

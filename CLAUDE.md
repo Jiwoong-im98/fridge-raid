@@ -27,7 +27,7 @@
 
 ## 저장소
 - GitHub 저장소 `fridge-raid` = 이 작업 폴더 전체. 화면 표시 이름은 "냉장고 레시피"
-- 기준 문서: `stages/01-planning/output/` 의 PRD.md(v0.2.1)·TRD.md(v0.1.1)·SCREENS.md(v0.1.1)·decisions.md
+- 기준 문서: `stages/01-planning/output/` 의 PRD.md(v0.2.2)·TRD.md(v0.1.2)·SCREENS.md(v0.1.1)·decisions.md
 
 ## 언어
 - 문서·커밋 메시지·UI 문구: 한국어

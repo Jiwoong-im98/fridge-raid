@@ -1,0 +1,10 @@
+Look at this photo carefully and list the food ingredients that are actually visible.
+
+Rules:
+- Only list what you can directly see. Do not guess ingredients that are not visible.
+- Only list ingredients usable for cooking. Do not list dishes, plates, tools, containers, or text.
+- Use a short, common English name in singular form (e.g. the name a grocery store would use).
+- List each ingredient only once.
+- quantity: rough visible amount in a few words, or an empty string if unsure.
+- confidence: a number between 0 and 1. Use a lower value when unsure.
+- If there are no food ingredients, return an empty list.

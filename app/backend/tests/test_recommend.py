@@ -151,6 +151,7 @@ def test_recipe_detail_with_owned(client, llm, session_factory):
     detail = client.get(f"/api/recipes/{pork['recipe_id']}", params={"analysis_id": aid}).json()
     owned = {i["name"]: i["owned"] for i in detail["ingredients"]}
     assert owned == {"계란": True, "돼지고기": False, "간장": True}
+    assert [i["is_basic_seasoning"] for i in detail["ingredients"]] == [False, False, True]
     assert detail["source"] == "ai" and detail["reviewed"] is False and len(detail["steps"]) == 4
     plain = client.get(f"/api/recipes/{pork['recipe_id']}").json()
     assert all(i["owned"] is None for i in plain["ingredients"])

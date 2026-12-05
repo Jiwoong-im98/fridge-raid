@@ -71,6 +71,7 @@ class RecipeIngredientOut(BaseModel):
     name: str
     amount: str
     is_optional: bool
+    is_basic_seasoning: bool = Field(description="기본 양념 여부. 화면은 토글이 켜져 있으면 '기본 양념'으로 표시한다")
     owned: bool | None = Field(None, description="analysis_id 를 주면 확정 재료 기준으로 계산")
 
 

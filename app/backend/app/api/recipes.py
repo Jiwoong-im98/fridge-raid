@@ -15,7 +15,7 @@ from app.models import Analysis, AnalysisStatus, Recipe
 from app.schemas.api import RecipeDetail, RecipeIngredientOut, RecommendRequest, RecommendResponse
 from app.services import recommender
 from app.services.budget import Budget
-from app.services.generator import generate
+from app.services.generator import generate, is_seasoning
 from app.services.normalizer import clean, key, same_ingredient
 from app.services.ollama_client import OllamaClient
 
@@ -99,7 +99,7 @@ def recipe_detail(recipe_id: int, analysis_id: uuid.UUID | None = None, db: Sess
         model_version=recipe.model_version,
         ingredients=[
             RecipeIngredientOut(
-                name=i.raw_name, amount=i.amount, is_optional=i.is_optional,
+                name=i.raw_name, amount=i.amount, is_optional=i.is_optional, is_basic_seasoning=is_seasoning(i.raw_name),
                 owned=None if have is None else any(same_ingredient(i.raw_name, h) for h in have),
             )
             for i in recipe.ingredients

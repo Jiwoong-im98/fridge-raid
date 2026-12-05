@@ -1,0 +1,273 @@
+// 05-frontend 화면 캡처. 백엔드·Ollama·next dev(3000) 가 켜져 있어야 한다. 사진은 커밋하지 않는다.
+// 헤드리스 Chrome + CDP(내장 WebSocket)로 화면을 진행하며 캡처한다.
+// usage: node shots.mjs <chrome.exe> <photo.jpg> <outDir>
+import { spawn } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+
+const [chrome, photo, outDir] = process.argv.slice(2);
+mkdirSync(outDir, { recursive: true });
+const BASE = "http://localhost:3000";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+
+const port = 9333;
+const proc = spawn(chrome, [
+  "--headless=new", `--remote-debugging-port=${port}`, "--no-first-run", "--disable-gpu",
+  `--user-data-dir=${join(tmpdir(), "fr-cdp-profile")}`, "--lang=ko-KR", "about:blank",
+], { stdio: "ignore" });
+
+let target;
+for (let i = 0; i < 40 && !target; i++) {
+  await sleep(250);
+  try {
+    const list = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
+    target = list.find((t) => t.type === "page");
+  } catch {}
+}
+const ws = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((r) => (ws.onopen = r));
+let id = 0;
+const pending = new Map();
+ws.onmessage = (m) => {
+  const d = JSON.parse(m.data);
+  if (d.id && pending.has(d.id)) {
+    const { res, rej } = pending.get(d.id);
+    pending.delete(d.id);
+    if (d.error) rej(new Error(JSON.stringify(d.error)));
+    else res(d.result);
+  }
+};
+const send = (method, params = {}) =>
+  new Promise((res, rej) => {
+    const i = ++id;
+    pending.set(i, { res, rej });
+    ws.send(JSON.stringify({ id: i, method, params }));
+  });
+
+const evaluate = async (expr) => {
+  const r = await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true });
+  if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? "eval failed");
+  return r.result.value;
+};
+const waitFor = async (expr, timeout = 15000, label = expr) => {
+  const t0 = Date.now();
+  while (Date.now() - t0 < timeout) {
+    if (await evaluate(`!!(${expr})`).catch(() => false)) return Date.now() - t0;
+    await sleep(250);
+  }
+  throw new Error(`timeout: ${label}`);
+};
+const shot = async (name, full = false) => {
+  if (full) {
+    const h = await evaluate("document.documentElement.scrollHeight");
+    await send("Emulation.setDeviceMetricsOverride", { width: 390, height: Math.max(844, h), deviceScaleFactor: 2, mobile: true });
+    await sleep(400);
+  }
+  const { data } = await send("Page.captureScreenshot", { format: "png" });
+  if (full) await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  writeFileSync(join(outDir, `${name}.png`), Buffer.from(data, "base64"));
+  log("shot", name);
+};
+const clickText = (text, sel = "button,a") =>
+  evaluate(`(() => { const el = [...document.querySelectorAll(${JSON.stringify(sel)})].find(e => e.textContent.trim().includes(${JSON.stringify(text)})); if (!el) throw new Error("no element: ${text}"); el.click(); return true; })()`);
+const goto = async (url) => {
+  await send("Page.navigate", { url });
+  await waitFor("document.readyState === 'complete'");
+  await sleep(800);
+};
+const setFile = async (path) => {
+  const { root } = await send("DOM.getDocument", {});
+  const { nodeId } = await send("DOM.querySelector", { nodeId: root.nodeId, selector: 'input[aria-label="앨범에서 사진 선택"]' });
+  await send("DOM.setFileInputFiles", { nodeId, files: [path] });
+  await sleep(500);
+};
+const typeInto = async (selector, text) => {
+  await evaluate(`document.querySelector(${JSON.stringify(selector)}).focus()`);
+  await send("Input.insertText", { text });
+};
+const key = (k) =>
+  send("Input.dispatchKeyEvent", { type: "keyDown", key: k, code: k, windowsVirtualKeyCode: k === "Enter" ? 13 : 27 }).then(() =>
+    send("Input.dispatchKeyEvent", { type: "keyUp", key: k, code: k }),
+  );
+
+// Fetch 가로채기: urlPattern 에 맞는 요청에 정해진 응답을 돌려준다
+const mocks = [];
+ws.addEventListener("message", async (m) => {
+  const d = JSON.parse(m.data);
+  if (d.method !== "Fetch.requestPaused") return;
+  const { requestId, request } = d.params;
+  const mk = mocks.find((x) => request.url.includes(x.part) && request.method !== "OPTIONS");
+  if (!mk) return send("Fetch.continueRequest", { requestId });
+  if (mk.delay) await sleep(mk.delay);
+  await send("Fetch.fulfillRequest", {
+    requestId, responseCode: mk.status,
+    responseHeaders: [{ name: "Content-Type", value: "application/json" }, { name: "Access-Control-Allow-Origin", value: "*" }],
+    body: Buffer.from(JSON.stringify(typeof mk.body === "function" ? mk.body(request) : mk.body)).toString("base64"),
+  });
+});
+const mock = async (part, status, body, delay = 0) => {
+  mocks.splice(0, mocks.length, { part, status, body, delay });
+  await send("Fetch.enable", { patterns: [{ urlPattern: "*/api/*" }] });
+};
+const unmock = async () => { mocks.length = 0; await send("Fetch.disable"); };
+
+const timings = {};
+try {
+  await send("Page.enable");
+  await send("DOM.enable");
+  await send("Network.enable");
+  await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+
+  // SCR-01
+  await goto(BASE + "/");
+  await shot("01-upload-empty");
+  const bad = join(tmpdir(), "not-image.txt");
+  writeFileSync(bad, "not an image");
+  await setFile(bad);
+  await shot("01-upload-error-type");
+  await setFile(photo);
+  await shot("01-upload-preview");
+
+  // SCR-02 오류: 분석 요청을 막아서 연결 실패를 재현
+  await mock("/api/analyze", 503, { error: { code: "ERR-04", message: "AI 서버에 연결할 수 없어요", step: "recognize" } }, 1500);
+  await clickText("재료 분석");
+  await waitFor(`document.body.innerText.includes("다시 시도")`);
+  await shot("02-error-ollama");
+  await unmock();
+  await send("Network.setBlockedURLs", { urls: ["*/api/analyze*"] });
+  await clickText("다시 시도");
+  await waitFor(`document.body.innerText.includes("백엔드 서버")`);
+  await shot("02-error-network");
+  await send("Network.setBlockedURLs", { urls: [] });
+  await clickText("처음으로");
+  await setFile(photo);
+
+  // SCR-02 취소 → SCR-01 사진 유지
+  await clickText("재료 분석");
+  await sleep(1500);
+  await clickText("취소");
+  await sleep(500);
+  timings.cancelKeepsPhoto = await evaluate(`!!document.querySelector('img[alt="선택한 사진 미리보기"]')`);
+  log("cancel keeps photo:", timings.cancelKeepsPhoto);
+
+  // SCR-02 인식 → SCR-03
+  let t0 = Date.now();
+  await clickText("재료 분석");
+  await sleep(2500);
+  await shot("02-recognizing");
+  await waitFor(`location.pathname.startsWith("/analyses/") && document.body.innerText.includes("레시피 추천")`, 80000, "SCR-03");
+  timings.analyzeMs = Date.now() - t0;
+  await sleep(500);
+  const analysisPath = await evaluate("location.pathname");
+  await shot("03-confirm");
+  timings.chips = await evaluate(`[...document.querySelectorAll('[aria-label="재료 목록"] li')].map(li => li.innerText.replace(/\\s+/g," ").trim())`);
+  log("chips", timings.chips);
+
+  // 칩 수정 시트
+  await evaluate(`document.querySelector('[aria-label="재료 목록"] li button').click()`);
+  await sleep(500);
+  await shot("03-edit-sheet");
+  await evaluate(`(() => { const i = document.querySelector('input[aria-label="재료 이름"]'); i.select(); })()`);
+  await send("Input.insertText", { text: "대파" });
+  await sleep(900);
+  await shot("03-edit-sheet-typing");
+  await key("Escape");
+  await sleep(300);
+
+  // 자동완성 (300ms 디바운스)
+  await typeInto('input[aria-label="재료 추가"]', "감자");
+  await sleep(1200);
+  await shot("03-autocomplete");
+  timings.autocomplete = await evaluate(`[...document.querySelectorAll('[role="listbox"] li')].map(l => l.innerText.trim())`);
+  await clickText("감자", '[role="listbox"] button').catch(() => clickText("감", '[role="listbox"] button'));
+  await sleep(300);
+
+  // SCR-02 추천 → SCR-04
+  t0 = Date.now();
+  await clickText("레시피 추천");
+  await sleep(3000);
+  await shot("02-recommending");
+  await waitFor(`location.pathname.endsWith("/results") && document.body.innerText.includes("재료 다시 고르기")`, 90000, "SCR-04");
+  timings.recommendMs = Date.now() - t0;
+  await sleep(500);
+  await shot("04-results");
+  await shot("04-results-full", true);
+
+  // 새로고침 복구 (sessionStorage 를 지워서 API-04 로만 복구)
+  await evaluate("sessionStorage.clear()");
+  await send("Page.reload");
+  await waitFor(`document.body.innerText.includes("재료 다시 고르기")`, 20000, "recover");
+  await sleep(500);
+  await shot("04-results-recovered-api04");
+
+  // SCR-05
+  await evaluate(`document.querySelector('ol a').click()`);
+  await waitFor(`document.body.innerText.includes("만드는 법")`, 15000, "SCR-05");
+  await sleep(500);
+  await shot("05-detail");
+  await shot("05-detail-full", true);
+  timings.detailLabels = await evaluate(`[...document.querySelectorAll('article ul li')].map(l => l.innerText.replace(/\\s+/g," ").trim())`);
+
+  // AI 레시피 상세(있으면)
+  await goto(BASE + analysisPath + "/results");
+  const aiIdx = await evaluate(`[...document.querySelectorAll('ol a')].findIndex(a => a.innerText.includes("AI 생성"))`);
+  if (aiIdx >= 0) {
+    await evaluate(`document.querySelectorAll('ol a')[${aiIdx}].click()`);
+    await waitFor(`document.body.innerText.includes("만드는 법")`, 15000, "SCR-05 ai");
+    await sleep(500);
+    await shot("05-detail-ai-full", true);
+  }
+
+  // 칩 연달아 삭제 → 0개 (버튼 비활성)
+  await goto(BASE + analysisPath);
+  await evaluate(`[...document.querySelectorAll('button[aria-label$=" 삭제"]')].forEach(b => b.click())`);
+  await sleep(500);
+  timings.chipsAfterDeleteAll = await evaluate(`document.querySelectorAll('[aria-label="재료 목록"] li').length`);
+  await shot("03-all-deleted");
+
+  // SCR-04 빈 상태 (가로챈 응답)
+  await typeInto('input[aria-label="재료 추가"]', "계란");
+  await sleep(500);
+  await key("Enter");
+  await sleep(300);
+  await mock("/api/recipes/recommend", 200, () => ({ analysis_id: analysisPath.split("/")[2], status: "completed", recommendations: [], generated_count: 0, shortfall: 3, empty_reason: "no_match", elapsed_ms: 1000 }), 1000);
+  await clickText("레시피 추천");
+  await waitFor(`location.pathname.endsWith("/results") && document.body.innerText.includes("찾지 못했어요")`, 20000, "empty result");
+  await sleep(500);
+  await shot("04-results-empty");
+  await unmock();
+
+  // SCR-03 인식 0개 (가로챈 응답) → 빈 상태 + 자동완성 입력
+  await goto(BASE + "/");
+  await setFile(photo);
+  await mock("/api/analyze", 200, { analysis_id: analysisPath.split("/")[2], status: "awaiting_confirmation", ingredients: [], unregistered: ["jar"], model_version: "qwen2.5vl:3b", prompt_version: "recognize_v3", elapsed_ms: 3000 }, 500);
+  await clickText("재료 분석");
+  await waitFor(`document.body.innerText.includes("재료를 찾지 못했어요")`, 20000, "empty recognition");
+  await unmock();
+  await sleep(500);
+  await shot("03-empty-recognition");
+
+  // SCR-03 '확인 필요' 칩 (가로챈 응답: 신뢰도 0.5 미만 2개)
+  await goto(BASE + "/");
+  await setFile(photo);
+  const ing = (name, quantity, confidence) => ({ name, ingredient_id: null, quantity, confidence, low_confidence: confidence < 0.5 });
+  await mock("/api/analyze", 200, { analysis_id: analysisPath.split("/")[2], status: "awaiting_confirmation",
+    ingredients: [ing("계란", "6개", 0.9), ing("양파", "2개", 0.8), ing("대파", "1단", 0.8), ing("두부", "1모", 0.7), ing("우유", "1팩", 0.9), ing("김치", "", 0.6), ing("애호박", "", 0.4), ing("버섯", "", 0.3)],
+    unregistered: [], model_version: "qwen2.5vl:3b", prompt_version: "recognize_v3", elapsed_ms: 3000 }, 500);
+  await clickText("재료 분석");
+  await waitFor(`document.body.innerText.includes("확인 필요")`, 20000, "low confidence");
+  await unmock();
+  await sleep(500);
+  await shot("03-needs-check");
+} catch (e) {
+  log("FAIL", e.message);
+  await shot("zz-failure").catch(() => {});
+  process.exitCode = 1;
+} finally {
+  writeFileSync(join(outDir, "..", "run-log.json"), JSON.stringify(timings, null, 2));
+  console.log(JSON.stringify(timings, null, 2));
+  ws.close();
+  proc.kill();
+}

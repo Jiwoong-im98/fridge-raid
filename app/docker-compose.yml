@@ -1,18 +1,14 @@
 name: fridge-raid
 
-# TRD 8.2. 실행: app/ 에서 `docker compose up --build`
-# Ollama는 컨테이너가 아니라 Windows에 직접 설치한다 (TD-01).
+# TRD 8.2. 실행: app/ 에서 `docker compose up -d --build` → http://localhost:3000
+# Ollama는 컨테이너가 아니라 Windows에 직접 설치한다 (TD-01). 모델 받기는 README 참고.
+# 백엔드 코드를 고치며 개발할 때: docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db backend
 services:
   frontend:
     build: ./frontend
     ports: ["3000:3000"]
-    environment:
-      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
-      - /app/.next
     depends_on: [backend]
+    restart: unless-stopped
 
   backend:
     build: ./backend
@@ -20,11 +16,11 @@ services:
     env_file: .env
     extra_hosts: ["host.docker.internal:host-gateway"]
     volumes:
-      - ./backend/app:/app/app
-      - ./data/uploads:/app/uploads
-      - ./db/seed:/app/seed:ro
+      - ./data/uploads:/app/uploads   # 업로드 사진 (D-05: 30일 뒤 자동 삭제, 커밋 안 함)
+      - ./db/seed:/app/seed:ro        # seed 재료·레시피 (06)
     depends_on:
       db: { condition: service_healthy }
+    restart: unless-stopped
 
   db:
     image: postgres:16
@@ -36,6 +32,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    restart: unless-stopped
 
 volumes:
   pgdata:

@@ -1,0 +1,2007 @@
+{
+ "f01.jpg": {
+  "file": "f01.jpg",
+  "scene": "냉장고",
+  "analyze_status": 200,
+  "analyze_sec": 15.54,
+  "analysis_id": "4d830c2c-ded8-4b60-9ba5-be2ce1abbfff",
+  "names": [
+   "당근",
+   "셀러리",
+   "딜",
+   "양파",
+   "고추"
+  ],
+  "unregistered": [],
+  "required": [
+   "당근",
+   "오이"
+  ],
+  "predicted": [
+   "고추",
+   "당근",
+   "딜",
+   "셀러리",
+   "양파"
+  ],
+  "hit": [
+   "당근"
+  ],
+  "missed": [
+   "오이"
+  ],
+  "false_positive": [
+   "고추",
+   "셀러리",
+   "양파"
+  ],
+  "recall": 0.5,
+  "fp_rate": 0.6,
+  "recommend_status": 200,
+  "recommend_sec": 0.04,
+  "n_results": 4,
+  "db_count": 4,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "버섯볶음(DB 50%)",
+   "감자채볶음(DB 50%)",
+   "어묵볶음(DB 50%)"
+  ],
+  "ai_ids": []
+ },
+ "m01.jpg": {
+  "file": "m01.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 2.51,
+  "analysis_id": "7a422364-f0d4-4d2d-964c-135337b4fc41",
+  "names": [
+   "브로콜리",
+   "당근",
+   "아스파라거스",
+   "양상추",
+   "파프리카"
+  ],
+  "unregistered": [],
+  "required": [
+   "당근",
+   "배추",
+   "브로콜리",
+   "아스파라거스",
+   "파프리카"
+  ],
+  "predicted": [
+   "당근",
+   "브로콜리",
+   "아스파라거스",
+   "양상추",
+   "파프리카"
+  ],
+  "hit": [
+   "당근",
+   "브로콜리",
+   "아스파라거스",
+   "파프리카"
+  ],
+  "missed": [
+   "배추"
+  ],
+  "false_positive": [
+   "양상추"
+  ],
+  "recall": 0.8,
+  "fp_rate": 0.2,
+  "recommend_status": 200,
+  "recommend_sec": 29.32,
+  "n_results": 3,
+  "db_count": 1,
+  "generated": 2,
+  "generation_error": null,
+  "top3": [
+   "브로콜리무침(DB 100%)",
+   "브로콜리 참기름 볶음(AI 100%)",
+   "당근 파프리카 볶음(AI 100%)"
+  ],
+  "ai_ids": [
+   72,
+   73
+  ]
+ },
+ "m02.jpg": {
+  "file": "m02.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 2.1,
+  "analysis_id": "58f91075-85ce-4423-9171-1e73ce9d8ac8",
+  "names": [
+   "애호박",
+   "토마토",
+   "가지"
+  ],
+  "unregistered": [],
+  "required": [
+   "가지",
+   "애호박",
+   "토마토"
+  ],
+  "predicted": [
+   "가지",
+   "애호박",
+   "토마토"
+  ],
+  "hit": [
+   "가지",
+   "애호박",
+   "토마토"
+  ],
+  "missed": [],
+  "false_positive": [],
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 14.89,
+  "n_results": 3,
+  "db_count": 2,
+  "generated": 1,
+  "generation_error": null,
+  "top3": [
+   "애호박볶음(DB 100%)",
+   "가지볶음(DB 50%)",
+   "애호박 토마토 볶음(AI 100%)"
+  ],
+  "ai_ids": [
+   74
+  ]
+ },
+ "m03.jpg": {
+  "file": "m03.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 3.23,
+  "analysis_id": "cccced5d-b754-4fbd-9797-4320ce79cadc",
+  "names": [
+   "오이",
+   "양파",
+   "토마토",
+   "마요네즈",
+   "식초",
+   "설탕",
+   "소금",
+   "후추"
+  ],
+  "unregistered": [],
+  "required": [
+   "양파",
+   "오이",
+   "토마토"
+  ],
+  "predicted": [
+   "마요네즈",
+   "설탕",
+   "소금",
+   "식초",
+   "양파",
+   "오이",
+   "토마토",
+   "후추"
+  ],
+  "hit": [
+   "양파",
+   "오이",
+   "토마토"
+  ],
+  "missed": [],
+  "false_positive": [
+   "소금",
+   "식초"
+  ],
+  "recall": 1.0,
+  "fp_rate": 0.25,
+  "recommend_status": 200,
+  "recommend_sec": 0.04,
+  "n_results": 4,
+  "db_count": 4,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "오이무침(DB 100%)",
+   "버섯볶음(DB 50%)",
+   "감자채볶음(DB 50%)"
+  ],
+  "ai_ids": []
+ },
+ "m04.jpg": {
+  "file": "m04.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 2.49,
+  "analysis_id": "68ddb076-b71f-41b0-9a8c-0bb297d699b6",
+  "names": [
+   "당근",
+   "애호박",
+   "셀러리",
+   "양파"
+  ],
+  "unregistered": [],
+  "required": [
+   "당근",
+   "셀러리",
+   "애호박"
+  ],
+  "predicted": [
+   "당근",
+   "셀러리",
+   "애호박",
+   "양파"
+  ],
+  "hit": [
+   "당근",
+   "셀러리",
+   "애호박"
+  ],
+  "missed": [],
+  "false_positive": [
+   "양파"
+  ],
+  "recall": 1.0,
+  "fp_rate": 0.25,
+  "recommend_status": 200,
+  "recommend_sec": 0.03,
+  "n_results": 5,
+  "db_count": 5,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "애호박볶음(DB 100%)",
+   "버섯볶음(DB 50%)",
+   "감자채볶음(DB 50%)"
+  ],
+  "ai_ids": []
+ },
+ "m05.jpg": {
+  "file": "m05.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 2.31,
+  "analysis_id": "e58ef92a-bbc8-4241-b2ee-574fb9fc4c14",
+  "names": [
+   "오이",
+   "피망",
+   "그린빈",
+   "토마토"
+  ],
+  "unregistered": [],
+  "required": [
+   "대파",
+   "오이",
+   "토마토",
+   "파프리카"
+  ],
+  "predicted": [
+   "그린빈",
+   "오이",
+   "토마토",
+   "파프리카"
+  ],
+  "hit": [
+   "오이",
+   "토마토",
+   "파프리카"
+  ],
+  "missed": [
+   "대파"
+  ],
+  "false_positive": [
+   "그린빈"
+  ],
+  "recall": 0.75,
+  "fp_rate": 0.25,
+  "recommend_status": 200,
+  "recommend_sec": 29.91,
+  "n_results": 3,
+  "db_count": 1,
+  "generated": 2,
+  "generation_error": null,
+  "top3": [
+   "오이무침(DB 100%)",
+   "오이 토마토 샐러드(AI 100%)",
+   "피망 오이 볶음(AI 100%)"
+  ],
+  "ai_ids": [
+   75,
+   76
+  ]
+ },
+ "m06.jpg": {
+  "file": "m06.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 2.03,
+  "analysis_id": "d60e2b6e-67b6-449c-9d95-460bfe17f7c6",
+  "names": [
+   "오이",
+   "토마토"
+  ],
+  "unregistered": [],
+  "required": [
+   "오이",
+   "토마토"
+  ],
+  "predicted": [
+   "오이",
+   "토마토"
+  ],
+  "hit": [
+   "오이",
+   "토마토"
+  ],
+  "missed": [],
+  "false_positive": [],
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 26.53,
+  "n_results": 3,
+  "db_count": 1,
+  "generated": 2,
+  "generation_error": null,
+  "top3": [
+   "오이무침(DB 100%)",
+   "오이 간장 샐러드(AI 100%)",
+   "토마토 고춧가루 볶음(AI 100%)"
+  ],
+  "ai_ids": [
+   77,
+   78
+  ]
+ },
+ "m07.jpg": {
+  "file": "m07.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 2.33,
+  "analysis_id": "d8611391-b89f-4412-a3f3-5ba9cd27509a",
+  "names": [
+   "무",
+   "애호박"
+  ],
+  "unregistered": [],
+  "required": [
+   "무",
+   "애호박"
+  ],
+  "predicted": [
+   "무",
+   "애호박"
+  ],
+  "hit": [
+   "무",
+   "애호박"
+  ],
+  "missed": [],
+  "false_positive": [],
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 13.82,
+  "n_results": 3,
+  "db_count": 2,
+  "generated": 1,
+  "generation_error": null,
+  "top3": [
+   "애호박볶음(DB 100%)",
+   "무생채(DB 100%)",
+   "간단한 무 볶음(AI 100%)"
+  ],
+  "ai_ids": [
+   79
+  ]
+ },
+ "m08.jpg": {
+  "file": "m08.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 2.63,
+  "analysis_id": "80a5ea78-f851-4cb3-b368-a96223be68db",
+  "names": [
+   "그린빈",
+   "무",
+   "오이",
+   "가지",
+   "브로콜리"
+  ],
+  "unregistered": [],
+  "required": [
+   "가지",
+   "그린빈",
+   "무",
+   "브로콜리",
+   "오이"
+  ],
+  "predicted": [
+   "가지",
+   "그린빈",
+   "무",
+   "브로콜리",
+   "오이"
+  ],
+  "hit": [
+   "가지",
+   "그린빈",
+   "무",
+   "브로콜리",
+   "오이"
+  ],
+  "missed": [],
+  "false_positive": [],
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 0.03,
+  "n_results": 4,
+  "db_count": 4,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "오이무침(DB 100%)",
+   "브로콜리무침(DB 100%)",
+   "무생채(DB 100%)"
+  ],
+  "ai_ids": []
+ },
+ "m09.jpg": {
+  "file": "m09.jpg",
+  "scene": "요리",
+  "analyze_status": 200,
+  "analyze_sec": 2.56,
+  "analysis_id": "41e24c01-011a-4cae-a07f-bd4fe8c6cfe2",
+  "names": [
+   "브로콜리",
+   "망고",
+   "토마토",
+   "오이",
+   "완두콩"
+  ],
+  "unregistered": [],
+  "required": [
+   "브로콜리",
+   "양상추",
+   "오이",
+   "토마토",
+   "호박"
+  ],
+  "predicted": [
+   "망고",
+   "브로콜리",
+   "오이",
+   "완두콩",
+   "토마토"
+  ],
+  "hit": [
+   "브로콜리",
+   "오이",
+   "토마토"
+  ],
+  "missed": [
+   "양상추",
+   "호박"
+  ],
+  "false_positive": [
+   "망고"
+  ],
+  "recall": 0.6,
+  "fp_rate": 0.2,
+  "recommend_status": 200,
+  "recommend_sec": 16.05,
+  "n_results": 3,
+  "db_count": 2,
+  "generated": 1,
+  "generation_error": null,
+  "top3": [
+   "오이무침(DB 100%)",
+   "브로콜리무침(DB 100%)",
+   "브로콜리 망고 샐러드(AI 100%)"
+  ],
+  "ai_ids": [
+   80
+  ]
+ },
+ "m10.jpg": {
+  "file": "m10.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 2.46,
+  "analysis_id": "0f128cda-ba6c-4d11-a49f-82c1fa3fdebd",
+  "names": [
+   "바나나",
+   "사과",
+   "호박"
+  ],
+  "unregistered": [
+   "coconut"
+  ],
+  "required": [
+   "감자",
+   "바나나",
+   "양배추"
+  ],
+  "predicted": [
+   "바나나",
+   "사과",
+   "호박"
+  ],
+  "hit": [
+   "바나나"
+  ],
+  "missed": [
+   "감자",
+   "양배추"
+  ],
+  "false_positive": [
+   "사과",
+   "호박"
+  ],
+  "recall": 0.333,
+  "fp_rate": 0.667,
+  "recommend_status": 200,
+  "recommend_sec": 22.36,
+  "n_results": 3,
+  "db_count": 1,
+  "generated": 2,
+  "generation_error": null,
+  "top3": [
+   "애호박볶음(DB 100%)",
+   "호박 사과 식초 샐러드(AI 100%)",
+   "바나나 간장 볶음(AI 100%)"
+  ],
+  "ai_ids": [
+   82,
+   81
+  ]
+ },
+ "m11.jpg": {
+  "file": "m11.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 2.44,
+  "analysis_id": "94bddd65-3383-4939-980b-9771704b4605",
+  "names": [
+   "애호박",
+   "호박",
+   "오이",
+   "멜론"
+  ],
+  "unregistered": [],
+  "required": [
+   "애호박",
+   "호박"
+  ],
+  "predicted": [
+   "멜론",
+   "애호박",
+   "오이",
+   "호박"
+  ],
+  "hit": [
+   "애호박",
+   "호박"
+  ],
+  "missed": [],
+  "false_positive": [
+   "멜론",
+   "오이"
+  ],
+  "recall": 1.0,
+  "fp_rate": 0.5,
+  "recommend_status": 200,
+  "recommend_sec": 10.15,
+  "n_results": 3,
+  "db_count": 2,
+  "generated": 1,
+  "generation_error": null,
+  "top3": [
+   "애호박볶음(DB 100%)",
+   "오이무침(DB 100%)",
+   "애호박 소금 양념 구이(AI 100%)"
+  ],
+  "ai_ids": [
+   83
+  ]
+ },
+ "m12.jpg": {
+  "file": "m12.jpg",
+  "scene": "요리",
+  "analyze_status": 200,
+  "analyze_sec": 2.81,
+  "analysis_id": "374fccad-33f2-421a-85f5-e49b08bb4152",
+  "names": [
+   "오이",
+   "토마토",
+   "양파",
+   "올리브",
+   "치즈",
+   "양상추"
+  ],
+  "unregistered": [],
+  "required": [
+   "바질",
+   "양파",
+   "오이",
+   "올리브",
+   "치즈",
+   "토마토"
+  ],
+  "predicted": [
+   "양상추",
+   "양파",
+   "오이",
+   "올리브",
+   "치즈",
+   "토마토"
+  ],
+  "hit": [
+   "양파",
+   "오이",
+   "올리브",
+   "치즈",
+   "토마토"
+  ],
+  "missed": [
+   "바질"
+  ],
+  "false_positive": [
+   "양상추"
+  ],
+  "recall": 0.833,
+  "fp_rate": 0.167,
+  "recommend_status": 200,
+  "recommend_sec": 0.03,
+  "n_results": 4,
+  "db_count": 4,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "오이무침(DB 100%)",
+   "버섯볶음(DB 50%)",
+   "감자채볶음(DB 50%)"
+  ],
+  "ai_ids": []
+ },
+ "m13.jpg": {
+  "file": "m13.jpg",
+  "scene": "요리",
+  "analyze_status": 200,
+  "analyze_sec": 2.3,
+  "analysis_id": "ddba47a7-728f-44d0-b1d3-c30811dad372",
+  "names": [
+   "토마토",
+   "새우",
+   "아보카도",
+   "빵"
+  ],
+  "unregistered": [],
+  "required": [
+   "빵",
+   "새우",
+   "아보카도",
+   "토마토"
+  ],
+  "predicted": [
+   "빵",
+   "새우",
+   "아보카도",
+   "토마토"
+  ],
+  "hit": [
+   "빵",
+   "새우",
+   "아보카도",
+   "토마토"
+  ],
+  "missed": [],
+  "false_positive": [],
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 38.09,
+  "n_results": 3,
+  "db_count": 0,
+  "generated": 3,
+  "generation_error": null,
+  "top3": [
+   "새우 토마토 아보카도 샐러드(AI 100%)",
+   "아보카도 토마토 토스트(AI 100%)",
+   "새우 토마토 볶음(AI 100%)"
+  ],
+  "ai_ids": [
+   86,
+   85,
+   84
+  ]
+ },
+ "m14.jpg": {
+  "file": "m14.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 1.63,
+  "analysis_id": "24111b6f-9c2b-4f08-ba0d-b5998956f508",
+  "names": [
+   "고추"
+  ],
+  "unregistered": [],
+  "required": [
+   "파프리카"
+  ],
+  "predicted": [
+   "고추"
+  ],
+  "hit": [],
+  "missed": [
+   "파프리카"
+  ],
+  "false_positive": [
+   "고추"
+  ],
+  "recall": 0.0,
+  "fp_rate": 1.0,
+  "recommend_status": 200,
+  "recommend_sec": 31.74,
+  "n_results": 3,
+  "db_count": 0,
+  "generated": 3,
+  "generation_error": null,
+  "top3": [
+   "매콤 고추 볶음(AI 100%)",
+   "고추 간장 소스 파스타(AI 50%)",
+   "고추 야채 샐러드(AI 33%)"
+  ],
+  "ai_ids": [
+   87,
+   88,
+   89
+  ]
+ },
+ "m15.jpg": {
+  "file": "m15.jpg",
+  "scene": "요리",
+  "analyze_status": 200,
+  "analyze_sec": 2.33,
+  "analysis_id": "40bcfea1-978a-4b90-92b8-cc405390f96a",
+  "names": [
+   "딸기",
+   "오이",
+   "양상추",
+   "양파"
+  ],
+  "unregistered": [],
+  "required": [
+   "딸기",
+   "양상추",
+   "양파",
+   "오이"
+  ],
+  "predicted": [
+   "딸기",
+   "양상추",
+   "양파",
+   "오이"
+  ],
+  "hit": [
+   "딸기",
+   "양상추",
+   "양파",
+   "오이"
+  ],
+  "missed": [],
+  "false_positive": [],
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 0.03,
+  "n_results": 4,
+  "db_count": 4,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "오이무침(DB 100%)",
+   "버섯볶음(DB 50%)",
+   "감자채볶음(DB 50%)"
+  ],
+  "ai_ids": []
+ },
+ "m16.jpg": {
+  "file": "m16.jpg",
+  "scene": "요리",
+  "analyze_status": 200,
+  "analyze_sec": 2.93,
+  "analysis_id": "f0cb4050-90a5-43f2-9d52-992a2aed69f4",
+  "names": [
+   "오이",
+   "양상추",
+   "오렌지",
+   "닭고기",
+   "그린빈",
+   "당근",
+   "면"
+  ],
+  "unregistered": [],
+  "required": [
+   "대파",
+   "돼지고기",
+   "양상추",
+   "오렌지",
+   "오이"
+  ],
+  "predicted": [
+   "그린빈",
+   "당근",
+   "돼지고기",
+   "면",
+   "양상추",
+   "오렌지",
+   "오이"
+  ],
+  "hit": [
+   "돼지고기",
+   "양상추",
+   "오렌지",
+   "오이"
+  ],
+  "missed": [
+   "대파"
+  ],
+  "false_positive": [
+   "그린빈",
+   "당근",
+   "면"
+  ],
+  "recall": 0.8,
+  "fp_rate": 0.429,
+  "recommend_status": 200,
+  "recommend_sec": 0.08,
+  "n_results": 4,
+  "db_count": 4,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "오이무침(DB 100%)",
+   "비빔국수(DB 67%)",
+   "닭가슴살샐러드(DB 67%)"
+  ],
+  "ai_ids": []
+ },
+ "m17.jpg": {
+  "file": "m17.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 2.06,
+  "analysis_id": "a79696e0-534c-4a7b-80ec-f666e5ea3115",
+  "names": [
+   "새우",
+   "굴",
+   "레몬"
+  ],
+  "unregistered": [],
+  "required": [
+   "굴",
+   "레몬",
+   "새우"
+  ],
+  "predicted": [
+   "굴",
+   "레몬",
+   "새우"
+  ],
+  "hit": [
+   "굴",
+   "레몬",
+   "새우"
+  ],
+  "missed": [],
+  "false_positive": [],
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 35.36,
+  "n_results": 3,
+  "db_count": 0,
+  "generated": 3,
+  "generation_error": null,
+  "top3": [
+   "새우굴 레몬 샐러드(AI 100%)",
+   "굴 간장 참기름 볶음(AI 100%)",
+   "새우 레몬 구이(AI 100%)"
+  ],
+  "ai_ids": [
+   92,
+   91,
+   90
+  ]
+ },
+ "m18.jpg": {
+  "file": "m18.jpg",
+  "scene": "요리",
+  "analyze_status": 200,
+  "analyze_sec": 1.83,
+  "analysis_id": "8b826cd6-8353-4460-bd1a-e607cb88b73b",
+  "names": [
+   "랍스터",
+   "라임"
+  ],
+  "unregistered": [],
+  "required": [
+   "가재",
+   "라임"
+  ],
+  "predicted": [
+   "가재",
+   "라임"
+  ],
+  "hit": [
+   "가재",
+   "라임"
+  ],
+  "missed": [],
+  "false_positive": [],
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 45.84,
+  "n_results": 3,
+  "db_count": 0,
+  "generated": 3,
+  "generation_error": null,
+  "top3": [
+   "라임 양념 랍스터 샐러드(AI 100%)",
+   "랍스터 라임 구이(AI 100%)",
+   "랍스터 라임 소스 볶음밥(AI 67%)"
+  ],
+  "ai_ids": [
+   94,
+   93,
+   95
+  ]
+ },
+ "m19.jpg": {
+  "file": "m19.jpg",
+  "scene": "요리",
+  "analyze_status": 200,
+  "analyze_sec": 1.81,
+  "analysis_id": "0eca116e-f6c9-4dfd-9ed3-5a4a323d1122",
+  "names": [
+   "계란",
+   "빵"
+  ],
+  "unregistered": [],
+  "required": [
+   "계란",
+   "빵"
+  ],
+  "predicted": [
+   "계란",
+   "빵"
+  ],
+  "hit": [
+   "계란",
+   "빵"
+  ],
+  "missed": [],
+  "false_positive": [],
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 0.04,
+  "n_results": 5,
+  "db_count": 5,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "프렌치토스트(DB 67%)",
+   "계란국(DB 50%)",
+   "계란말이(DB 50%)"
+  ],
+  "ai_ids": []
+ },
+ "f02.jpg": {
+  "file": "f02.jpg",
+  "scene": "냉장고",
+  "analyze_status": 200,
+  "analyze_sec": 8.22,
+  "analysis_id": "685f878e-c667-4d7e-bf06-0e0613daf0b6",
+  "names": [
+   "물",
+   "양상추",
+   "토마토",
+   "고추",
+   "당근",
+   "오이",
+   "오렌지",
+   "수박",
+   "계란"
+  ],
+  "unregistered": [],
+  "required": [
+   "계란",
+   "양상추",
+   "우유"
+  ],
+  "predicted": [
+   "계란",
+   "고추",
+   "당근",
+   "물",
+   "수박",
+   "양상추",
+   "오렌지",
+   "오이",
+   "토마토"
+  ],
+  "hit": [
+   "계란",
+   "양상추"
+  ],
+  "missed": [
+   "우유"
+  ],
+  "false_positive": [
+   "고추",
+   "당근",
+   "물",
+   "수박",
+   "오이"
+  ],
+  "recall": 0.667,
+  "fp_rate": 0.556,
+  "recommend_status": 200,
+  "recommend_sec": 0.06,
+  "n_results": 6,
+  "db_count": 6,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "오이무침(DB 100%)",
+   "토마토달걀볶음(DB 67%)",
+   "계란국(DB 50%)"
+  ],
+  "ai_ids": []
+ },
+ "f03.jpg": {
+  "file": "f03.jpg",
+  "scene": "냉장고",
+  "analyze_status": 200,
+  "analyze_sec": 3.87,
+  "analysis_id": "82fd90b8-ebad-4938-8135-731e0b725595",
+  "names": [
+   "파슬리",
+   "토마토",
+   "옥수수",
+   "콩"
+  ],
+  "unregistered": [],
+  "required": [
+   "파슬리"
+  ],
+  "predicted": [
+   "옥수수",
+   "콩",
+   "토마토",
+   "파슬리"
+  ],
+  "hit": [
+   "파슬리"
+  ],
+  "missed": [],
+  "false_positive": [
+   "옥수수",
+   "콩",
+   "토마토"
+  ],
+  "recall": 1.0,
+  "fp_rate": 0.75,
+  "recommend_status": 200,
+  "recommend_sec": 43.76,
+  "n_results": 3,
+  "db_count": 0,
+  "generated": 3,
+  "generation_error": null,
+  "top3": [
+   "옥수수 콩 샐러드(AI 100%)",
+   "토마토 파슬리 샐러드(AI 100%)",
+   "파슬리 콩 볶음(AI 100%)"
+  ],
+  "ai_ids": [
+   97,
+   96,
+   98
+  ]
+ },
+ "f04.jpg": {
+  "file": "f04.jpg",
+  "scene": "냉장고",
+  "analyze_status": 200,
+  "analyze_sec": 8.8,
+  "analysis_id": "ddb935f5-4602-4953-8234-06650826e1a1",
+  "names": [
+   "콜라",
+   "두유",
+   "딜",
+   "치즈",
+   "당근",
+   "버터",
+   "빵",
+   "우유",
+   "요거트"
+  ],
+  "unregistered": [
+   "Ocean Spray Light",
+   "7-Up",
+   "Peanuts",
+   "Fruit",
+   "Vegetables"
+  ],
+  "required": [
+   "당근",
+   "두유",
+   "파인애플"
+  ],
+  "predicted": [
+   "당근",
+   "두유",
+   "딜",
+   "버터",
+   "빵",
+   "요거트",
+   "우유",
+   "치즈",
+   "콜라"
+  ],
+  "hit": [
+   "당근",
+   "두유"
+  ],
+  "missed": [
+   "파인애플"
+  ],
+  "false_positive": [
+   "딜",
+   "버터",
+   "빵"
+  ],
+  "recall": 0.667,
+  "fp_rate": 0.333,
+  "recommend_status": 200,
+  "recommend_sec": 21.57,
+  "n_results": 3,
+  "db_count": 1,
+  "generated": 2,
+  "generation_error": null,
+  "top3": [
+   "프렌치토스트(DB 67%)",
+   "요거트 딜 빵 샌드위치(AI 100%)",
+   "콜라 치즈 당근 샐러드(AI 100%)"
+  ],
+  "ai_ids": [
+   100,
+   99
+  ]
+ },
+ "f05.jpg": {
+  "file": "f05.jpg",
+  "scene": "냉장고",
+  "analyze_status": 200,
+  "analyze_sec": 9.0,
+  "analysis_id": "7340cc80-313e-4315-9255-27c2b83384d8",
+  "names": [
+   "사과",
+   "당근",
+   "고추",
+   "토마토"
+  ],
+  "unregistered": [],
+  "required": [
+   "계란",
+   "사과",
+   "우유",
+   "치즈"
+  ],
+  "predicted": [
+   "고추",
+   "당근",
+   "사과",
+   "토마토"
+  ],
+  "hit": [
+   "사과"
+  ],
+  "missed": [
+   "계란",
+   "우유",
+   "치즈"
+  ],
+  "false_positive": [
+   "고추",
+   "토마토"
+  ],
+  "recall": 0.25,
+  "fp_rate": 0.5,
+  "recommend_status": 200,
+  "recommend_sec": 26.88,
+  "n_results": 3,
+  "db_count": 0,
+  "generated": 3,
+  "generation_error": null,
+  "top3": [
+   "고추 토마토 볶음(AI 100%)",
+   "당근 참기름 볶음(AI 100%)",
+   "사과 간장 볶음(AI 100%)"
+  ],
+  "ai_ids": [
+   103,
+   102,
+   101
+  ]
+ },
+ "f06.jpg": {
+  "file": "f06.jpg",
+  "scene": "냉장고",
+  "analyze_status": 200,
+  "analyze_sec": 9.01,
+  "analysis_id": "9cb85b41-8217-4be8-98f0-e661aa1ebbd8",
+  "names": [
+   "토마토",
+   "옥수수",
+   "콩"
+  ],
+  "unregistered": [],
+  "required": [
+   "계란",
+   "양상추",
+   "요거트"
+  ],
+  "predicted": [
+   "옥수수",
+   "콩",
+   "토마토"
+  ],
+  "hit": [],
+  "missed": [
+   "계란",
+   "양상추",
+   "요거트"
+  ],
+  "false_positive": [
+   "옥수수",
+   "콩"
+  ],
+  "recall": 0.0,
+  "fp_rate": 0.667,
+  "recommend_status": 200,
+  "recommend_sec": 40.23,
+  "n_results": 3,
+  "db_count": 0,
+  "generated": 3,
+  "generation_error": null,
+  "top3": [
+   "토마토 볶음밥(AI 50%)",
+   "콩 야채 스테이크(AI 50%)",
+   "옥수수 야채 볶음(AI 33%)"
+  ],
+  "ai_ids": [
+   104,
+   106,
+   105
+  ]
+ },
+ "f07.jpg": {
+  "file": "f07.jpg",
+  "scene": "냉장고",
+  "analyze_status": 200,
+  "analyze_sec": 2.94,
+  "analysis_id": "cbc5ea5a-dfee-44f2-86ae-b7318af09772",
+  "names": [
+   "사과주스",
+   "사과",
+   "빵",
+   "계란",
+   "두유"
+  ],
+  "unregistered": [
+   "beer"
+  ],
+  "required": [
+   "계란",
+   "빵"
+  ],
+  "predicted": [
+   "계란",
+   "두유",
+   "빵",
+   "사과",
+   "사과주스"
+  ],
+  "hit": [
+   "계란",
+   "빵"
+  ],
+  "missed": [],
+  "false_positive": [],
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 0.04,
+  "n_results": 5,
+  "db_count": 5,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "프렌치토스트(DB 67%)",
+   "계란국(DB 50%)",
+   "계란말이(DB 50%)"
+  ],
+  "ai_ids": []
+ },
+ "f08.jpg": {
+  "file": "f08.jpg",
+  "scene": "냉장고",
+  "analyze_status": 200,
+  "analyze_sec": 3.14,
+  "analysis_id": "e6a320a2-c03e-4227-bcf6-4e4e68e983cc",
+  "names": [
+   "브로콜리",
+   "셀러리",
+   "마늘",
+   "양상추",
+   "고추",
+   "양파",
+   "당근"
+  ],
+  "unregistered": [],
+  "required": [
+   "마늘",
+   "브로콜리",
+   "양상추",
+   "양파"
+  ],
+  "predicted": [
+   "고추",
+   "당근",
+   "마늘",
+   "브로콜리",
+   "셀러리",
+   "양상추",
+   "양파"
+  ],
+  "hit": [
+   "마늘",
+   "브로콜리",
+   "양상추",
+   "양파"
+  ],
+  "missed": [],
+  "false_positive": [
+   "셀러리"
+  ],
+  "recall": 1.0,
+  "fp_rate": 0.143,
+  "recommend_status": 200,
+  "recommend_sec": 0.07,
+  "n_results": 5,
+  "db_count": 5,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "브로콜리무침(DB 100%)",
+   "버섯볶음(DB 50%)",
+   "감자채볶음(DB 50%)"
+  ],
+  "ai_ids": []
+ },
+ "f09.jpg": {
+  "file": "f09.jpg",
+  "scene": "냉장고",
+  "analyze_status": 200,
+  "analyze_sec": 2.87,
+  "analysis_id": "19738b7a-a9ba-4569-8974-359d0e884258",
+  "names": [
+   "당근",
+   "오이",
+   "양파",
+   "망고",
+   "대파",
+   "양상추"
+  ],
+  "unregistered": [],
+  "required": [
+   "당근",
+   "망고",
+   "오이"
+  ],
+  "predicted": [
+   "당근",
+   "대파",
+   "망고",
+   "양상추",
+   "양파",
+   "오이"
+  ],
+  "hit": [
+   "당근",
+   "망고",
+   "오이"
+  ],
+  "missed": [],
+  "false_positive": [
+   "대파",
+   "양파"
+  ],
+  "recall": 1.0,
+  "fp_rate": 0.333,
+  "recommend_status": 200,
+  "recommend_sec": 0.14,
+  "n_results": 10,
+  "db_count": 10,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "오이무침(DB 100%)",
+   "소불고기(DB 67%)",
+   "버섯볶음(DB 50%)"
+  ],
+  "ai_ids": []
+ },
+ "k01.jpg": {
+  "file": "k01.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 3.43,
+  "analysis_id": "74704064-59fd-42fe-96d4-a79014634642",
+  "names": [
+   "당근",
+   "양파",
+   "마늘",
+   "생강",
+   "대파",
+   "참깨",
+   "고춧가루",
+   "식용유"
+  ],
+  "unregistered": [],
+  "required": [
+   "고춧가루",
+   "당근",
+   "대파",
+   "마늘",
+   "생강",
+   "양파"
+  ],
+  "predicted": [
+   "고춧가루",
+   "당근",
+   "대파",
+   "마늘",
+   "생강",
+   "식용유",
+   "양파",
+   "참깨"
+  ],
+  "hit": [
+   "고춧가루",
+   "당근",
+   "대파",
+   "마늘",
+   "생강",
+   "양파"
+  ],
+  "missed": [],
+  "false_positive": [
+   "식용유"
+  ],
+  "recall": 1.0,
+  "fp_rate": 0.125,
+  "recommend_status": 200,
+  "recommend_sec": 0.03,
+  "n_results": 10,
+  "db_count": 10,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "소불고기(DB 67%)",
+   "버섯볶음(DB 50%)",
+   "계란국(DB 50%)"
+  ],
+  "ai_ids": []
+ },
+ "k02.jpg": {
+  "file": "k02.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 2.65,
+  "analysis_id": "bb53b8dd-fb68-4084-8ad2-3cd538ac9a31",
+  "names": [
+   "당근",
+   "양파",
+   "생강",
+   "대파",
+   "양배추"
+  ],
+  "unregistered": [],
+  "required": [
+   "당근",
+   "대파",
+   "무",
+   "배추",
+   "생강"
+  ],
+  "predicted": [
+   "당근",
+   "대파",
+   "생강",
+   "양배추",
+   "양파"
+  ],
+  "hit": [
+   "당근",
+   "대파",
+   "생강"
+  ],
+  "missed": [
+   "무",
+   "배추"
+  ],
+  "false_positive": [
+   "양배추",
+   "양파"
+  ],
+  "recall": 0.6,
+  "fp_rate": 0.4,
+  "recommend_status": 200,
+  "recommend_sec": 0.07,
+  "n_results": 10,
+  "db_count": 10,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "양배추볶음(DB 100%)",
+   "배추된장국(DB 67%)",
+   "소불고기(DB 67%)"
+  ],
+  "ai_ids": []
+ },
+ "k03.jpg": {
+  "file": "k03.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 3.08,
+  "analysis_id": "92f4a68a-c5e1-4510-805d-b8b7870fd733",
+  "names": [
+   "시금치",
+   "딸기",
+   "대파",
+   "로즈마리",
+   "청경채"
+  ],
+  "unregistered": [],
+  "required": [
+   "대파",
+   "딸기",
+   "시금치",
+   "청경채"
+  ],
+  "predicted": [
+   "대파",
+   "딸기",
+   "로즈마리",
+   "시금치",
+   "청경채"
+  ],
+  "hit": [
+   "대파",
+   "딸기",
+   "시금치",
+   "청경채"
+  ],
+  "missed": [],
+  "false_positive": [],
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 0.07,
+  "n_results": 9,
+  "db_count": 9,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "시금치나물(DB 100%)",
+   "청경채볶음(DB 100%)",
+   "계란국(DB 50%)"
+  ],
+  "ai_ids": []
+ },
+ "k04.jpg": {
+  "file": "k04.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 1.73,
+  "analysis_id": "8ea07242-d0cd-44f4-bcd2-7598251a1180",
+  "names": [
+   "무"
+  ],
+  "unregistered": [],
+  "required": [
+   "무"
+  ],
+  "predicted": [
+   "무"
+  ],
+  "hit": [
+   "무"
+  ],
+  "missed": [],
+  "false_positive": [],
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 21.37,
+  "n_results": 3,
+  "db_count": 1,
+  "generated": 2,
+  "generation_error": null,
+  "top3": [
+   "무생채(DB 100%)",
+   "무와 고춧가루의 상큼한 샐러드(AI 100%)",
+   "간단한 무 볶음 요리(AI 100%)"
+  ],
+  "ai_ids": [
+   108,
+   107
+  ]
+ },
+ "k05.jpg": {
+  "file": "k05.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 1.64,
+  "analysis_id": "bfe58d3a-b5ab-49d8-821e-62c4330e90a5",
+  "names": [
+   "대파"
+  ],
+  "unregistered": [],
+  "required": [
+   "대파"
+  ],
+  "predicted": [
+   "대파"
+  ],
+  "hit": [
+   "대파"
+  ],
+  "missed": [],
+  "false_positive": [],
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 0.03,
+  "n_results": 7,
+  "db_count": 7,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "계란국(DB 50%)",
+   "계란말이(DB 50%)",
+   "계란찜(DB 50%)"
+  ],
+  "ai_ids": []
+ },
+ "k06.jpg": {
+  "file": "k06.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 1.95,
+  "analysis_id": "7fb2edaa-2309-42ea-9ad9-66d3c825155f",
+  "names": [
+   "두부",
+   "참깨"
+  ],
+  "unregistered": [],
+  "required": [
+   "두부"
+  ],
+  "predicted": [
+   "두부",
+   "참깨"
+  ],
+  "hit": [
+   "두부"
+  ],
+  "missed": [],
+  "false_positive": [],
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 19.46,
+  "n_results": 3,
+  "db_count": 1,
+  "generated": 2,
+  "generation_error": null,
+  "top3": [
+   "두부조림(DB 50%)",
+   "두부 참깨 볶음(AI 100%)",
+   "간장 참깨 두부 스프(AI 100%)"
+  ],
+  "ai_ids": [
+   109,
+   110
+  ]
+ },
+ "k07.jpg": {
+  "file": "k07.jpg",
+  "scene": "요리",
+  "analyze_status": 200,
+  "analyze_sec": 2.17,
+  "analysis_id": "7bc73228-9f93-4bd3-9115-0af0a7873760",
+  "names": [
+   "김치",
+   "대파"
+  ],
+  "unregistered": [
+   "seeds"
+  ],
+  "required": [
+   "김치",
+   "두부"
+  ],
+  "predicted": [
+   "김치",
+   "대파"
+  ],
+  "hit": [
+   "김치"
+  ],
+  "missed": [
+   "두부"
+  ],
+  "false_positive": [],
+  "recall": 0.5,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 0.03,
+  "n_results": 10,
+  "db_count": 10,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "김치볶음밥(DB 67%)",
+   "계란국(DB 50%)",
+   "계란말이(DB 50%)"
+  ],
+  "ai_ids": []
+ },
+ "k08.jpg": {
+  "file": "k08.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 1.71,
+  "analysis_id": "d91918da-c74f-4a17-89b9-917ec0f3dffc",
+  "names": [],
+  "unregistered": [
+   "leaves"
+  ],
+  "required": [
+   "깻잎"
+  ],
+  "predicted": [],
+  "hit": [],
+  "missed": [
+   "깻잎"
+  ],
+  "false_positive": [],
+  "recall": 0.0,
+  "fp_rate": 0.0,
+  "recommend_skipped": "인식 실패 또는 재료 0개 (화면에서 추천 버튼 비활성, AC-05)"
+ },
+ "m20.jpg": {
+  "file": "m20.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 3.94,
+  "analysis_id": "656a1007-38df-411e-8832-3b01ff43705c",
+  "names": [
+   "옥수수",
+   "가지",
+   "감자",
+   "토마토",
+   "그린빈",
+   "양파",
+   "고추",
+   "애호박"
+  ],
+  "unregistered": [],
+  "required": [
+   "가지",
+   "감자",
+   "고추",
+   "그린빈",
+   "대파",
+   "옥수수",
+   "토마토",
+   "호박"
+  ],
+  "predicted": [
+   "가지",
+   "감자",
+   "고추",
+   "그린빈",
+   "애호박",
+   "양파",
+   "옥수수",
+   "토마토"
+  ],
+  "hit": [
+   "가지",
+   "감자",
+   "고추",
+   "그린빈",
+   "옥수수",
+   "토마토"
+  ],
+  "missed": [
+   "대파",
+   "호박"
+  ],
+  "false_positive": [
+   "애호박",
+   "양파"
+  ],
+  "recall": 0.75,
+  "fp_rate": 0.25,
+  "recommend_status": 200,
+  "recommend_sec": 0.08,
+  "n_results": 9,
+  "db_count": 9,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "애호박볶음(DB 100%)",
+   "감자채볶음(DB 100%)",
+   "감자조림(DB 100%)"
+  ],
+  "ai_ids": []
+ },
+ "m21.jpg": {
+  "file": "m21.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 2.13,
+  "analysis_id": "1c4f29f4-fd9b-43d3-9a6c-c628400dd5de",
+  "names": [
+   "토마토",
+   "양파",
+   "레몬"
+  ],
+  "unregistered": [],
+  "required": [
+   "레몬",
+   "양파",
+   "토마토"
+  ],
+  "predicted": [
+   "레몬",
+   "양파",
+   "토마토"
+  ],
+  "hit": [
+   "레몬",
+   "양파",
+   "토마토"
+  ],
+  "missed": [],
+  "false_positive": [],
+  "recall": 1.0,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 0.07,
+  "n_results": 3,
+  "db_count": 3,
+  "generated": 0,
+  "generation_error": null,
+  "top3": [
+   "버섯볶음(DB 50%)",
+   "감자채볶음(DB 50%)",
+   "어묵볶음(DB 50%)"
+  ],
+  "ai_ids": []
+ },
+ "m22.jpg": {
+  "file": "m22.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 2.08,
+  "analysis_id": "06fabf78-2057-4b8a-b6ef-215d2983c436",
+  "names": [
+   "오이",
+   "고추",
+   "토마토"
+  ],
+  "unregistered": [],
+  "required": [
+   "가지",
+   "오이",
+   "토마토",
+   "파프리카"
+  ],
+  "predicted": [
+   "고추",
+   "오이",
+   "토마토"
+  ],
+  "hit": [
+   "오이",
+   "토마토"
+  ],
+  "missed": [
+   "가지",
+   "파프리카"
+  ],
+  "false_positive": [],
+  "recall": 0.5,
+  "fp_rate": 0.0,
+  "recommend_status": 200,
+  "recommend_sec": 23.89,
+  "n_results": 3,
+  "db_count": 1,
+  "generated": 2,
+  "generation_error": null,
+  "top3": [
+   "오이무침(DB 100%)",
+   "상큼한 오이 샐러드(AI 100%)",
+   "매콤한 고추 토마토 볶음(AI 100%)"
+  ],
+  "ai_ids": [
+   111,
+   112
+  ]
+ },
+ "m23.jpg": {
+  "file": "m23.jpg",
+  "scene": "재료",
+  "analyze_status": 200,
+  "analyze_sec": 1.67,
+  "analysis_id": "d3d33542-f0c4-446f-8eb5-259e3e4c581b",
+  "names": [
+   "고추"
+  ],
+  "unregistered": [],
+  "required": [
+   "파프리카"
+  ],
+  "predicted": [
+   "고추"
+  ],
+  "hit": [],
+  "missed": [
+   "파프리카"
+  ],
+  "false_positive": [
+   "고추"
+  ],
+  "recall": 0.0,
+  "fp_rate": 1.0,
+  "recommend_status": 200,
+  "recommend_sec": 36.34,
+  "n_results": 3,
+  "db_count": 0,
+  "generated": 3,
+  "generation_error": null,
+  "top3": [
+   "고추 양념 샐러드(AI 100%)",
+   "매콤 고추볶음(AI 100%)",
+   "고추 볶음 라면(AI 50%)"
+  ],
+  "ai_ids": [
+   114,
+   113,
+   115
+  ]
+ }
+}

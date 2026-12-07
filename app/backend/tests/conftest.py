@@ -25,6 +25,11 @@ class FakeLlm:
     def __init__(self, responses=None):
         self.responses = list(responses or [])
         self.calls: list[dict] = []
+        self.warmed: list[tuple[str, str]] = []
+
+    async def warm(self, model, keep_alive):
+        self.warmed.append((model, keep_alive))
+        return True
 
     def push(self, *items):
         self.responses.extend(items)

@@ -5,6 +5,12 @@
 # 업로드 사진·테스트 사진 (POL-IMG-03)
 app/data/
 stages/03-ai-validation/references/photos/
+# 직접 찍은 사진 (OCR 실험). 안내·정답 표만 커밋
+stages/03-ai-validation/references/user_photos/*
+!stages/03-ai-validation/references/user_photos/README.md
+!stages/03-ai-validation/references/user_photos/ground_truth.csv
+# 직접 찍은 사진의 인식 원본 결과 (사진 내용이 드러남)
+stages/03-ai-validation/output/ocr/*user*.json
 app/backend/uploads/
 
 # 모델 파일
@@ -26,3 +32,6 @@ next-env.d.ts
 Thumbs.db
 .vscode/
 .idea/
+
+# 05 화면 캡처: 제3자 테스트 사진(일부 CC BY-NC-ND)이 찍혀 있어 공개 저장소에서 뺀다 (07 결정). 파일은 로컬에만 둔다
+stages/05-frontend/output/screenshots/

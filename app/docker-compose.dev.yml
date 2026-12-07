@@ -1,0 +1,8 @@
+# 개발용 덧씌우기: 백엔드 코드를 마운트하고 고치면 바로 다시 읽는다.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db backend
+# 화면은 PC 에서 직접: cd frontend && npx next dev -H 0.0.0.0 -p 3000
+services:
+  backend:
+    volumes:
+      - ./backend/app:/app/app
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]

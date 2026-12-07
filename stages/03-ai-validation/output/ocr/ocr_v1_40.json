@@ -1,0 +1,3132 @@
+[
+ {
+  "file": "f01.jpg",
+  "scene": "냉장고",
+  "ocr_sec": 1.57,
+  "ocr_texts": 3,
+  "vision_sec": 14.88,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "당근",
+    "오이"
+   ],
+   "predicted": [
+    "당근",
+    "딜",
+    "셀러리",
+    "양파"
+   ],
+   "hit": [
+    "당근"
+   ],
+   "missed": [
+    "오이"
+   ],
+   "false_positive": [
+    "셀러리",
+    "양파"
+   ],
+   "recall": 0.5,
+   "fp_rate": 0.5
+  },
+  "ocr": {
+   "required": [
+    "당근",
+    "오이"
+   ],
+   "predicted": [
+    "당근",
+    "딜",
+    "셀러리",
+    "양파"
+   ],
+   "hit": [
+    "당근"
+   ],
+   "missed": [
+    "오이"
+   ],
+   "false_positive": [
+    "셀러리",
+    "양파"
+   ],
+   "recall": 0.5,
+   "fp_rate": 0.5
+  },
+  "recipes": {
+   "truth": [
+    "오이무침"
+   ],
+   "base": [
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음",
+    "찜닭"
+   ],
+   "ocr": [
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음",
+    "찜닭"
+   ]
+  }
+ },
+ {
+  "file": "m01.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.35,
+  "ocr_texts": 0,
+  "vision_sec": 2.58,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "당근",
+    "배추",
+    "브로콜리",
+    "아스파라거스",
+    "파프리카"
+   ],
+   "predicted": [
+    "당근",
+    "브로콜리",
+    "아스파라거스",
+    "양상추",
+    "파프리카"
+   ],
+   "hit": [
+    "당근",
+    "브로콜리",
+    "아스파라거스",
+    "파프리카"
+   ],
+   "missed": [
+    "배추"
+   ],
+   "false_positive": [
+    "양상추"
+   ],
+   "recall": 0.8,
+   "fp_rate": 0.2
+  },
+  "ocr": {
+   "required": [
+    "당근",
+    "배추",
+    "브로콜리",
+    "아스파라거스",
+    "파프리카"
+   ],
+   "predicted": [
+    "당근",
+    "브로콜리",
+    "아스파라거스",
+    "양상추",
+    "파프리카"
+   ],
+   "hit": [
+    "당근",
+    "브로콜리",
+    "아스파라거스",
+    "파프리카"
+   ],
+   "missed": [
+    "배추"
+   ],
+   "false_positive": [
+    "양상추"
+   ],
+   "recall": 0.8,
+   "fp_rate": 0.2
+  },
+  "recipes": {
+   "truth": [
+    "양배추볶음",
+    "브로콜리무침"
+   ],
+   "base": [
+    "브로콜리무침"
+   ],
+   "ocr": [
+    "브로콜리무침"
+   ]
+  }
+ },
+ {
+  "file": "m02.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.56,
+  "ocr_texts": 0,
+  "vision_sec": 1.91,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "가지",
+    "애호박",
+    "토마토"
+   ],
+   "predicted": [
+    "애호박",
+    "토마토"
+   ],
+   "hit": [
+    "애호박",
+    "토마토"
+   ],
+   "missed": [
+    "가지"
+   ],
+   "false_positive": [],
+   "recall": 0.667,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "가지",
+    "애호박",
+    "토마토"
+   ],
+   "predicted": [
+    "애호박",
+    "토마토"
+   ],
+   "hit": [
+    "애호박",
+    "토마토"
+   ],
+   "missed": [
+    "가지"
+   ],
+   "false_positive": [],
+   "recall": 0.667,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [
+    "애호박볶음",
+    "가지볶음"
+   ],
+   "base": [
+    "애호박볶음"
+   ],
+   "ocr": [
+    "애호박볶음"
+   ]
+  }
+ },
+ {
+  "file": "m03.jpg",
+  "scene": "재료",
+  "ocr_sec": 1.82,
+  "ocr_texts": 16,
+  "vision_sec": 3.3,
+  "unregistered": [],
+  "ocr_found": [
+   [
+    "오이",
+    "Cucumber Salad"
+   ],
+   [
+    "오이",
+    "2 small cucumbers, thinly sliced"
+   ],
+   [
+    "양파",
+    "1/2 small red onion, thinly sliced"
+   ],
+   [
+    "토마토",
+    "1 large tomato, halved and sliced"
+   ],
+   [
+    "마요네즈",
+    "3 tablespoons mayonnaise"
+   ],
+   [
+    "식초",
+    "1 tablespoon white vinegar"
+   ],
+   [
+    "설탕",
+    "1 tablespoon sugar"
+   ],
+   [
+    "소금",
+    "1/4 teaspoon salt"
+   ],
+   [
+    "후추",
+    "1/2 teaspoon ground black pepper"
+   ],
+   [
+    "양파",
+    "In a medium bowl, toss together the cucumbers, red onion and"
+   ],
+   [
+    "토마토",
+    "tomato."
+   ],
+   [
+    "마요네즈",
+    "Gently stir in the mayonnaise, vinegar, sugar, salt and pepper until"
+   ]
+  ],
+  "added": [],
+  "base": {
+   "required": [
+    "양파",
+    "오이",
+    "토마토"
+   ],
+   "predicted": [
+    "마요네즈",
+    "설탕",
+    "소금",
+    "식초",
+    "양파",
+    "오이",
+    "토마토",
+    "후추"
+   ],
+   "hit": [
+    "양파",
+    "오이",
+    "토마토"
+   ],
+   "missed": [],
+   "false_positive": [
+    "소금",
+    "식초"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.25
+  },
+  "ocr": {
+   "required": [
+    "양파",
+    "오이",
+    "토마토"
+   ],
+   "predicted": [
+    "마요네즈",
+    "설탕",
+    "소금",
+    "식초",
+    "양파",
+    "오이",
+    "토마토",
+    "후추"
+   ],
+   "hit": [
+    "양파",
+    "오이",
+    "토마토"
+   ],
+   "missed": [],
+   "false_positive": [
+    "소금",
+    "식초"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.25
+  },
+  "recipes": {
+   "truth": [
+    "오이무침",
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음"
+   ],
+   "base": [
+    "오이무침",
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음"
+   ],
+   "ocr": [
+    "오이무침",
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음"
+   ]
+  }
+ },
+ {
+  "file": "m04.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.31,
+  "ocr_texts": 0,
+  "vision_sec": 2.17,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "당근",
+    "셀러리",
+    "애호박"
+   ],
+   "predicted": [
+    "당근",
+    "셀러리",
+    "애호박"
+   ],
+   "hit": [
+    "당근",
+    "셀러리",
+    "애호박"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "당근",
+    "셀러리",
+    "애호박"
+   ],
+   "predicted": [
+    "당근",
+    "셀러리",
+    "애호박"
+   ],
+   "hit": [
+    "당근",
+    "셀러리",
+    "애호박"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [
+    "애호박볶음"
+   ],
+   "base": [
+    "애호박볶음"
+   ],
+   "ocr": [
+    "애호박볶음"
+   ]
+  }
+ },
+ {
+  "file": "m05.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.41,
+  "ocr_texts": 1,
+  "vision_sec": 2.37,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "대파",
+    "오이",
+    "토마토",
+    "파프리카"
+   ],
+   "predicted": [
+    "그린빈",
+    "오이",
+    "토마토",
+    "파프리카"
+   ],
+   "hit": [
+    "오이",
+    "토마토",
+    "파프리카"
+   ],
+   "missed": [
+    "대파"
+   ],
+   "false_positive": [
+    "그린빈"
+   ],
+   "recall": 0.75,
+   "fp_rate": 0.25
+  },
+  "ocr": {
+   "required": [
+    "대파",
+    "오이",
+    "토마토",
+    "파프리카"
+   ],
+   "predicted": [
+    "그린빈",
+    "오이",
+    "토마토",
+    "파프리카"
+   ],
+   "hit": [
+    "오이",
+    "토마토",
+    "파프리카"
+   ],
+   "missed": [
+    "대파"
+   ],
+   "false_positive": [
+    "그린빈"
+   ],
+   "recall": 0.75,
+   "fp_rate": 0.25
+  },
+  "recipes": {
+   "truth": [
+    "오이무침"
+   ],
+   "base": [
+    "오이무침"
+   ],
+   "ocr": [
+    "오이무침"
+   ]
+  }
+ },
+ {
+  "file": "m06.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.55,
+  "ocr_texts": 0,
+  "vision_sec": 2.13,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "오이",
+    "토마토"
+   ],
+   "predicted": [
+    "오이",
+    "토마토"
+   ],
+   "hit": [
+    "오이",
+    "토마토"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "오이",
+    "토마토"
+   ],
+   "predicted": [
+    "오이",
+    "토마토"
+   ],
+   "hit": [
+    "오이",
+    "토마토"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [
+    "오이무침"
+   ],
+   "base": [
+    "오이무침"
+   ],
+   "ocr": [
+    "오이무침"
+   ]
+  }
+ },
+ {
+  "file": "m07.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.53,
+  "ocr_texts": 0,
+  "vision_sec": 2.34,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "무",
+    "애호박"
+   ],
+   "predicted": [
+    "무",
+    "애호박"
+   ],
+   "hit": [
+    "무",
+    "애호박"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "무",
+    "애호박"
+   ],
+   "predicted": [
+    "무",
+    "애호박"
+   ],
+   "hit": [
+    "무",
+    "애호박"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [
+    "애호박볶음"
+   ],
+   "base": [
+    "애호박볶음",
+    "무생채"
+   ],
+   "ocr": [
+    "애호박볶음",
+    "무생채"
+   ]
+  }
+ },
+ {
+  "file": "m08.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.28,
+  "ocr_texts": 0,
+  "vision_sec": 2.61,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "가지",
+    "그린빈",
+    "무",
+    "브로콜리",
+    "오이"
+   ],
+   "predicted": [
+    "가지",
+    "그린빈",
+    "무",
+    "브로콜리",
+    "오이"
+   ],
+   "hit": [
+    "가지",
+    "그린빈",
+    "무",
+    "브로콜리",
+    "오이"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "가지",
+    "그린빈",
+    "무",
+    "브로콜리",
+    "오이"
+   ],
+   "predicted": [
+    "가지",
+    "그린빈",
+    "무",
+    "브로콜리",
+    "오이"
+   ],
+   "hit": [
+    "가지",
+    "그린빈",
+    "무",
+    "브로콜리",
+    "오이"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [
+    "오이무침",
+    "브로콜리무침",
+    "가지볶음"
+   ],
+   "base": [
+    "오이무침",
+    "브로콜리무침",
+    "무생채",
+    "가지볶음"
+   ],
+   "ocr": [
+    "오이무침",
+    "브로콜리무침",
+    "무생채",
+    "가지볶음"
+   ]
+  }
+ },
+ {
+  "file": "m09.jpg",
+  "scene": "요리",
+  "ocr_sec": 0.28,
+  "ocr_texts": 0,
+  "vision_sec": 2.6,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "브로콜리",
+    "양상추",
+    "오이",
+    "토마토",
+    "호박"
+   ],
+   "predicted": [
+    "망고",
+    "브로콜리",
+    "오이",
+    "완두콩",
+    "토마토"
+   ],
+   "hit": [
+    "브로콜리",
+    "오이",
+    "토마토"
+   ],
+   "missed": [
+    "양상추",
+    "호박"
+   ],
+   "false_positive": [
+    "망고"
+   ],
+   "recall": 0.6,
+   "fp_rate": 0.2
+  },
+  "ocr": {
+   "required": [
+    "브로콜리",
+    "양상추",
+    "오이",
+    "토마토",
+    "호박"
+   ],
+   "predicted": [
+    "망고",
+    "브로콜리",
+    "오이",
+    "완두콩",
+    "토마토"
+   ],
+   "hit": [
+    "브로콜리",
+    "오이",
+    "토마토"
+   ],
+   "missed": [
+    "양상추",
+    "호박"
+   ],
+   "false_positive": [
+    "망고"
+   ],
+   "recall": 0.6,
+   "fp_rate": 0.2
+  },
+  "recipes": {
+   "truth": [
+    "오이무침",
+    "브로콜리무침"
+   ],
+   "base": [
+    "오이무침",
+    "브로콜리무침"
+   ],
+   "ocr": [
+    "오이무침",
+    "브로콜리무침"
+   ]
+  }
+ },
+ {
+  "file": "m10.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.32,
+  "ocr_texts": 0,
+  "vision_sec": 2.49,
+  "unregistered": [
+   "coconut"
+  ],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "감자",
+    "바나나",
+    "양배추"
+   ],
+   "predicted": [
+    "바나나",
+    "사과",
+    "호박"
+   ],
+   "hit": [
+    "바나나"
+   ],
+   "missed": [
+    "감자",
+    "양배추"
+   ],
+   "false_positive": [
+    "사과",
+    "호박"
+   ],
+   "recall": 0.333,
+   "fp_rate": 0.667
+  },
+  "ocr": {
+   "required": [
+    "감자",
+    "바나나",
+    "양배추"
+   ],
+   "predicted": [
+    "바나나",
+    "사과",
+    "호박"
+   ],
+   "hit": [
+    "바나나"
+   ],
+   "missed": [
+    "감자",
+    "양배추"
+   ],
+   "false_positive": [
+    "사과",
+    "호박"
+   ],
+   "recall": 0.333,
+   "fp_rate": 0.667
+  },
+  "recipes": {
+   "truth": [
+    "양배추볶음",
+    "감자조림",
+    "감자전",
+    "감자채볶음"
+   ],
+   "base": [
+    "애호박볶음"
+   ],
+   "ocr": [
+    "애호박볶음"
+   ]
+  }
+ },
+ {
+  "file": "m11.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.3,
+  "ocr_texts": 0,
+  "vision_sec": 2.42,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "애호박",
+    "호박"
+   ],
+   "predicted": [
+    "멜론",
+    "애호박",
+    "오이",
+    "호박"
+   ],
+   "hit": [
+    "애호박",
+    "호박"
+   ],
+   "missed": [],
+   "false_positive": [
+    "멜론",
+    "오이"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.5
+  },
+  "ocr": {
+   "required": [
+    "애호박",
+    "호박"
+   ],
+   "predicted": [
+    "멜론",
+    "애호박",
+    "오이",
+    "호박"
+   ],
+   "hit": [
+    "애호박",
+    "호박"
+   ],
+   "missed": [],
+   "false_positive": [
+    "멜론",
+    "오이"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.5
+  },
+  "recipes": {
+   "truth": [
+    "애호박볶음"
+   ],
+   "base": [
+    "애호박볶음",
+    "오이무침"
+   ],
+   "ocr": [
+    "애호박볶음",
+    "오이무침"
+   ]
+  }
+ },
+ {
+  "file": "m12.jpg",
+  "scene": "요리",
+  "ocr_sec": 0.4,
+  "ocr_texts": 0,
+  "vision_sec": 2.91,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "바질",
+    "양파",
+    "오이",
+    "올리브",
+    "치즈",
+    "토마토"
+   ],
+   "predicted": [
+    "양상추",
+    "양파",
+    "오이",
+    "올리브",
+    "치즈",
+    "토마토"
+   ],
+   "hit": [
+    "양파",
+    "오이",
+    "올리브",
+    "치즈",
+    "토마토"
+   ],
+   "missed": [
+    "바질"
+   ],
+   "false_positive": [
+    "양상추"
+   ],
+   "recall": 0.833,
+   "fp_rate": 0.167
+  },
+  "ocr": {
+   "required": [
+    "바질",
+    "양파",
+    "오이",
+    "올리브",
+    "치즈",
+    "토마토"
+   ],
+   "predicted": [
+    "양상추",
+    "양파",
+    "오이",
+    "올리브",
+    "치즈",
+    "토마토"
+   ],
+   "hit": [
+    "양파",
+    "오이",
+    "올리브",
+    "치즈",
+    "토마토"
+   ],
+   "missed": [
+    "바질"
+   ],
+   "false_positive": [
+    "양상추"
+   ],
+   "recall": 0.833,
+   "fp_rate": 0.167
+  },
+  "recipes": {
+   "truth": [
+    "오이무침",
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음"
+   ],
+   "base": [
+    "오이무침",
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음"
+   ],
+   "ocr": [
+    "오이무침",
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음"
+   ]
+  }
+ },
+ {
+  "file": "m13.jpg",
+  "scene": "요리",
+  "ocr_sec": 0.38,
+  "ocr_texts": 0,
+  "vision_sec": 2.35,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "빵",
+    "새우",
+    "아보카도",
+    "토마토"
+   ],
+   "predicted": [
+    "빵",
+    "새우",
+    "아보카도",
+    "토마토"
+   ],
+   "hit": [
+    "빵",
+    "새우",
+    "아보카도",
+    "토마토"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "빵",
+    "새우",
+    "아보카도",
+    "토마토"
+   ],
+   "predicted": [
+    "빵",
+    "새우",
+    "아보카도",
+    "토마토"
+   ],
+   "hit": [
+    "빵",
+    "새우",
+    "아보카도",
+    "토마토"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [],
+   "base": [],
+   "ocr": []
+  }
+ },
+ {
+  "file": "m14.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.39,
+  "ocr_texts": 0,
+  "vision_sec": 1.67,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "파프리카"
+   ],
+   "predicted": [
+    "고추"
+   ],
+   "hit": [],
+   "missed": [
+    "파프리카"
+   ],
+   "false_positive": [
+    "고추"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0
+  },
+  "ocr": {
+   "required": [
+    "파프리카"
+   ],
+   "predicted": [
+    "고추"
+   ],
+   "hit": [],
+   "missed": [
+    "파프리카"
+   ],
+   "false_positive": [
+    "고추"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0
+  },
+  "recipes": {
+   "truth": [],
+   "base": [],
+   "ocr": []
+  }
+ },
+ {
+  "file": "m15.jpg",
+  "scene": "요리",
+  "ocr_sec": 0.27,
+  "ocr_texts": 0,
+  "vision_sec": 2.46,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "딸기",
+    "양상추",
+    "양파",
+    "오이"
+   ],
+   "predicted": [
+    "딸기",
+    "양상추",
+    "양파",
+    "오이"
+   ],
+   "hit": [
+    "딸기",
+    "양상추",
+    "양파",
+    "오이"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "딸기",
+    "양상추",
+    "양파",
+    "오이"
+   ],
+   "predicted": [
+    "딸기",
+    "양상추",
+    "양파",
+    "오이"
+   ],
+   "hit": [
+    "딸기",
+    "양상추",
+    "양파",
+    "오이"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [
+    "오이무침",
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음"
+   ],
+   "base": [
+    "오이무침",
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음"
+   ],
+   "ocr": [
+    "오이무침",
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음"
+   ]
+  }
+ },
+ {
+  "file": "m16.jpg",
+  "scene": "요리",
+  "ocr_sec": 0.28,
+  "ocr_texts": 0,
+  "vision_sec": 3.14,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "대파",
+    "돼지고기",
+    "양상추",
+    "오렌지",
+    "오이"
+   ],
+   "predicted": [
+    "그린빈",
+    "당근",
+    "돼지고기",
+    "면",
+    "양상추",
+    "오렌지",
+    "오이"
+   ],
+   "hit": [
+    "돼지고기",
+    "양상추",
+    "오렌지",
+    "오이"
+   ],
+   "missed": [
+    "대파"
+   ],
+   "false_positive": [
+    "그린빈",
+    "당근",
+    "면"
+   ],
+   "recall": 0.8,
+   "fp_rate": 0.429
+  },
+  "ocr": {
+   "required": [
+    "대파",
+    "돼지고기",
+    "양상추",
+    "오렌지",
+    "오이"
+   ],
+   "predicted": [
+    "그린빈",
+    "당근",
+    "돼지고기",
+    "면",
+    "양상추",
+    "오렌지",
+    "오이"
+   ],
+   "hit": [
+    "돼지고기",
+    "양상추",
+    "오렌지",
+    "오이"
+   ],
+   "missed": [
+    "대파"
+   ],
+   "false_positive": [
+    "그린빈",
+    "당근",
+    "면"
+   ],
+   "recall": 0.8,
+   "fp_rate": 0.429
+  },
+  "recipes": {
+   "truth": [
+    "오이무침"
+   ],
+   "base": [
+    "오이무침",
+    "비빔국수",
+    "닭가슴살샐러드",
+    "찜닭"
+   ],
+   "ocr": [
+    "오이무침",
+    "비빔국수",
+    "닭가슴살샐러드",
+    "찜닭"
+   ]
+  }
+ },
+ {
+  "file": "m17.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.41,
+  "ocr_texts": 0,
+  "vision_sec": 2.13,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "굴",
+    "레몬",
+    "새우"
+   ],
+   "predicted": [
+    "굴",
+    "레몬",
+    "새우"
+   ],
+   "hit": [
+    "굴",
+    "레몬",
+    "새우"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "굴",
+    "레몬",
+    "새우"
+   ],
+   "predicted": [
+    "굴",
+    "레몬",
+    "새우"
+   ],
+   "hit": [
+    "굴",
+    "레몬",
+    "새우"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [],
+   "base": [],
+   "ocr": []
+  }
+ },
+ {
+  "file": "m18.jpg",
+  "scene": "요리",
+  "ocr_sec": 0.29,
+  "ocr_texts": 0,
+  "vision_sec": 1.92,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "가재",
+    "라임"
+   ],
+   "predicted": [
+    "가재",
+    "라임"
+   ],
+   "hit": [
+    "가재",
+    "라임"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "가재",
+    "라임"
+   ],
+   "predicted": [
+    "가재",
+    "라임"
+   ],
+   "hit": [
+    "가재",
+    "라임"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [],
+   "base": [],
+   "ocr": []
+  }
+ },
+ {
+  "file": "m19.jpg",
+  "scene": "요리",
+  "ocr_sec": 0.42,
+  "ocr_texts": 0,
+  "vision_sec": 1.92,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "계란",
+    "빵"
+   ],
+   "predicted": [
+    "계란",
+    "빵"
+   ],
+   "hit": [
+    "계란",
+    "빵"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "계란",
+    "빵"
+   ],
+   "predicted": [
+    "계란",
+    "빵"
+   ],
+   "hit": [
+    "계란",
+    "빵"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [
+    "프렌치토스트",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "소고기장조림"
+   ],
+   "base": [
+    "프렌치토스트",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "소고기장조림"
+   ],
+   "ocr": [
+    "프렌치토스트",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "소고기장조림"
+   ]
+  }
+ },
+ {
+  "file": "f02.jpg",
+  "scene": "냉장고",
+  "ocr_sec": 0.58,
+  "ocr_texts": 4,
+  "vision_sec": 4.75,
+  "unregistered": [
+   "cereal"
+  ],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "계란",
+    "양상추",
+    "우유"
+   ],
+   "predicted": [
+    "계란",
+    "고추",
+    "물",
+    "버터",
+    "양상추",
+    "오렌지",
+    "요거트",
+    "우유",
+    "치즈",
+    "토마토"
+   ],
+   "hit": [
+    "계란",
+    "양상추",
+    "우유"
+   ],
+   "missed": [],
+   "false_positive": [
+    "고추",
+    "물",
+    "치즈"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.3
+  },
+  "ocr": {
+   "required": [
+    "계란",
+    "양상추",
+    "우유"
+   ],
+   "predicted": [
+    "계란",
+    "고추",
+    "물",
+    "버터",
+    "양상추",
+    "오렌지",
+    "요거트",
+    "우유",
+    "치즈",
+    "토마토"
+   ],
+   "hit": [
+    "계란",
+    "양상추",
+    "우유"
+   ],
+   "missed": [],
+   "false_positive": [
+    "고추",
+    "물",
+    "치즈"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.3
+  },
+  "recipes": {
+   "truth": [
+    "프렌치토스트",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "소고기장조림"
+   ],
+   "base": [
+    "프렌치토스트",
+    "토마토달걀볶음",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "소고기장조림"
+   ],
+   "ocr": [
+    "프렌치토스트",
+    "토마토달걀볶음",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "소고기장조림"
+   ]
+  }
+ },
+ {
+  "file": "f03.jpg",
+  "scene": "냉장고",
+  "ocr_sec": 0.61,
+  "ocr_texts": 8,
+  "vision_sec": 9.11,
+  "unregistered": [
+   "tropicana",
+   "homestyle",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned",
+   "canned"
+  ],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "파슬리"
+   ],
+   "predicted": [
+    "오렌지주스",
+    "파슬리"
+   ],
+   "hit": [
+    "파슬리"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "파슬리"
+   ],
+   "predicted": [
+    "오렌지주스",
+    "파슬리"
+   ],
+   "hit": [
+    "파슬리"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [],
+   "base": [],
+   "ocr": []
+  }
+ },
+ {
+  "file": "f04.jpg",
+  "scene": "냉장고",
+  "ocr_sec": 0.45,
+  "ocr_texts": 9,
+  "vision_sec": 9.57,
+  "unregistered": [
+   "Ocean Spray Light",
+   "7 Up",
+   "Peanuts"
+  ],
+  "ocr_found": [
+   [
+    "두유",
+    "SOYMILK"
+   ],
+   [
+    "두유",
+    "SOYMILK"
+   ]
+  ],
+  "added": [],
+  "base": {
+   "required": [
+    "당근",
+    "두유",
+    "파인애플"
+   ],
+   "predicted": [
+    "당근",
+    "두유",
+    "버터",
+    "콜라",
+    "파인애플"
+   ],
+   "hit": [
+    "당근",
+    "두유",
+    "파인애플"
+   ],
+   "missed": [],
+   "false_positive": [
+    "버터"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.2
+  },
+  "ocr": {
+   "required": [
+    "당근",
+    "두유",
+    "파인애플"
+   ],
+   "predicted": [
+    "당근",
+    "두유",
+    "버터",
+    "콜라",
+    "파인애플"
+   ],
+   "hit": [
+    "당근",
+    "두유",
+    "파인애플"
+   ],
+   "missed": [],
+   "false_positive": [
+    "버터"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.2
+  },
+  "recipes": {
+   "truth": [],
+   "base": [],
+   "ocr": []
+  }
+ },
+ {
+  "file": "f05.jpg",
+  "scene": "냉장고",
+  "ocr_sec": 0.26,
+  "ocr_texts": 0,
+  "vision_sec": 9.18,
+  "unregistered": [
+   "canned food",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal",
+   "cereal"
+  ],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "계란",
+    "사과",
+    "우유",
+    "치즈"
+   ],
+   "predicted": [
+    "계란",
+    "고추",
+    "당근",
+    "버터",
+    "사과",
+    "토마토"
+   ],
+   "hit": [
+    "계란",
+    "사과"
+   ],
+   "missed": [
+    "우유",
+    "치즈"
+   ],
+   "false_positive": [
+    "고추",
+    "버터",
+    "토마토"
+   ],
+   "recall": 0.5,
+   "fp_rate": 0.5
+  },
+  "ocr": {
+   "required": [
+    "계란",
+    "사과",
+    "우유",
+    "치즈"
+   ],
+   "predicted": [
+    "계란",
+    "고추",
+    "당근",
+    "버터",
+    "사과",
+    "토마토"
+   ],
+   "hit": [
+    "계란",
+    "사과"
+   ],
+   "missed": [
+    "우유",
+    "치즈"
+   ],
+   "false_positive": [
+    "고추",
+    "버터",
+    "토마토"
+   ],
+   "recall": 0.5,
+   "fp_rate": 0.5
+  },
+  "recipes": {
+   "truth": [
+    "프렌치토스트",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "소고기장조림"
+   ],
+   "base": [
+    "토마토달걀볶음",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "소고기장조림"
+   ],
+   "ocr": [
+    "토마토달걀볶음",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "소고기장조림"
+   ]
+  }
+ },
+ {
+  "file": "f06.jpg",
+  "scene": "냉장고",
+  "ocr_sec": 0.42,
+  "ocr_texts": 5,
+  "vision_sec": 9.68,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "계란",
+    "양상추",
+    "요거트"
+   ],
+   "predicted": [
+    "양상추",
+    "오이",
+    "옥수수",
+    "콜라",
+    "콩",
+    "토마토"
+   ],
+   "hit": [
+    "양상추"
+   ],
+   "missed": [
+    "계란",
+    "요거트"
+   ],
+   "false_positive": [
+    "오이",
+    "옥수수",
+    "콩"
+   ],
+   "recall": 0.333,
+   "fp_rate": 0.5
+  },
+  "ocr": {
+   "required": [
+    "계란",
+    "양상추",
+    "요거트"
+   ],
+   "predicted": [
+    "양상추",
+    "오이",
+    "옥수수",
+    "콜라",
+    "콩",
+    "토마토"
+   ],
+   "hit": [
+    "양상추"
+   ],
+   "missed": [
+    "계란",
+    "요거트"
+   ],
+   "false_positive": [
+    "오이",
+    "옥수수",
+    "콩"
+   ],
+   "recall": 0.333,
+   "fp_rate": 0.5
+  },
+  "recipes": {
+   "truth": [
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "소고기장조림"
+   ],
+   "base": [
+    "오이무침"
+   ],
+   "ocr": [
+    "오이무침"
+   ]
+  }
+ },
+ {
+  "file": "f07.jpg",
+  "scene": "냉장고",
+  "ocr_sec": 0.43,
+  "ocr_texts": 8,
+  "vision_sec": 4.05,
+  "unregistered": [
+   "home style pom",
+   "jelly",
+   "mayo",
+   "beer"
+  ],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "계란",
+    "빵"
+   ],
+   "predicted": [
+    "계란",
+    "두유",
+    "버터",
+    "빵",
+    "사과",
+    "사과주스"
+   ],
+   "hit": [
+    "계란",
+    "빵"
+   ],
+   "missed": [],
+   "false_positive": [
+    "버터"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.167
+  },
+  "ocr": {
+   "required": [
+    "계란",
+    "빵"
+   ],
+   "predicted": [
+    "계란",
+    "두유",
+    "버터",
+    "빵",
+    "사과",
+    "사과주스"
+   ],
+   "hit": [
+    "계란",
+    "빵"
+   ],
+   "missed": [],
+   "false_positive": [
+    "버터"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.167
+  },
+  "recipes": {
+   "truth": [
+    "프렌치토스트",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "소고기장조림"
+   ],
+   "base": [
+    "프렌치토스트",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "소고기장조림"
+   ],
+   "ocr": [
+    "프렌치토스트",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "소고기장조림"
+   ]
+  }
+ },
+ {
+  "file": "f08.jpg",
+  "scene": "냉장고",
+  "ocr_sec": 0.28,
+  "ocr_texts": 0,
+  "vision_sec": 3.06,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "마늘",
+    "브로콜리",
+    "양상추",
+    "양파"
+   ],
+   "predicted": [
+    "고추",
+    "마늘",
+    "브로콜리",
+    "셀러리",
+    "양상추",
+    "양파"
+   ],
+   "hit": [
+    "마늘",
+    "브로콜리",
+    "양상추",
+    "양파"
+   ],
+   "missed": [],
+   "false_positive": [
+    "셀러리"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.167
+  },
+  "ocr": {
+   "required": [
+    "마늘",
+    "브로콜리",
+    "양상추",
+    "양파"
+   ],
+   "predicted": [
+    "고추",
+    "마늘",
+    "브로콜리",
+    "셀러리",
+    "양상추",
+    "양파"
+   ],
+   "hit": [
+    "마늘",
+    "브로콜리",
+    "양상추",
+    "양파"
+   ],
+   "missed": [],
+   "false_positive": [
+    "셀러리"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.167
+  },
+  "recipes": {
+   "truth": [
+    "브로콜리무침",
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음"
+   ],
+   "base": [
+    "브로콜리무침",
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음"
+   ],
+   "ocr": [
+    "브로콜리무침",
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음"
+   ]
+  }
+ },
+ {
+  "file": "f09.jpg",
+  "scene": "냉장고",
+  "ocr_sec": 0.25,
+  "ocr_texts": 0,
+  "vision_sec": 3.23,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "당근",
+    "망고",
+    "오이"
+   ],
+   "predicted": [
+    "고추",
+    "당근",
+    "망고",
+    "사과",
+    "양상추",
+    "양파",
+    "오이"
+   ],
+   "hit": [
+    "당근",
+    "망고",
+    "오이"
+   ],
+   "missed": [],
+   "false_positive": [
+    "고추",
+    "사과",
+    "양파"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.429
+  },
+  "ocr": {
+   "required": [
+    "당근",
+    "망고",
+    "오이"
+   ],
+   "predicted": [
+    "고추",
+    "당근",
+    "망고",
+    "사과",
+    "양상추",
+    "양파",
+    "오이"
+   ],
+   "hit": [
+    "당근",
+    "망고",
+    "오이"
+   ],
+   "missed": [],
+   "false_positive": [
+    "고추",
+    "사과",
+    "양파"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.429
+  },
+  "recipes": {
+   "truth": [
+    "오이무침"
+   ],
+   "base": [
+    "오이무침",
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음",
+    "찜닭"
+   ],
+   "ocr": [
+    "오이무침",
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음",
+    "찜닭"
+   ]
+  }
+ },
+ {
+  "file": "k01.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.3,
+  "ocr_texts": 0,
+  "vision_sec": 3.7,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "고춧가루",
+    "당근",
+    "대파",
+    "마늘",
+    "생강",
+    "양파"
+   ],
+   "predicted": [
+    "고춧가루",
+    "당근",
+    "대파",
+    "마늘",
+    "생강",
+    "식용유",
+    "양파",
+    "참깨"
+   ],
+   "hit": [
+    "고춧가루",
+    "당근",
+    "대파",
+    "마늘",
+    "생강",
+    "양파"
+   ],
+   "missed": [],
+   "false_positive": [
+    "식용유"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.125
+  },
+  "ocr": {
+   "required": [
+    "고춧가루",
+    "당근",
+    "대파",
+    "마늘",
+    "생강",
+    "양파"
+   ],
+   "predicted": [
+    "고춧가루",
+    "당근",
+    "대파",
+    "마늘",
+    "생강",
+    "식용유",
+    "양파",
+    "참깨"
+   ],
+   "hit": [
+    "고춧가루",
+    "당근",
+    "대파",
+    "마늘",
+    "생강",
+    "양파"
+   ],
+   "missed": [],
+   "false_positive": [
+    "식용유"
+   ],
+   "recall": 1.0,
+   "fp_rate": 0.125
+  },
+  "recipes": {
+   "truth": [
+    "소불고기",
+    "버섯볶음",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "감자채볶음",
+    "콩나물국",
+    "콩나물무침",
+    "어묵볶음",
+    "가지볶음"
+   ],
+   "base": [
+    "소불고기",
+    "버섯볶음",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "감자채볶음",
+    "콩나물국",
+    "콩나물무침",
+    "어묵볶음",
+    "가지볶음"
+   ],
+   "ocr": [
+    "소불고기",
+    "버섯볶음",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "감자채볶음",
+    "콩나물국",
+    "콩나물무침",
+    "어묵볶음",
+    "가지볶음"
+   ]
+  }
+ },
+ {
+  "file": "k02.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.33,
+  "ocr_texts": 0,
+  "vision_sec": 2.98,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "당근",
+    "대파",
+    "무",
+    "배추",
+    "생강"
+   ],
+   "predicted": [
+    "당근",
+    "대파",
+    "무",
+    "생강",
+    "양파"
+   ],
+   "hit": [
+    "당근",
+    "대파",
+    "무",
+    "생강"
+   ],
+   "missed": [
+    "배추"
+   ],
+   "false_positive": [
+    "양파"
+   ],
+   "recall": 0.8,
+   "fp_rate": 0.2
+  },
+  "ocr": {
+   "required": [
+    "당근",
+    "대파",
+    "무",
+    "배추",
+    "생강"
+   ],
+   "predicted": [
+    "당근",
+    "대파",
+    "무",
+    "생강",
+    "양파"
+   ],
+   "hit": [
+    "당근",
+    "대파",
+    "무",
+    "생강"
+   ],
+   "missed": [
+    "배추"
+   ],
+   "false_positive": [
+    "양파"
+   ],
+   "recall": 0.8,
+   "fp_rate": 0.2
+  },
+  "recipes": {
+   "truth": [
+    "양배추볶음",
+    "무생채",
+    "배추된장국",
+    "어묵탕",
+    "소고기무국",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "콩나물국",
+    "콩나물무침"
+   ],
+   "base": [
+    "무생채",
+    "어묵탕",
+    "소불고기",
+    "소고기무국",
+    "버섯볶음",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "감자채볶음",
+    "콩나물국"
+   ],
+   "ocr": [
+    "무생채",
+    "어묵탕",
+    "소불고기",
+    "소고기무국",
+    "버섯볶음",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "감자채볶음",
+    "콩나물국"
+   ]
+  }
+ },
+ {
+  "file": "k03.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.26,
+  "ocr_texts": 0,
+  "vision_sec": 2.92,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "대파",
+    "딸기",
+    "시금치",
+    "청경채"
+   ],
+   "predicted": [
+    "대파",
+    "딸기",
+    "로즈마리",
+    "시금치",
+    "청경채"
+   ],
+   "hit": [
+    "대파",
+    "딸기",
+    "시금치",
+    "청경채"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "대파",
+    "딸기",
+    "시금치",
+    "청경채"
+   ],
+   "predicted": [
+    "대파",
+    "딸기",
+    "로즈마리",
+    "시금치",
+    "청경채"
+   ],
+   "hit": [
+    "대파",
+    "딸기",
+    "시금치",
+    "청경채"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [
+    "시금치나물",
+    "청경채볶음",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "콩나물국",
+    "콩나물무침",
+    "가지볶음",
+    "두부조림"
+   ],
+   "base": [
+    "시금치나물",
+    "청경채볶음",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "콩나물국",
+    "콩나물무침",
+    "가지볶음",
+    "두부조림"
+   ],
+   "ocr": [
+    "시금치나물",
+    "청경채볶음",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "콩나물국",
+    "콩나물무침",
+    "가지볶음",
+    "두부조림"
+   ]
+  }
+ },
+ {
+  "file": "k04.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.43,
+  "ocr_texts": 0,
+  "vision_sec": 1.82,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "무"
+   ],
+   "predicted": [
+    "무"
+   ],
+   "hit": [
+    "무"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "무"
+   ],
+   "predicted": [
+    "무"
+   ],
+   "hit": [
+    "무"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [
+    "무생채"
+   ],
+   "base": [
+    "무생채"
+   ],
+   "ocr": [
+    "무생채"
+   ]
+  }
+ },
+ {
+  "file": "k05.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.3,
+  "ocr_texts": 0,
+  "vision_sec": 1.79,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "대파"
+   ],
+   "predicted": [
+    "대파"
+   ],
+   "hit": [
+    "대파"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "대파"
+   ],
+   "predicted": [
+    "대파"
+   ],
+   "hit": [
+    "대파"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "콩나물국",
+    "콩나물무침",
+    "가지볶음",
+    "두부조림"
+   ],
+   "base": [
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "콩나물국",
+    "콩나물무침",
+    "가지볶음",
+    "두부조림"
+   ],
+   "ocr": [
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "콩나물국",
+    "콩나물무침",
+    "가지볶음",
+    "두부조림"
+   ]
+  }
+ },
+ {
+  "file": "k06.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.39,
+  "ocr_texts": 0,
+  "vision_sec": 2.04,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "두부"
+   ],
+   "predicted": [
+    "두부",
+    "참깨"
+   ],
+   "hit": [
+    "두부"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "두부"
+   ],
+   "predicted": [
+    "두부",
+    "참깨"
+   ],
+   "hit": [
+    "두부"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [
+    "두부조림"
+   ],
+   "base": [
+    "두부조림"
+   ],
+   "ocr": [
+    "두부조림"
+   ]
+  }
+ },
+ {
+  "file": "k07.jpg",
+  "scene": "요리",
+  "ocr_sec": 0.31,
+  "ocr_texts": 0,
+  "vision_sec": 2.57,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "김치",
+    "두부"
+   ],
+   "predicted": [
+    "김치",
+    "대파",
+    "두부",
+    "참깨"
+   ],
+   "hit": [
+    "김치",
+    "두부"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "김치",
+    "두부"
+   ],
+   "predicted": [
+    "김치",
+    "대파",
+    "두부",
+    "참깨"
+   ],
+   "hit": [
+    "김치",
+    "두부"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [
+    "두부조림",
+    "김치전",
+    "두부김치"
+   ],
+   "base": [
+    "두부조림",
+    "두부김치",
+    "김치볶음밥",
+    "참치김치찌개",
+    "김치찌개",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "콩나물국",
+    "콩나물무침"
+   ],
+   "ocr": [
+    "두부조림",
+    "두부김치",
+    "김치볶음밥",
+    "참치김치찌개",
+    "김치찌개",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "콩나물국",
+    "콩나물무침"
+   ]
+  }
+ },
+ {
+  "file": "k08.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.32,
+  "ocr_texts": 0,
+  "vision_sec": 1.78,
+  "unregistered": [
+   "leaves"
+  ],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "깻잎"
+   ],
+   "predicted": [],
+   "hit": [],
+   "missed": [
+    "깻잎"
+   ],
+   "false_positive": [],
+   "recall": 0.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "깻잎"
+   ],
+   "predicted": [],
+   "hit": [],
+   "missed": [
+    "깻잎"
+   ],
+   "false_positive": [],
+   "recall": 0.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [],
+   "base": [],
+   "ocr": []
+  }
+ },
+ {
+  "file": "m20.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.39,
+  "ocr_texts": 0,
+  "vision_sec": 4.64,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "가지",
+    "감자",
+    "고추",
+    "그린빈",
+    "대파",
+    "옥수수",
+    "토마토",
+    "호박"
+   ],
+   "predicted": [
+    "가지",
+    "감자",
+    "그린빈",
+    "대파",
+    "양파",
+    "옥수수",
+    "토마토",
+    "파프리카",
+    "호박"
+   ],
+   "hit": [
+    "가지",
+    "감자",
+    "그린빈",
+    "대파",
+    "옥수수",
+    "토마토",
+    "호박"
+   ],
+   "missed": [
+    "고추"
+   ],
+   "false_positive": [
+    "양파"
+   ],
+   "recall": 0.875,
+   "fp_rate": 0.111
+  },
+  "ocr": {
+   "required": [
+    "가지",
+    "감자",
+    "고추",
+    "그린빈",
+    "대파",
+    "옥수수",
+    "토마토",
+    "호박"
+   ],
+   "predicted": [
+    "가지",
+    "감자",
+    "그린빈",
+    "대파",
+    "양파",
+    "옥수수",
+    "토마토",
+    "파프리카",
+    "호박"
+   ],
+   "hit": [
+    "가지",
+    "감자",
+    "그린빈",
+    "대파",
+    "옥수수",
+    "토마토",
+    "호박"
+   ],
+   "missed": [
+    "고추"
+   ],
+   "false_positive": [
+    "양파"
+   ],
+   "recall": 0.875,
+   "fp_rate": 0.111
+  },
+  "recipes": {
+   "truth": [
+    "애호박볶음",
+    "가지볶음",
+    "감자조림",
+    "감자전",
+    "토마토달걀볶음",
+    "계란국",
+    "계란말이",
+    "계란찜",
+    "감자채볶음",
+    "콩나물국"
+   ],
+   "base": [
+    "애호박볶음",
+    "감자채볶음",
+    "가지볶음",
+    "감자조림",
+    "감자전",
+    "토마토달걀볶음",
+    "소불고기",
+    "된장찌개",
+    "버섯볶음",
+    "계란국"
+   ],
+   "ocr": [
+    "애호박볶음",
+    "감자채볶음",
+    "가지볶음",
+    "감자조림",
+    "감자전",
+    "토마토달걀볶음",
+    "소불고기",
+    "된장찌개",
+    "버섯볶음",
+    "계란국"
+   ]
+  }
+ },
+ {
+  "file": "m21.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.43,
+  "ocr_texts": 0,
+  "vision_sec": 2.49,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "레몬",
+    "양파",
+    "토마토"
+   ],
+   "predicted": [
+    "레몬",
+    "양파",
+    "토마토"
+   ],
+   "hit": [
+    "레몬",
+    "양파",
+    "토마토"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "레몬",
+    "양파",
+    "토마토"
+   ],
+   "predicted": [
+    "레몬",
+    "양파",
+    "토마토"
+   ],
+   "hit": [
+    "레몬",
+    "양파",
+    "토마토"
+   ],
+   "missed": [],
+   "false_positive": [],
+   "recall": 1.0,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음"
+   ],
+   "base": [
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음"
+   ],
+   "ocr": [
+    "버섯볶음",
+    "감자채볶음",
+    "어묵볶음"
+   ]
+  }
+ },
+ {
+  "file": "m22.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.55,
+  "ocr_texts": 0,
+  "vision_sec": 2.31,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "가지",
+    "오이",
+    "토마토",
+    "파프리카"
+   ],
+   "predicted": [
+    "고추",
+    "오이",
+    "토마토"
+   ],
+   "hit": [
+    "오이",
+    "토마토"
+   ],
+   "missed": [
+    "가지",
+    "파프리카"
+   ],
+   "false_positive": [],
+   "recall": 0.5,
+   "fp_rate": 0.0
+  },
+  "ocr": {
+   "required": [
+    "가지",
+    "오이",
+    "토마토",
+    "파프리카"
+   ],
+   "predicted": [
+    "고추",
+    "오이",
+    "토마토"
+   ],
+   "hit": [
+    "오이",
+    "토마토"
+   ],
+   "missed": [
+    "가지",
+    "파프리카"
+   ],
+   "false_positive": [],
+   "recall": 0.5,
+   "fp_rate": 0.0
+  },
+  "recipes": {
+   "truth": [
+    "오이무침",
+    "가지볶음"
+   ],
+   "base": [
+    "오이무침"
+   ],
+   "ocr": [
+    "오이무침"
+   ]
+  }
+ },
+ {
+  "file": "m23.jpg",
+  "scene": "재료",
+  "ocr_sec": 0.38,
+  "ocr_texts": 0,
+  "vision_sec": 1.82,
+  "unregistered": [],
+  "ocr_found": [],
+  "added": [],
+  "base": {
+   "required": [
+    "파프리카"
+   ],
+   "predicted": [
+    "고추"
+   ],
+   "hit": [],
+   "missed": [
+    "파프리카"
+   ],
+   "false_positive": [
+    "고추"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0
+  },
+  "ocr": {
+   "required": [
+    "파프리카"
+   ],
+   "predicted": [
+    "고추"
+   ],
+   "hit": [],
+   "missed": [
+    "파프리카"
+   ],
+   "false_positive": [
+    "고추"
+   ],
+   "recall": 0.0,
+   "fp_rate": 1.0
+  },
+  "recipes": {
+   "truth": [],
+   "base": [],
+   "ocr": []
+  }
+ }
+]

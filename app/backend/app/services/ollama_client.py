@@ -89,6 +89,29 @@ class OllamaClient:
         finally:
             lock.release()
 
+    async def warm(self, model: str, keep_alive: str, timeout: float = 120.0) -> bool:
+        """모델만 메모리에 올린다 (D-08). 다른 호출이 진행 중이면 그걸 막지 않도록 건너뛴다.
+        실패해도 오류를 올리지 않는다 — 미리 불러오기는 있으면 좋은 일이다."""
+        lock = self._lock()
+        if lock.locked():
+            log.info("미리 불러오기 건너뜀: 다른 AI 호출 진행 중 (%s)", model)
+            return False
+        await lock.acquire()
+        t0 = time.perf_counter()
+        try:
+            async with httpx.AsyncClient(
+                base_url=self.settings.ollama_base_url, timeout=timeout, transport=self._transport
+            ) as client:
+                res = await client.post("/api/generate", json={"model": model, "keep_alive": keep_alive})
+            res.raise_for_status()
+            log.info("텍스트 모델 미리 불러오기 완료 %s (%.1f초, D-08)", model, time.perf_counter() - t0)
+            return True
+        except Exception as e:  # noqa: BLE001
+            log.warning("텍스트 모델 미리 불러오기 실패 %s: %r", model, e)
+            return False
+        finally:
+            lock.release()
+
     async def _post(self, body: dict, budget: Budget) -> ChatResult:
         timeout = budget.require()
         t0 = time.perf_counter()

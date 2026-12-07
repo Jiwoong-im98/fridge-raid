@@ -1,0 +1,386 @@
+{
+ "f01.jpg": {
+  "sec": 1.57,
+  "texts": [
+   [
+    "Jual Cool",
+    0.943
+   ],
+   [
+    "ONATLE",
+    0.657
+   ],
+   [
+    "CATCHER",
+    0.973
+   ]
+  ]
+ },
+ "m01.jpg": {
+  "sec": 0.35,
+  "texts": []
+ },
+ "m02.jpg": {
+  "sec": 0.56,
+  "texts": []
+ },
+ "m03.jpg": {
+  "sec": 1.82,
+  "texts": [
+   [
+    "Cucumber Salad",
+    0.994
+   ],
+   [
+    "Ingredients:",
+    0.999
+   ],
+   [
+    "2 small cucumbers, thinly sliced",
+    0.974
+   ],
+   [
+    "1/2 small red onion, thinly sliced",
+    0.98
+   ],
+   [
+    "1 large tomato, halved and sliced",
+    0.975
+   ],
+   [
+    "3 tablespoons mayonnaise",
+    0.975
+   ],
+   [
+    "1 tablespoon white vinegar",
+    0.977
+   ],
+   [
+    "1 tablespoon sugar",
+    0.919
+   ],
+   [
+    "1/4 teaspoon salt",
+    0.964
+   ],
+   [
+    "1/2 teaspoon ground black pepper",
+    0.98
+   ],
+   [
+    "Directions:",
+    0.999
+   ],
+   [
+    "In a medium bowl, toss together the cucumbers, red onion and",
+    0.973
+   ],
+   [
+    "tomato.",
+    0.999
+   ],
+   [
+    "Gently stir in the mayonnaise, vinegar, sugar, salt and pepper until",
+    0.963
+   ],
+   [
+    "coated.",
+    0.928
+   ],
+   [
+    "Cover and refrigerate for at least one hour before serving. Serves 4.",
+    0.965
+   ]
+  ]
+ },
+ "m04.jpg": {
+  "sec": 0.31,
+  "texts": []
+ },
+ "m05.jpg": {
+  "sec": 0.41,
+  "texts": [
+   [
+    "025",
+    0.958
+   ]
+  ]
+ },
+ "m06.jpg": {
+  "sec": 0.55,
+  "texts": []
+ },
+ "m07.jpg": {
+  "sec": 0.53,
+  "texts": []
+ },
+ "m08.jpg": {
+  "sec": 0.28,
+  "texts": []
+ },
+ "m09.jpg": {
+  "sec": 0.28,
+  "texts": []
+ },
+ "m10.jpg": {
+  "sec": 0.32,
+  "texts": []
+ },
+ "m11.jpg": {
+  "sec": 0.3,
+  "texts": []
+ },
+ "m12.jpg": {
+  "sec": 0.4,
+  "texts": []
+ },
+ "m13.jpg": {
+  "sec": 0.38,
+  "texts": []
+ },
+ "m14.jpg": {
+  "sec": 0.39,
+  "texts": []
+ },
+ "m15.jpg": {
+  "sec": 0.27,
+  "texts": []
+ },
+ "m16.jpg": {
+  "sec": 0.28,
+  "texts": []
+ },
+ "m17.jpg": {
+  "sec": 0.41,
+  "texts": []
+ },
+ "m18.jpg": {
+  "sec": 0.29,
+  "texts": []
+ },
+ "m19.jpg": {
+  "sec": 0.42,
+  "texts": []
+ },
+ "f02.jpg": {
+  "sec": 0.58,
+  "texts": [
+   [
+    "PURE",
+    0.568
+   ],
+   [
+    "UTTELRX",
+    0.746
+   ],
+   [
+    "AHANDY PAC",
+    0.902
+   ],
+   [
+    "18AUG H",
+    0.947
+   ]
+  ]
+ },
+ "f03.jpg": {
+  "sec": 0.61,
+  "texts": [
+   [
+    "decel",
+    0.955
+   ],
+   [
+    "5o% less calories",
+    0.864
+   ],
+   [
+    "Light",
+    0.968
+   ],
+   [
+    "I ",
+    0.589
+   ],
+   [
+    "Tropicana",
+    0.997
+   ],
+   [
+    "HLIM",
+    0.812
+   ],
+   [
+    "10",
+    0.998
+   ],
+   [
+    "HOMESTYLE",
+    0.997
+   ]
+  ]
+ },
+ "f04.jpg": {
+  "sec": 0.45,
+  "texts": [
+   [
+    "Silk",
+    0.92
+   ],
+   [
+    "SOYMILK",
+    0.995
+   ],
+   [
+    "Silk",
+    0.953
+   ],
+   [
+    "CcaC",
+    0.548
+   ],
+   [
+    "zerg",
+    0.911
+   ],
+   [
+    "SOYMILK",
+    0.996
+   ],
+   [
+    "N",
+    0.804
+   ],
+   [
+    "OceanSpray",
+    0.816
+   ],
+   [
+    "가",
+    0.626
+   ]
+  ]
+ },
+ "f05.jpg": {
+  "sec": 0.26,
+  "texts": []
+ },
+ "f06.jpg": {
+  "sec": 0.42,
+  "texts": [
+   [
+    "Stonyfied",
+    0.847
+   ],
+   [
+    "TONY IARMS",
+    0.748
+   ],
+   [
+    "Low Fa",
+    0.914
+   ],
+   [
+    "CHOBAN",
+    0.985
+   ],
+   [
+    "CHOBAN",
+    0.966
+   ]
+  ]
+ },
+ "f07.jpg": {
+  "sec": 0.43,
+  "texts": [
+   [
+    "FredMeyor",
+    0.573
+   ],
+   [
+    "Sunl",
+    0.931
+   ],
+   [
+    "SAL",
+    0.567
+   ],
+   [
+    "pple juice",
+    0.921
+   ],
+   [
+    "CAISPER",
+    0.921
+   ],
+   [
+    "CAISPEA",
+    0.805
+   ],
+   [
+    "soymil",
+    0.901
+   ],
+   [
+    "Vanilla",
+    0.95
+   ]
+  ]
+ },
+ "f08.jpg": {
+  "sec": 0.28,
+  "texts": []
+ },
+ "f09.jpg": {
+  "sec": 0.25,
+  "texts": []
+ },
+ "k01.jpg": {
+  "sec": 0.3,
+  "texts": []
+ },
+ "k02.jpg": {
+  "sec": 0.33,
+  "texts": []
+ },
+ "k03.jpg": {
+  "sec": 0.26,
+  "texts": []
+ },
+ "k04.jpg": {
+  "sec": 0.43,
+  "texts": []
+ },
+ "k05.jpg": {
+  "sec": 0.3,
+  "texts": []
+ },
+ "k06.jpg": {
+  "sec": 0.39,
+  "texts": []
+ },
+ "k07.jpg": {
+  "sec": 0.31,
+  "texts": []
+ },
+ "k08.jpg": {
+  "sec": 0.32,
+  "texts": []
+ },
+ "m20.jpg": {
+  "sec": 0.39,
+  "texts": []
+ },
+ "m21.jpg": {
+  "sec": 0.43,
+  "texts": []
+ },
+ "m22.jpg": {
+  "sec": 0.55,
+  "texts": []
+ },
+ "m23.jpg": {
+  "sec": 0.38,
+  "texts": []
+ }
+}

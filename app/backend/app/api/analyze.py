@@ -5,7 +5,7 @@ import time
 import uuid
 from dataclasses import asdict
 
-from fastapi import APIRouter, Depends, File, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, File, UploadFile
 from sqlalchemy.orm import Session
 
 from app.config import Settings, get_settings
@@ -15,6 +15,7 @@ from app.errors import AppError
 from app.models import Analysis, AnalysisStatus
 from app.schemas.api import AnalyzeResponse, IngredientOut
 from app.services import image as image_svc
+from app.services import matcher
 from app.services.budget import Budget
 from app.services.normalizer import Dictionary
 from app.services.ollama_client import OllamaClient
@@ -40,6 +41,7 @@ def mark_failed(db: Session, analysis: Analysis, err: AppError, step: str) -> No
 
 @router.post("/analyze", response_model=AnalyzeResponse)
 async def analyze(
+    background: BackgroundTasks,
     image: UploadFile = File(..., description="JPG·PNG·WEBP, 10MB 이하"),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
@@ -84,6 +86,15 @@ async def analyze(
     elapsed = ms(t0)
     analysis.timings = {**timings, "recognize_ms": ms(t1), "llm_ms": rec.llm_ms, "total_ms": elapsed}
     db.commit()
+
+    # D-08: 인식한 재료만으로 DB 후보가 3개 미만이면 레시피 생성이 필요할 가능성이 크다.
+    # 사용자가 재료를 확인하는 동안 텍스트 모델을 미리 올려 둔다 (응답을 보낸 뒤 실행)
+    if settings.warmup_text_model and settings.text_model:
+        names = [i.name for i in rec.result.ingredients]
+        db_count = len(matcher.find(db, dictionary, names, True, min_rate=settings.min_match_rate, limit=3))
+        if db_count < 3:
+            log.info("DB 후보 %d개 → 텍스트 모델 미리 불러오기 예약 (D-08)", db_count)
+            background.add_task(llm.warm, settings.text_model, settings.warmup_keep_alive)
 
     return AnalyzeResponse(
         analysis_id=analysis.id, status=analysis.status, ingredients=items, unregistered=rec.result.unregistered,

@@ -85,8 +85,10 @@ class Dictionary:
         self.by_key: dict[str, int] = {}
         self.names: dict[int, str] = {}
         self.seasoning_ids: set[int] = set()
+        self.categories: dict[int, str | None] = {}
         for ing in db.scalars(select(Ingredient)):
             self.names[ing.id] = ing.name
+            self.categories[ing.id] = ing.category
             if ing.is_basic_seasoning:
                 self.seasoning_ids.add(ing.id)
             for n in [ing.name, *(ing.aliases or [])]:
@@ -99,6 +101,10 @@ class Dictionary:
         """사전 대표 이름. 없으면 입력 그대로"""
         i = self.lookup(name)
         return self.names[i] if i is not None else clean(name)
+
+    def category(self, name: str) -> str | None:
+        i = self.lookup(name)
+        return self.categories.get(i) if i is not None else None
 
     def is_seasoning(self, name: str, ingredient_id: int | None = None) -> bool:
         """기본 양념인지. 사전에 있으면 is_basic_seasoning, 없으면 기본 양념 목록과 이름 비교"""

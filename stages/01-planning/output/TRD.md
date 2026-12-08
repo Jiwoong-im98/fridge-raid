@@ -1,4 +1,4 @@
-# 냉장고 레시피 기술 요구사항 정의서 (TRD) v0.1.4
+# 냉장고 레시피 기술 요구사항 정의서 (TRD) v0.1.5
 
 > 시스템 아키텍처 · 로컬 AI 런타임(양자화) · API · 데이터 · 운영
 >
@@ -25,6 +25,7 @@ PRD의 ID(G, FR, POL, AI, NFR, API, SCR, AC, D)는 그대로 쓰고, 이 문서�
 
 | 버전 | 일자 | 변경 내용 |
 |---|---|---|
+| v0.1.5 | 2026-12-08 | 08 반영: API-08, recipes 컬럼 4개(category·cook_method·image_url·step_images, 마이그레이션 0003), seed 동기화(파일 기준, id 유지), 공공 레시피 변환(`scripts/convert_foodsafety.py`), 생성 프롬프트 generate_v3·과일·음료 제외(TD-09) |
 | v0.1.4 | 2026-12-07 | 07-release 반영: TD-07(D-08 텍스트 모델 미리 불러오기), TD-08(운영 모드 Docker와 개발용 분리), 사설 IP CORS 자동 허용, 사진 30일 자동 삭제(D-05) |
 | v0.1.3 | 2026-12-05 | 06-db-matching 반영: D-02·03·04 확정, 재료 비교 규칙(사전 ID → 뒷부분·낱말 일치), 후보 조회는 seed+검수된 AI 레시피 전체를 읽어 계산(50개 규모), 생성 실패 시 DB 결과 반환, 변경 기록 러너(`app/migrations.py`) |
 | v0.1.2 | 2026-12-04 | 03-ai-validation 1차 측정 반영: 3.2·3.3·4.2 실측값, D-01 텍스트 모델 확정(exaone3.5:7.8b), Ollama 서버 설정(Flash Attention·KV 캐시 q8_0), 영어 인식 → 영한 변환 → 대응표 밖 이름 미등록 처리(D-06 확정) |
@@ -95,6 +96,7 @@ PRD의 ID(G, FR, POL, AI, NFR, API, SCR, AC, D)는 그대로 쓰고, 이 문서�
 | TD-06 | Ollama 호출은 동시 1건으로 직렬화 | GPU 1개, 모델 교체 충돌 방지 | 작업 큐 (다중 사용자 시) |
 | TD-07 | 인식 후 생성이 필요해 보이면 텍스트 모델을 미리 불러온다 (D-08) | 모델 로드 8~15초를 사용자가 재료를 확인하는 시간에 숨긴다. DB 후보 3개 이상이면 하지 않아 불필요한 교체가 없다 | 항상 미리 로드(VRAM 교체 증가), 로드하지 않음 |
 | TD-08 | 공개용 Docker는 운영 모드(빌드 후 실행), 개발용은 `docker-compose.dev.yml`로 분리 | 개발 서버는 다른 기기 접속 시 화면 스크립트를 막고 메모리를 더 쓴다 | 개발 서버 하나로 통일 |
+| TD-09 | 레시피 생성 전 과일(레몬·라임 제외)·음료를 입력에서 빼고, 단계에만 나온 재료는 목록에 채운다. 프롬프트 generate_v3 | 07 검토에서 '바나나 간장 볶음' 같은 억지 조합. 프롬프트만으로는 줄지 않음(08 비교: `stages/08-improvements/output/generate/`) | 프롬프트만 수정(v2) |
 
 ## 3. 로컬 AI 런타임과 양자화
 
@@ -219,6 +221,7 @@ Q4_K_M 크기는 Ollama 라이브러리 표기, FP16·Q8_0은 매개변수 수 �
 | API-05 | GET /api/ingredients?q= | q (1자 이상), limit=10 | [{id, name, category}] (이름·aliases 앞부분 일치) | FR-ING-03 |
 | API-06 | GET /api/health | - | {server:"ok", db:"ok\|down", ollama:"ok\|down", models:{vision:bool, text:bool}} | FR-COM-03, AC-10 |
 | API-07 | GET·POST /api/favorites, GET /api/history | (P2) | (P2) | FR-COM-04~05 |
+| API-08 | GET /api/recipes | category?, q?(30자), limit(1~200, 기본 60), offset | {total, categories:[{name,count}], items:[{id,title,category,cook_method,image_url,cook_time_min,difficulty,source}]} | FR-REC-08, SCR-08 |
 
 ### 5.1 검증 규칙
 

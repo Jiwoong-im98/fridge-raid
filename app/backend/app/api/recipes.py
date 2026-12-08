@@ -4,7 +4,8 @@ import logging
 import time
 import uuid
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.api.analyze import mark_failed, ms
@@ -12,11 +13,13 @@ from app.config import Settings, get_settings
 from app.db import get_db
 from app.deps import get_llm
 from app.errors import AppError
-from app.models import Analysis, AnalysisStatus, Recipe
-from app.schemas.api import RecipeDetail, RecipeIngredientOut, RecommendRequest, RecommendResponse
+from app.models import Analysis, AnalysisStatus, Recipe, RecipeIngredient
+from app.schemas.api import (
+    CategoryCount, RecipeCard, RecipeDetail, RecipeIngredientOut, RecipeList, RecommendRequest, RecommendResponse,
+)
 from app.services import matcher, recommender
 from app.services.budget import Budget
-from app.services.generator import Generation, generate
+from app.services.generator import Generation, cooking_ingredients, generate
 from app.services.normalizer import Dictionary, clean, key
 from app.services.ollama_client import OllamaClient
 
@@ -77,8 +80,11 @@ async def recommend(
         log.info("analysis %s: DB 결과 %d개 → LLM 생성 생략 (POL-GEN-01)", analysis.id, len(db_matches))
     else:
         log.info("analysis %s: DB 결과 %d개 → LLM %d개 생성 요청", analysis.id, len(db_matches), need)
+        gen_names, left_out = cooking_ingredients(names, dictionary.category)
+        if left_out:
+            log.info("analysis %s: 생성에서 뺀 재료(과일·음료) %s (08)", analysis.id, left_out)
         try:
-            gen = await generate(llm, settings, ingredients=names, filters=req.filters, count=need,
+            gen = await generate(llm, settings, ingredients=gen_names, filters=req.filters, count=need,
                                  budget=Budget(settings.llm_timeout_sec, "recommend"),
                                  avoid_titles=[m.recipe.title for m in db_matches])
         except AppError as e:
@@ -90,6 +96,8 @@ async def recommend(
             log.warning("analysis %s: AI 생성 실패(%s), DB 결과 %d개만 반환", analysis.id, e.code, len(db_matches))
             generation_error = e.code
 
+    if gen.filled:
+        log.info("analysis %s: 단계에만 나온 재료를 목록에 채움 %s (08)", analysis.id, gen.filled)
     generated = recommender.save_generated(db, gen, dictionary)
     owned = matcher.Owned(dictionary, names, req.basic_seasoning_on)
     ranked = db_matches + recommender.score_generated(generated, owned)
@@ -107,6 +115,38 @@ async def recommend(
     )
 
 
+@router.get("/recipes", response_model=RecipeList)
+def list_recipes(
+    category: str | None = None,
+    q: str | None = Query(None, max_length=30),
+    limit: int = Query(60, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    db: Session = Depends(get_db),
+) -> RecipeList:
+    """API-08 레시피 둘러보기 (SCR-08). 저장된 레시피(seed + 검수된 AI)를 분류·검색으로 본다."""
+    visible = or_(Recipe.source == "seed", Recipe.reviewed.is_(True))
+    cat = func.coalesce(Recipe.category, "기타")
+    counts = db.execute(select(cat, func.count()).where(visible).group_by(cat)).all()
+    order = {"반찬": 0, "국&찌개": 1, "밥": 2, "일품": 3, "기타": 9}
+    categories = sorted((CategoryCount(name=n, count=c) for n, c in counts), key=lambda x: (order.get(x.name, 5), x.name))
+
+    cond = [visible]
+    if category:
+        cond.append(cat == category)
+    if q and q.strip():
+        like = f"%{q.strip()}%"
+        cond.append(or_(Recipe.title.ilike(like),
+                        Recipe.id.in_(select(RecipeIngredient.recipe_id).where(RecipeIngredient.raw_name.ilike(like)))))
+    total = db.scalar(select(func.count()).select_from(Recipe).where(*cond)) or 0
+    # 사진이 있는 레시피를 앞에, 그다음 id 순 (직접 작성 50개가 먼저)
+    rows = db.scalars(select(Recipe).where(*cond)
+                      .order_by(Recipe.image_url.is_(None), Recipe.id).offset(offset).limit(limit)).all()
+    return RecipeList(total=total, categories=categories, items=[
+        RecipeCard(id=r.id, title=r.title, category=r.category or "기타", cook_method=r.cook_method, image_url=r.image_url,
+                   cook_time_min=r.cook_time_min, difficulty=r.difficulty, source=r.source) for r in rows
+    ])
+
+
 @router.get("/recipes/{recipe_id}", response_model=RecipeDetail)
 def recipe_detail(recipe_id: int, analysis_id: uuid.UUID | None = None, db: Session = Depends(get_db)) -> RecipeDetail:
     recipe = db.get(Recipe, recipe_id)
@@ -122,7 +162,9 @@ def recipe_detail(recipe_id: int, analysis_id: uuid.UUID | None = None, db: Sess
     return RecipeDetail(
         id=recipe.id, title=recipe.title, servings=recipe.servings, cook_time_min=recipe.cook_time_min,
         difficulty=recipe.difficulty, steps=recipe.steps, source=recipe.source, reviewed=recipe.reviewed,
-        model_version=recipe.model_version,
+        model_version=recipe.model_version, category=recipe.category, cook_method=recipe.cook_method,
+        image_url=recipe.image_url, description=recipe.description,
+        step_images=[(recipe.step_images or [])[k] if k < len(recipe.step_images or []) else "" for k in range(len(recipe.steps))],
         ingredients=[
             RecipeIngredientOut(
                 name=i.raw_name, amount=i.amount, is_optional=i.is_optional,

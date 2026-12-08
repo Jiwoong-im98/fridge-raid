@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -101,6 +102,9 @@ export default function UploadScreen() {
         <p className="text-lg font-bold">
           <span aria-hidden>🥕 </span>냉장고 레시피
         </p>
+        <Link href="/recipes" className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-700 hover:border-orange-300">
+          레시피 둘러보기
+        </Link>
       </header>
 
       <div className="flex flex-1 flex-col gap-5 px-4 py-6">

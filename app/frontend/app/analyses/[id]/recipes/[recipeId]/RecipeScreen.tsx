@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { use, useEffect, useState } from "react";
 
-import { AiNotice, BottomBar, PrimaryButton, ScreenHeader, SecondaryButton, SourceBadge, Spinner } from "@/components/ui";
+import { AiNotice, BottomBar, PrimaryButton, RecipePhoto, ScreenHeader, SecondaryButton, SourceBadge, Spinner } from "@/components/ui";
 import { ApiError, CANCELLED, getRecipe, type RecipeDetail } from "@/lib/api";
 import { loadSession } from "@/lib/session";
 
@@ -18,8 +18,8 @@ function markOf(i: RecipeDetail["ingredients"][number], seasoningOn: boolean): M
     : { label: "✕ 부족", className: "bg-red-100 text-red-800", have: false };
 }
 
-/** SCR-05 레시피 상세 */
-export default function RecipeScreen({ params }: { params: Promise<{ id: string; recipeId: string }> }) {
+/** SCR-05 레시피 상세. id(분석)가 없으면 SCR-08 둘러보기에서 연 상세 (보유 표시 없음) */
+export default function RecipeScreen({ params }: { params: Promise<{ id?: string; recipeId: string }> }) {
   const { id, recipeId } = use(params);
   const router = useRouter();
   const [recipe, setRecipe] = useState<RecipeDetail | null>(null);
@@ -32,7 +32,7 @@ export default function RecipeScreen({ params }: { params: Promise<{ id: string;
     getRecipe(recipeId, id, ctrl.signal)
       .then((r) => {
         // 일치율·양념 토글은 이 분석의 화면 상태에서 가져온다
-        const s = loadSession(id);
+        const s = id ? loadSession(id) : null;
         setCtx({
           seasoningOn: s?.seasoningOn ?? true,
           matchRate: s?.result?.recommendations.find((x) => String(x.recipe_id) === recipeId)?.match_rate,
@@ -46,8 +46,12 @@ export default function RecipeScreen({ params }: { params: Promise<{ id: string;
     return () => ctrl.abort();
   }, [id, recipeId, tick]);
 
-  const back = () => router.push(`/analyses/${id}/results`);
-  const header = <ScreenHeader title="추천 결과" onBack={back} />;
+  const back = () => {
+    if (id) router.push(`/analyses/${id}/results`);
+    else if (window.history.length > 1) router.back(); // 둘러보기의 분류·검색 상태로 돌아간다
+    else router.push("/recipes");
+  };
+  const header = <ScreenHeader title={id ? "추천 결과" : "레시피 둘러보기"} onBack={back} />;
 
   if (error) {
     return (
@@ -62,7 +66,7 @@ export default function RecipeScreen({ params }: { params: Promise<{ id: string;
                   setTick((t) => t + 1);
                 }}
               >다시 시도</PrimaryButton> : null}
-            <SecondaryButton onClick={back}>추천 결과로</SecondaryButton>
+            <SecondaryButton onClick={back}>{id ? "추천 결과로" : "둘러보기로"}</SecondaryButton>
           </div>
         </div>
       </main>
@@ -84,6 +88,7 @@ export default function RecipeScreen({ params }: { params: Promise<{ id: string;
   return (
     <main className="flex flex-1 flex-col">
       {header}
+      <RecipePhoto src={recipe.image_url} alt={`${recipe.title} 완성 사진`} className="aspect-[4/3] w-full" />
       <article className="flex flex-col gap-6 px-4 py-5">
         <section>
           <div className="flex flex-wrap items-center gap-2">
@@ -94,6 +99,12 @@ export default function RecipeScreen({ params }: { params: Promise<{ id: string;
             {recipe.cook_time_min}분 · {recipe.difficulty} · {recipe.servings}인분
             {ctx.matchRate !== undefined ? ` · 일치율 ${Math.round(ctx.matchRate * 100)}%` : ""}
           </p>
+          {recipe.category ? (
+            <p className="mt-1 flex flex-wrap gap-1 text-xs">
+              <span className="rounded bg-orange-100 px-2 py-0.5 text-orange-800">{recipe.category}</span>
+              {recipe.cook_method ? <span className="rounded bg-zinc-100 px-2 py-0.5 text-zinc-700">{recipe.cook_method}</span> : null}
+            </p>
+          ) : null}
         </section>
 
         {recipe.source === "ai" ? (
@@ -103,9 +114,11 @@ export default function RecipeScreen({ params }: { params: Promise<{ id: string;
         <section>
           <h2 className="text-lg font-bold">
             재료{" "}
-            <span className="text-sm font-normal text-zinc-500">
-              보유 {haveCount} · 부족 {lackCount}
-            </span>
+            {id ? (
+              <span className="text-sm font-normal text-zinc-500">
+                보유 {haveCount} · 부족 {lackCount}
+              </span>
+            ) : null}
           </h2>
           <ul className="mt-2 divide-y divide-zinc-100">
             {recipe.ingredients.map((i, n) => {
@@ -134,14 +147,23 @@ export default function RecipeScreen({ params }: { params: Promise<{ id: string;
                 >
                   {n + 1}
                 </span>
-                <span className="pt-0.5">
-                  <span className="sr-only">{n + 1}단계: </span>
-                  {s}
+                <span className="flex flex-col gap-2 pt-0.5">
+                  <span>
+                    <span className="sr-only">{n + 1}단계: </span>
+                    {s}
+                  </span>
+                  <RecipePhoto src={recipe.step_images?.[n]} alt={`${n + 1}단계 사진`} className="w-full max-w-sm rounded-lg" />
                 </span>
               </li>
             ))}
           </ol>
         </section>
+
+        {recipe.description?.includes("식품안전나라") ? (
+          <p className="text-xs text-zinc-500">
+            레시피·사진 출처: 식품의약품안전처 식품안전나라 「조리식품의 레시피 DB」. 조리 시간·난이도는 조리법으로 추정한 값이에요.
+          </p>
+        ) : null}
 
         <p className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-600">
           알레르기·식품 안전은 판단하지 않아요. 재료의 알레르기 성분과 신선도는 직접 확인해 주세요.
@@ -149,7 +171,7 @@ export default function RecipeScreen({ params }: { params: Promise<{ id: string;
       </article>
 
       <BottomBar>
-        <SecondaryButton onClick={back}>‹ 다른 레시피 보기</SecondaryButton>
+        <SecondaryButton onClick={back}>{id ? "‹ 다른 레시피 보기" : "‹ 다른 레시피 둘러보기"}</SecondaryButton>
       </BottomBar>
     </main>
   );

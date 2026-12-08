@@ -58,4 +58,5 @@ def to_out(m: Match, rank: int) -> RecommendationOut:
     return RecommendationOut(
         recipe_id=r.id, title=r.title, match_rate=float(m.rate), cook_time_min=r.cook_time_min,
         difficulty=r.difficulty, servings=r.servings, missing=m.missing, source=r.source, rank=rank,
+        image_url=r.image_url, category=r.category,
     )

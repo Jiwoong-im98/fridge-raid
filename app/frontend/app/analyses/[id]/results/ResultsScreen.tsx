@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { use, useEffect, useRef, useState } from "react";
 
 import LoadState from "@/components/LoadState";
-import { AiNotice, BottomBar, PrimaryButton, ScreenHeader, SecondaryButton, SourceBadge } from "@/components/ui";
+import { AiNotice, BottomBar, PrimaryButton, RecipePhoto, ScreenHeader, SecondaryButton, SourceBadge } from "@/components/ui";
 import { ApiError, CANCELLED, getRecipe, type Recommendation } from "@/lib/api";
 import { useAnalysis } from "@/lib/useAnalysis";
 
@@ -74,6 +74,7 @@ export default function ResultsScreen({ params }: { params: Promise<{ id: string
           </div>
           <BottomBar>
             <SecondaryButton onClick={back}>‹ 재료 다시 고르기</SecondaryButton>
+            <SecondaryButton onClick={() => router.push("/recipes")}>레시피 둘러보기</SecondaryButton>
           </BottomBar>
         </>
       )}
@@ -123,9 +124,12 @@ function RecipeCard({ id, r }: { id: string; r: Recommendation }) {
         onClick={toggle}
         className="block w-full text-left focus-visible:outline-2 focus-visible:outline-orange-600"
       >
-        <div className="flex items-start justify-between gap-2">
-          <h2 className="text-lg font-bold">{r.title}</h2>
-          <SourceBadge source={r.source} />
+        <div className="flex items-start gap-3">
+          <RecipePhoto src={r.image_url} alt="" className="h-16 w-16 shrink-0 rounded-lg" />
+          <div className="flex flex-1 items-start justify-between gap-2">
+            <h2 className="text-lg font-bold">{r.title}</h2>
+            <SourceBadge source={r.source} />
+          </div>
         </div>
         <div className="mt-2 flex items-center gap-3">
           <div

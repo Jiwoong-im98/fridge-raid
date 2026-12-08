@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from app.config import Settings
 from app.errors import AppError
 from app.schemas.api import Filters
-from app.schemas.llm import GeneratedRecipe, GeneratedRecipes
+from app.schemas.llm import GeneratedIngredient, GeneratedRecipe, GeneratedRecipes
 from app.services import prompts
 from app.services.budget import Budget
 from app.services.normalizer import key, same_ingredient
@@ -27,6 +27,7 @@ class Generation:
     calls: int = 0
     schema_failures: int = 0
     rejected: list[str] = field(default_factory=list)  # 버린 레시피와 이유 (로그·api-notes 용)
+    filled: list[str] = field(default_factory=list)  # 단계에만 나와 재료 목록에 채운 이름 (08)
     llm_ms: int = 0
     model_version: str = ""
     prompt_version: str = ""
@@ -57,6 +58,38 @@ def reject_reason(recipe: GeneratedRecipe) -> str | None:
     if not any(not is_seasoning(i.name) for i in recipe.ingredients):
         return "기본 양념 외 재료 0개 (#2)"
     return None
+
+
+# 반찬·요리에 억지로 들어가 어색한 레시피를 만드는 분류 (08, 07 검토: 바나나 간장 볶음 등)
+OFF_DISH_CATEGORIES = {"과일", "음료"}
+COOKING_FRUITS = {"레몬", "라임"}  # 양념처럼 쓰는 과일은 남긴다
+
+
+def cooking_ingredients(names: list[str], category_of) -> tuple[list[str], list[str]]:
+    """생성에 넘길 재료와 뺀 재료. 빼고 남는 게 없으면(과일만 있음 등) 원래 목록을 그대로 쓴다 (08)."""
+    keep = [n for n in names if category_of(n) not in OFF_DISH_CATEGORIES or n in COOKING_FRUITS]
+    if not keep:
+        return list(names), []
+    return keep, [n for n in names if n not in keep]
+
+
+def fill_from_steps(recipe: GeneratedRecipe, available: list[str]) -> list[str]:
+    """단계에는 나오는데 재료 목록에 없는 재료·기본 양념을 목록 끝에 채운다 (08).
+
+    대상은 사용자 재료와 기본 양념뿐이다 (그 밖의 이름은 단계 문장에서 알아낼 수 없다).
+    한 글자 이름(물·파 등)은 '국물'·'파프리카'처럼 다른 낱말 속에 흔히 들어 있어 건너뛴다.
+    """
+    text = " ".join(recipe.steps)
+    added: list[str] = []
+    candidates = [(n, "적당량") for n in available] + [(n, "약간") for n in prompts.BASIC_SEASONINGS]
+    for name, amount in candidates:
+        if len(name) < 2 or name not in text:
+            continue
+        if any(same_ingredient(i.name, name) for i in recipe.ingredients):
+            continue
+        recipe.ingredients.append(GeneratedIngredient(name=name, amount=amount))
+        added.append(name)
+    return added
 
 
 async def generate(
@@ -105,6 +138,7 @@ async def generate(
                 gen.rejected.append(f"{recipe.title}: {reason}")
                 continue
             if len(gen.recipes) < count:
+                gen.filled += [f"{recipe.title}: {n}" for n in fill_from_steps(recipe, ingredients)]
                 titles.add(key(recipe.title))
                 gen.recipes.append(recipe)
 

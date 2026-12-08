@@ -102,9 +102,10 @@ def recipe(title="계란 볶음", ingredients=(("계란", "2개"), ("대파", "1
 
 @pytest.fixture
 def seeded(session_factory):
-    """실제 seed 파일(app/db/seed)을 SQLite 에 넣는다."""
+    """실제 seed 파일(app/db/seed)을 SQLite 에 넣는다. 레시피는 직접 작성한 50개만 (매칭 테스트가 그 결과에 기대므로).
+    공공 데이터 변환분은 test_improvements_08 에서 따로 검사한다."""
     from app.services import seed
 
     with session_factory() as db:
-        added = seed.load(db, seed.seed_dir())
+        added = seed.load(db, seed.seed_dir(), public=False)
     return added

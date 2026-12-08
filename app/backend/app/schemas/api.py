@@ -54,6 +54,8 @@ class RecommendationOut(BaseModel):
     missing: list[str]
     source: Literal["seed", "ai"]
     rank: int
+    image_url: str | None = None  # D-09
+    category: str | None = None
 
 
 class RecommendResponse(BaseModel):
@@ -88,6 +90,34 @@ class RecipeDetail(BaseModel):
     source: str
     reviewed: bool
     model_version: str | None
+    category: str | None = None
+    cook_method: str | None = None
+    image_url: str | None = None  # D-09: 식품안전나라 사진 주소. 브라우저가 불러온다
+    step_images: list[str] = []  # steps 와 같은 순서, 사진 없는 단계는 ""
+    description: str | None = None
+
+
+# API-08 레시피 둘러보기 (SCR-08)
+class RecipeCard(BaseModel):
+    id: int
+    title: str
+    category: str | None
+    cook_method: str | None
+    image_url: str | None
+    cook_time_min: int
+    difficulty: str
+    source: str
+
+
+class CategoryCount(BaseModel):
+    name: str
+    count: int
+
+
+class RecipeList(BaseModel):
+    total: int
+    categories: list[CategoryCount]
+    items: list[RecipeCard]
 
 
 # API-04

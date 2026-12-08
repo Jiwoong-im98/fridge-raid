@@ -7,12 +7,12 @@
 
 | 단계 | 커밋 | 핵심 결과 | 자세한 문서 |
 |---|---|---|---|
-| 01-planning | 205e993 | 원본 docx를 md로 정리. 충돌·누락 결정 #1~8 | `stages/01-planning/output/` (PRD v0.2.3, TRD v0.1.3, SCREENS v0.1.1, decisions.md) |
-| 02-setup | 205e993 | Docker Compose(db·backend·frontend), FastAPI·Next.js 뼈대, Ollama 설치 | `stages/02-setup/output/` |
-| 03-ai-validation | c8c7ee4 | **D-01** 텍스트 모델 exaone3.5:7.8b(비상업 라이선스, 조리 가능 19/20). **D-06** 비전 qwen2.5vl:3b + recognize_v3(영어 인식) → 영한 대응표, 대응표에 없는 이름은 `unregistered`. 사진 40장: 재현율 83%, 오인식 21% | `measurements.md`, `model-decision.md` |
-| 04-backend-api | f5e1f61 | API-01~06, 60초 예산, 오류 ERR-01~07 매핑. 처음 추천(콜드) 50.1초 | `api-notes.md` |
-| 05-frontend | 92ba78c | SCR-01~05. 인식 9.9~20.7초, AI 추천 37~44초. 새로고침 복구(API-04). 스크린샷 23장 | `frontend-notes.md`, `screenshots/` |
-| 06-db-matching | be74163 | seed: 재료 137개, 레시피 50개(직접 작성). DB 우선 매칭, 3개 미만일 때만 AI 생성. **D-02·03(50%)·04(검수된 AI만 재사용) 확정**. pytest 62개. 실제 스택에서 AC-07 확인(32ms) | `matching-notes.md` |
+| 01-planning | d832814 | 원본 docx를 md로 정리. 충돌·누락 결정 #1~8 | `stages/01-planning/output/` (PRD v0.2.3, TRD v0.1.3, SCREENS v0.1.1, decisions.md) |
+| 02-setup | d832814 | Docker Compose(db·backend·frontend), FastAPI·Next.js 뼈대, Ollama 설치 | `stages/02-setup/output/` |
+| 03-ai-validation | 96400a9 | **D-01** 텍스트 모델 exaone3.5:7.8b(비상업 라이선스, 조리 가능 19/20). **D-06** 비전 qwen2.5vl:3b + recognize_v3(영어 인식) → 영한 대응표, 대응표에 없는 이름은 `unregistered`. 사진 40장: 재현율 83%, 오인식 21% | `measurements.md`, `model-decision.md` |
+| 04-backend-api | 19dfe21 | API-01~06, 60초 예산, 오류 ERR-01~07 매핑. 처음 추천(콜드) 50.1초 | `api-notes.md` |
+| 05-frontend | 9ba2066 | SCR-01~05. 인식 9.9~20.7초, AI 추천 37~44초. 새로고침 복구(API-04). 스크린샷 23장 | `frontend-notes.md`, `screenshots/` |
+| 06-db-matching | fc1978b | seed: 재료 137개, 레시피 50개(직접 작성). DB 우선 매칭, 3개 미만일 때만 AI 생성. **D-02·03(50%)·04(검수된 AI만 재사용) 확정**. pytest 62개. 실제 스택에서 AC-07 확인(32ms) | `matching-notes.md` |
 
 ## 2. 실행 방법 (이 PC)
 
@@ -97,7 +97,13 @@
   - 사용자 최종 승인 → 커밋 → GitHub 공개
 
 **08 진행 상황 (2026-12-08)** — `stages/08-improvements/output/improvements.md`
-- 1번 결과 카드 조리 방법 펼치기 완료 (E2E 확인). 다음: 2번 생성 프롬프트 개선
+- 1번 결과 카드 조리 방법 펼치기 완료 (E2E 확인)
+- 2번 생성 품질: 프롬프트 generate_v3 + 과일·음료 제외 + 단계 재료 채우기 (TD-09)
+- 3번 공공 레시피: 식품안전나라 992개 추가 → 합계 1,042개, 재료 사전 221개. seed는 서버 시작 때 파일 기준으로 증분·동기화. 재측정: DB만 35/39, AI 호출 20→4건, 사진→결과 p90 38.5→11.1초 (G-1 충족)
+- 4번 레시피 둘러보기 SCR-08 · API-08 · D-09(사진은 원본 주소를 브라우저가 불러옴), 마이그레이션 0003. pytest 83개, E2E 통과
+- 문서: PRD v0.2.5(FR-REC-08, API-08, SCR-08, D-09), TRD v0.1.5(TD-09), SCREENS v0.1.2
+- 커밋 규칙(사용자 요청 2026-12-08): Claude 공동 작성자·세션 줄을 넣지 않는다. 기존 커밋의 해당 줄도 기록에서 지우고 강제 push함(filter-branch --msg-filter, 파일 내용은 그대로, 커밋 번호가 바뀜). 정리 전 기록은 로컬 태그 `backup/before-attribution-clean`에만 있고 push하지 않는다
+- 남은 것: 실사진 확인(NFR-06), 한국어 포장 OCR 재시험, 생성 시간 단축
 
 **미해결**
 - 없는 분석/레시피의 오류 코드: NOT_FOUND로 둘지, ERR-09를 새로 만들지 사용자 답 없음. 현재는 NOT_FOUND.

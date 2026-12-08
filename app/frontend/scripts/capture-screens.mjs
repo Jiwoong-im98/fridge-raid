@@ -275,6 +275,30 @@ try {
   await unmock();
   await sleep(500);
   await shot("03-needs-check");
+
+  // SCR-08 레시피 둘러보기 (08): 첫 화면 링크 → 분류 탭 → 검색 → 카드 → 상세(사진) → 돌아오면 분류·검색 유지
+  await goto(BASE + "/");
+  await clickText("레시피 둘러보기", "a");
+  await waitFor(`location.pathname === "/recipes" && document.querySelectorAll('main ul li a').length > 0`, 20000, "SCR-08");
+  await sleep(1500);
+  await shot("08-browse");
+  timings.browseTabs = await evaluate(`[...document.querySelectorAll('nav[aria-label="분류"] button')].map(b => b.innerText.replace(/\s+/g," "))`);
+  await clickText("국&찌개");
+  await waitFor(`location.search.includes("c=") && [...document.querySelectorAll('main ul li a')].every(a => a.innerText.includes("국&찌개"))`, 20000, "SCR-08 tab");
+  await typeInto('input[aria-label="레시피 검색"]', "두부");
+  await waitFor(`location.search.includes("q=")`, 10000, "SCR-08 search");
+  await sleep(1500);
+  await shot("08-browse-soup-tofu");
+  timings.browseSoupTofu = await evaluate(`document.querySelectorAll('main ul li a').length`);
+  await evaluate(`document.querySelector('main ul li a').click()`);
+  await waitFor(`document.body.innerText.includes("만드는 법")`, 15000, "SCR-08 detail");
+  await sleep(2000);
+  await shot("08-detail");
+  await shot("08-detail-full", true);
+  timings.detailPhotos = await evaluate(`[...document.querySelectorAll('main img')].filter(i => i.complete && i.naturalWidth > 0).length`);
+  await clickText("다른 레시피 둘러보기");
+  await waitFor(`location.pathname === "/recipes" && location.search.includes("q=")`, 10000, "SCR-08 back");
+  timings.browseKeptFilter = await evaluate(`decodeURIComponent(location.search)`);
 } catch (e) {
   log("FAIL", e.message);
   await shot("zz-failure").catch(() => {});

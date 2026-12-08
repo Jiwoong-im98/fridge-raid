@@ -6,11 +6,11 @@ from app.services.normalizer import Dictionary
 
 
 def test_seed_loads_all(seeded, session_factory):
-    assert seeded == {"ingredients": 137, "recipes": 50, "skipped": 0}
+    assert seeded == {"ingredients": 221, "recipes": 50, "skipped": 0}  # 사전 137 + 08 추가 84
     with session_factory() as db:
         assert db.query(Recipe).filter(Recipe.source == "seed").count() == 50
-        again = seed.load(db, seed.seed_dir())
-    assert again == {"ingredients": 0, "recipes": 0, "skipped": 0}  # 비어 있을 때만 넣는다
+        again = seed.load(db, seed.seed_dir(), public=False)
+    assert again == {"ingredients": 0, "recipes": 0, "skipped": 0}  # 이미 있는 것은 다시 넣지 않는다
 
 
 def test_basic_seasonings_are_flagged(seeded, session_factory):

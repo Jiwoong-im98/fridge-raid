@@ -24,7 +24,7 @@ class Settings(BaseSettings):
 
     # 프롬프트 버전 (app/prompts/<버전>.txt). 03 측정에서 고른 값
     recognize_prompt: str = "recognize_v3"
-    generate_prompt: str = "generate_v1"
+    generate_prompt: str = "generate_v3"  # 08: 어울리는 재료만, 단계 재료는 목록에 (generate_v1 → v3)
 
     seed_dir: str = ""  # 비우면 /app/seed → 저장소 app/db/seed 순서로 찾는다 (TRD 6.3)
     min_match_rate: float = 0.5  # D-03 표시 최소 일치율 (POL-MATCH-04)

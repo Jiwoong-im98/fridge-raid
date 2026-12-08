@@ -29,7 +29,8 @@ from scripts.eval_vision import REF, load_truth, match  # noqa: E402
 
 API = "http://localhost:8000/api"
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / "stages/07-release/output/quality"
+# --out <저장소 기준 폴더> 로 결과 위치를 바꾼다 (08 재측정은 stages/08-improvements/output/quality)
+OUT = ROOT / next((ARGS[i + 1] for i, a in enumerate(ARGS) if a == "--out" and i + 1 < len(ARGS)), "stages/07-release/output/quality")
 RAW = OUT / "release_40.json"
 TIMEOUT = 90  # 서버 예산 60초 + 여유
 

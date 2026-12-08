@@ -97,3 +97,21 @@ export function Spinner({ label }: { label: string }) {
     </div>
   );
 }
+
+/** 레시피 사진 (D-09). 식품안전나라 주소를 브라우저가 직접 불러온다. 못 불러오면 자리를 숨긴다 */
+export function RecipePhoto({ src, alt = "", className = "" }: { src?: string | null; alt?: string; className?: string }) {
+  if (!src) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- 외부 원본 주소를 그대로 쓴다 (next/image 최적화 서버를 거치지 않음)
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      className={`bg-zinc-100 object-cover ${className}`}
+      onError={(e) => {
+        e.currentTarget.style.display = "none";
+      }}
+    />
+  );
+}

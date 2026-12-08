@@ -47,7 +47,7 @@ def test_recommend_ok(client, llm, session_factory):
 
     with session_factory() as db:
         r = db.get(Recipe, recs[0]["recipe_id"])
-        assert (r.source, r.reviewed, r.model_version, r.prompt_version) == ("ai", False, "exaone3.5:7.8b", "generate_v1")
+        assert (r.source, r.reviewed, r.model_version, r.prompt_version) == ("ai", False, "exaone3.5:7.8b", "generate_v3")
 
 
 def test_seasoning_toggle_off_counts_seasoning_as_missing(client, llm, session_factory):

@@ -41,6 +41,8 @@ export type Recommendation = {
   missing: string[];
   source: "seed" | "ai";
   rank: number;
+  image_url?: string | null; // D-09
+  category?: string | null;
 };
 
 export type RecommendResponse = {
@@ -66,7 +68,25 @@ export type RecipeDetail = {
   source: "seed" | "ai" | string;
   reviewed: boolean;
   model_version: string | null;
+  category?: string | null;
+  cook_method?: string | null;
+  image_url?: string | null; // D-09: 식품안전나라 사진 주소
+  step_images?: string[];
+  description?: string | null;
 };
+
+/** API-08 레시피 둘러보기 (SCR-08) */
+export type RecipeCardItem = {
+  id: number;
+  title: string;
+  category: string | null;
+  cook_method: string | null;
+  image_url: string | null;
+  cook_time_min: number;
+  difficulty: string;
+  source: string;
+};
+export type RecipeList = { total: number; categories: { name: string; count: number }[]; items: RecipeCardItem[] };
 
 export type AnalysisStatus =
   | "uploaded"
@@ -156,6 +176,16 @@ export function recommend(
 export function getRecipe(id: number | string, analysisId?: string, signal?: AbortSignal) {
   const q = analysisId ? `?analysis_id=${encodeURIComponent(analysisId)}` : "";
   return request<RecipeDetail>(`/api/recipes/${id}${q}`, { signal });
+}
+
+/** API-08 */
+export function listRecipes(p: { category?: string; q?: string; limit?: number; offset?: number }, signal?: AbortSignal) {
+  const qs = new URLSearchParams();
+  if (p.category) qs.set("category", p.category);
+  if (p.q) qs.set("q", p.q);
+  qs.set("limit", String(p.limit ?? 40));
+  qs.set("offset", String(p.offset ?? 0));
+  return request<RecipeList>(`/api/recipes?${qs}`, { signal });
 }
 
 /** API-04 */

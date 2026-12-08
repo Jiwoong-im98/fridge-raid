@@ -17,6 +17,12 @@ MIGRATIONS: list[tuple[str, str, str, tuple[str, ...]]] = [
     ("0002", "레시피 재료의 재료 ID 인덱스 (TRD 6.2 후보 조회)",
      "CREATE INDEX IF NOT EXISTS ix_recipe_ingredients_ingredient_id ON recipe_ingredients (ingredient_id)",
      ("postgresql", "sqlite")),
+    ("0003", "레시피 분류·조리법·사진 주소 (08, SCR-08, D-09)",
+     "ALTER TABLE recipes ADD COLUMN IF NOT EXISTS category VARCHAR(20); "
+     "ALTER TABLE recipes ADD COLUMN IF NOT EXISTS cook_method VARCHAR(20); "
+     "ALTER TABLE recipes ADD COLUMN IF NOT EXISTS image_url VARCHAR(300); "
+     "ALTER TABLE recipes ADD COLUMN IF NOT EXISTS step_images JSONB",
+     ("postgresql",)),
 ]
 
 

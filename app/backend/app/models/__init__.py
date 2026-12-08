@@ -50,6 +50,11 @@ class Recipe(Base):
     model_version: Mapped[str | None] = mapped_column(String(100))
     prompt_version: Mapped[str | None] = mapped_column(String(50))
     reviewed: Mapped[bool] = mapped_column(Boolean, default=False)  # source=ai 는 false (D-04)
+    # 08 SCR-08 둘러보기: 분류(반찬·밥·국&찌개·일품·기타), 조리법, 사진 주소(D-09, 식품안전나라 원본 주소)
+    category: Mapped[str | None] = mapped_column(String(20))
+    cook_method: Mapped[str | None] = mapped_column(String(20))
+    image_url: Mapped[str | None] = mapped_column(String(300))
+    step_images: Mapped[list[str] | None] = mapped_column(JsonB)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     ingredients: Mapped[list["RecipeIngredient"]] = relationship(

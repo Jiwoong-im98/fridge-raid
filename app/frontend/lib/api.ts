@@ -55,6 +55,8 @@ export type RecommendResponse = {
   generation_error?: string | null;
   empty_reason: "no_match" | null;
   elapsed_ms: number;
+  /** AI 생성을 미뤘고 부족분이 있다 (08). generate=true 로 다시 부르면 채운다 */
+  generation_pending?: boolean;
 };
 
 export type RecipeDetail = {
@@ -160,7 +162,7 @@ export function analyze(file: File, signal?: AbortSignal) {
 
 /** API-02 */
 export function recommend(
-  body: { analysis_id: string; ingredients: string[]; basic_seasoning_on: boolean },
+  body: { analysis_id: string; ingredients: string[]; basic_seasoning_on: boolean; generate?: boolean },
   signal?: AbortSignal,
 ) {
   return request<RecommendResponse>("/api/recipes/recommend", {

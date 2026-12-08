@@ -42,6 +42,7 @@ class RecommendRequest(BaseModel):
     ingredients: list[str] = Field(default_factory=list, max_length=30)
     basic_seasoning_on: bool = True
     filters: Filters = Field(default_factory=Filters)
+    generate: bool = Field(True, description="false 면 DB 매칭만 하고 AI 생성은 미룬다 (08: 저장된 레시피 먼저 보여 주기)")
 
 
 class RecommendationOut(BaseModel):
@@ -67,6 +68,7 @@ class RecommendResponse(BaseModel):
     shortfall: int = Field(0, description="목표 3개보다 부족한 수 (decisions #7)")
     generation_error: str | None = Field(None, description="DB 결과가 있어 그대로 돌려줬지만 AI 생성은 실패한 경우의 오류 코드")
     empty_reason: Literal["no_match"] | None = Field(None, description="ERR-08: 추천 0건 (decisions #3)")
+    generation_pending: bool = Field(False, description="generate=false 로 AI 생성을 미뤘고 부족분이 있다. generate=true 로 다시 부르면 채운다 (08)")
     elapsed_ms: int
 
 

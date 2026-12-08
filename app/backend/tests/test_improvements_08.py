@@ -140,3 +140,19 @@ def test_seed_sync_updates_changed_recipe_keeps_id(seeded, session_factory, tmp_
         after = db.query(Recipe).filter(Recipe.title == "계란말이").one()
         assert after.id == rid and after.cook_time_min == 99 and after.ingredients[0].is_optional
         assert "updated" not in seed.load(db, tmp_path, public=False)  # 다시 돌리면 바뀌는 것 없음
+
+
+
+def test_recommend_db_first_then_generate(client, llm, session_factory):
+    """generate=false: DB 매칭만 하고 LLM 은 부르지 않는다. 부족분은 generation_pending.
+    다시 generate=true 로 부르면 채운다 (08: 저장된 레시피 먼저 보여 주기)."""
+    from tests.test_recommend import THREE, new_analysis
+
+    aid = new_analysis(session_factory)
+    body = {"analysis_id": aid, "ingredients": ["계란", "대파"], "basic_seasoning_on": True}
+    first = client.post("/api/recipes/recommend", json={**body, "generate": False}).json()
+    assert llm.calls == [] and first["generated_count"] == 0
+    assert first["generation_pending"] is True and first["empty_reason"] is None  # 레시피 0개여도 '없음'이 아니다
+    llm.push(THREE)
+    second = client.post("/api/recipes/recommend", json=body).json()
+    assert second["generation_pending"] is False and second["generated_count"] == 3 and len(llm.calls) == 1

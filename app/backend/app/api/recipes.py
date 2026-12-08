@@ -76,8 +76,11 @@ async def recommend(
     need = max(0, TARGET_COUNT - len(db_matches))
     gen = Generation(requested=0, model_version=settings.text_model, prompt_version=settings.generate_prompt)
     generation_error = None
+    pending = need > 0 and not req.generate
     if need == 0:
         log.info("analysis %s: DB 결과 %d개 → LLM 생성 생략 (POL-GEN-01)", analysis.id, len(db_matches))
+    elif pending:
+        log.info("analysis %s: DB 결과 %d개 먼저 반환, AI %d개 생성은 다음 요청으로 미룸 (08)", analysis.id, len(db_matches), need)
     else:
         log.info("analysis %s: DB 결과 %d개 → LLM %d개 생성 요청", analysis.id, len(db_matches), need)
         gen_names, left_out = cooking_ingredients(names, dictionary.category)
@@ -111,7 +114,7 @@ async def recommend(
     return RecommendResponse(
         analysis_id=analysis.id, status=analysis.status, recommendations=recs, generated_count=len(generated),
         db_count=len(db_matches), shortfall=max(0, TARGET_COUNT - len(recs)), generation_error=generation_error,
-        empty_reason=None if recs else "no_match", elapsed_ms=elapsed,
+        empty_reason=None if recs or pending else "no_match", elapsed_ms=elapsed, generation_pending=pending,
     )
 
 

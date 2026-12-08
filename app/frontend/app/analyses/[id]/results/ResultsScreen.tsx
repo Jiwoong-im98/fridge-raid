@@ -6,7 +6,8 @@ import { use, useEffect, useRef, useState } from "react";
 
 import LoadState from "@/components/LoadState";
 import { AiNotice, BottomBar, PrimaryButton, RecipePhoto, ScreenHeader, SecondaryButton, SourceBadge } from "@/components/ui";
-import { ApiError, CANCELLED, getRecipe, type Recommendation } from "@/lib/api";
+import { ApiError, CANCELLED, getRecipe, type Recommendation, type RecommendResponse } from "@/lib/api";
+import { continueGeneration } from "@/lib/generation";
 import { useAnalysis } from "@/lib/useAnalysis";
 
 /** SCR-04 추천 결과 */
@@ -23,8 +24,22 @@ export default function ResultsScreen({ params }: { params: Promise<{ id: string
   }, [noResult, id, router]);
 
   const session = loaded.kind === "ready" ? loaded.session : null;
-  const result = session?.result;
+  const [fresh, setFresh] = useState<RecommendResponse | null>(null);
+  const result = fresh ?? session?.result;
   const recs = result?.recommendations ?? [];
+  const pending = !!result?.generation_pending;
+
+  // 08: 저장된 레시피를 먼저 보여 주고, 부족분은 여기서 AI 로 채운다
+  useEffect(() => {
+    if (!pending) return;
+    let alive = true;
+    continueGeneration(id)?.then((r) => {
+      if (alive) setFresh(r);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [pending, id]);
 
   return (
     <main className="flex flex-1 flex-col">
@@ -36,7 +51,7 @@ export default function ResultsScreen({ params }: { params: Promise<{ id: string
 
       {loaded.kind !== "ready" ? (
         <LoadState loaded={loaded} onReload={reload} />
-      ) : !result ? null : recs.length === 0 ? (
+      ) : !result ? null : recs.length === 0 && !pending ? (
         <>
           <div className="flex flex-1 items-center px-4 py-10">
             <section className="w-full rounded-xl border border-zinc-200 bg-zinc-50 p-6 text-center">
@@ -63,7 +78,8 @@ export default function ResultsScreen({ params }: { params: Promise<{ id: string
                 </li>
               ))}
             </ol>
-            {result.shortfall > 0 ? (
+            {pending ? <GeneratingCard count={result.shortfall} /> : null}
+            {result.shortfall > 0 && !pending ? (
               <p role="status" className="text-sm text-zinc-600">
                 {result.generation_error
                   ? `AI 레시피 생성에 실패해서 저장된 레시피 ${recs.length}개만 보여 드려요. 잠시 뒤 '재료 다시 고르기'에서 다시 추천받을 수 있어요.`
@@ -79,6 +95,27 @@ export default function ResultsScreen({ params }: { params: Promise<{ id: string
         </>
       )}
     </main>
+  );
+}
+
+/** AI 가 부족분을 만드는 동안 목록 아래에 두는 자리 (08) */
+function GeneratingCard({ count }: { count: number }) {
+  const [start] = useState(() => Date.now());
+  const [now, setNow] = useState(start);
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div role="status" className="flex items-center gap-3 rounded-xl border border-dashed border-orange-300 bg-orange-50 p-4">
+      <span aria-hidden className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-orange-300 border-t-orange-600" />
+      <div>
+        <p className="font-semibold text-orange-900">
+          AI가 레시피 {count}개를 더 만들고 있어요 · {Math.floor((now - start) / 1000)}초
+        </p>
+        <p className="text-sm text-orange-800">보통 20~30초 걸려요. 그동안 위 레시피를 먼저 봐도 돼요.</p>
+      </div>
+    </div>
   );
 }
 

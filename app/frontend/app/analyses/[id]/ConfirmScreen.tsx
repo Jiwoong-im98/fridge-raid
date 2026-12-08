@@ -80,10 +80,13 @@ function Editor({
     saveSession(id, { chips, seasoningOn, pending: "recommend", result: undefined });
     setOverlay({ kind: "running", phase: "recommend", startedAt: Date.now() });
     try {
-      const res = await recommend(
-        { analysis_id: id, ingredients: chips.map((c) => c.name), basic_seasoning_on: seasoningOn },
-        ctrl.signal,
-      );
+      const body = { analysis_id: id, ingredients: chips.map((c) => c.name), basic_seasoning_on: seasoningOn };
+      // 08: 저장된 레시피를 먼저 받아 결과 화면으로 간다. 부족분은 결과 화면에서 이어서 만든다.
+      // 저장된 레시피가 하나도 없으면 보여 줄 것이 없으므로 여기서 바로 생성까지 기다린다
+      let res = await recommend({ ...body, generate: false }, ctrl.signal);
+      if (res.generation_pending && res.recommendations.length === 0) {
+        res = await recommend(body, ctrl.signal);
+      }
       saveSession(id, { result: res, pending: undefined });
       setOverlay(null);
       router.push(`/analyses/${id}/results`);

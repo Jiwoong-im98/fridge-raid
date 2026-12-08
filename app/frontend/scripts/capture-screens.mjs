@@ -299,6 +299,28 @@ try {
   await clickText("다른 레시피 둘러보기");
   await waitFor(`location.pathname === "/recipes" && location.search.includes("q=")`, 10000, "SCR-08 back");
   timings.browseKeptFilter = await evaluate(`decodeURIComponent(location.search)`);
+
+  // 08: 저장된 레시피 먼저 → AI 부족분은 결과 화면에서 이어서 (인식만 가로채고 추천은 실제 서버)
+  await goto(BASE + "/");
+  await setFile(photo);
+  await mock("/api/analyze", 200, { analysis_id: analysisPath.split("/")[2], status: "awaiting_confirmation",
+    ingredients: [ing("바나나", "", 0.9)], unregistered: [], model_version: "qwen2.5vl:3b", prompt_version: "recognize_v3", elapsed_ms: 3000 }, 500);
+  await clickText("재료 분석");
+  await waitFor(`document.body.innerText.includes("바나나")`, 20000, "banana chip");
+  await unmock();
+  const tDb = Date.now();
+  await clickText("레시피 추천");
+  await waitFor(`location.pathname.endsWith("/results")`, 30000, "db-first results");
+  timings.dbFirstMs = Date.now() - tDb;
+  await waitFor(`document.body.innerText.includes("더 만들고 있어요")`, 5000, "generating card");
+  await sleep(2500);
+  await shot("04-results-generating");
+  timings.cardsWhileGenerating = await evaluate(`document.querySelectorAll('ol > li article').length`);
+  await waitFor(`!document.body.innerText.includes("더 만들고 있어요")`, 120000, "generation done");
+  timings.allResultsMs = Date.now() - tDb;
+  await sleep(800);
+  await shot("04-results-generated");
+  timings.cardsAfterGeneration = await evaluate(`document.querySelectorAll('ol > li article').length`);
 } catch (e) {
   log("FAIL", e.message);
   await shot("zz-failure").catch(() => {});

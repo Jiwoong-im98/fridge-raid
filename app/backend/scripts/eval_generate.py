@@ -2,7 +2,8 @@
 
 호스트에서 실행 (백엔드 API·Ollama 가 켜져 있어야 한다):
     cd app/backend
-    .venv/Scripts/python -m scripts.eval_generate generate_v2 [--filter]   # --filter: 과일·음료 빼고 생성 (앱과 같음)
+    .venv/Scripts/python -m scripts.eval_generate generate_v2 [--filter] [--model=exaone3.5:2.4b]
+    # --filter: 과일·음료 빼고 생성 (앱과 같음), --model: 생성 모델 바꿔 비교 (기본 exaone3.5:7.8b)
 
 기준선(generate_v1)은 다시 만들지 않고 07 때 DB에 저장된 레시피를 API-03 으로 읽는다.
 결과: stages/08-improvements/output/generate/<prompt>.json, .md (사람 검토용으로 레시피 전문 포함)
@@ -13,6 +14,7 @@ from __future__ import annotations
 import asyncio
 import copy
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -56,11 +58,11 @@ def category_lookup(api: httpx.Client):
     return of
 
 
-async def main(prompt: str, use_filter: bool) -> None:
+async def main(prompt: str, use_filter: bool, model: str = "exaone3.5:7.8b") -> None:
     data = json.loads(SRC.read_text(encoding="utf-8"))
     rows = data["results"] if isinstance(data, dict) and "results" in data else data
     cases = [r for r in (rows.values() if isinstance(rows, dict) else rows) if r.get("generated")]
-    settings = Settings(text_model="exaone3.5:7.8b", generate_prompt=prompt, ollama_base_url="http://127.0.0.1:11434")
+    settings = Settings(text_model=model, generate_prompt=prompt, ollama_base_url=os.environ.get("EVAL_OLLAMA", "http://127.0.0.1:11434"))
     llm = OllamaClient(settings)
     out = []
     with httpx.Client(timeout=30) as api:
@@ -84,7 +86,7 @@ async def main(prompt: str, use_filter: bool) -> None:
             }
             out.append(row)
             print(c["file"], sec, "s |", [r.title for r in base], "→", [r.title for r in new], flush=True)
-    tag = prompt + ("_filter" if use_filter else "")
+    tag = prompt + ("_filter" if use_filter else "") + ("" if model == "exaone3.5:7.8b" else "_" + model.replace(":", "-"))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{tag}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -96,7 +98,7 @@ async def main(prompt: str, use_filter: bool) -> None:
     lines = [
         f"# 생성 프롬프트 비교 — generate_v1(07 저장분) vs {tag}",
         "",
-        f"07 재측정에서 AI 생성이 일어난 재료 조합 {len(out)}개. 모델 exaone3.5:7.8b, 같은 개수 요청."
+        f"07 재측정에서 AI 생성이 일어난 재료 조합 {len(out)}개. 모델 {model}, 같은 개수 요청."
         + (" 생성 전 과일(레몬·라임 제외)·음료를 뺐다." if use_filter else ""),
         "",
         "| 항목 | generate_v1 | " + tag + " |",
@@ -125,4 +127,5 @@ async def main(prompt: str, use_filter: bool) -> None:
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    asyncio.run(main(args[0] if args else "generate_v2", "--filter" in sys.argv))
+    model = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--model=")), "exaone3.5:7.8b")
+    asyncio.run(main(args[0] if args else "generate_v2", "--filter" in sys.argv, model))

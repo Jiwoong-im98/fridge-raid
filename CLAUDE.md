@@ -26,7 +26,7 @@
 - 사진·.env·모델 파일은 커밋하지 않는다
 
 ## 저장소
-- GitHub 저장소 `Jiwoong-im98/side_project` (2026-12-08 공개, 계획 이름은 `fridge-raid`) = 이 작업 폴더 전체. Docker Compose 프로젝트 이름은 `fridge-raid` 그대로. 화면 표시 이름은 "냉장고 레시피"
+- GitHub 저장소 `Jiwoong-im98/fridge-raid` (2026-12-08 공개) = 이 작업 폴더 전체. 화면 표시 이름은 "냉장고 레시피"
 - 기준 문서: `stages/01-planning/output/` 의 PRD.md(v0.2.4)·TRD.md(v0.1.4)·SCREENS.md(v0.1.1)·decisions.md
 
 ## 언어

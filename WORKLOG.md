@@ -92,7 +92,7 @@
   - 실제 냉장고 사진 5~10장 (NFR-06): 사용자 사진 필요. `user_photos/`에 넣고 `eval_ocr.py --set user`
   - 05 스크린샷: **저장소에서 빼기로 결정(2026-12-07)**. `git rm --cached` + .gitignore, 로컬 파일은 남김. 2026-12-08 커밋 기록에서도 지움(filter-branch, 이후 커밋 번호가 바뀜). 정리 전 기록은 로컬 태그 `backup/before-history-clean`에만 있고 push하지 않는다
   - 코드 라이선스: **MIT 확정(2026-12-07)**, 저작자 '임지웅'. 루트 `LICENSE`, README 라이선스 항목 추가
-  - GitHub: 계정 Jiwoong-im98, 저장소 `side_project`(https://github.com/Jiwoong-im98/side_project)로 공개 (2026-12-08, 계획 이름 fridge-raid에서 바뀜. Compose 프로젝트 이름은 fridge-raid 유지). 올리기 전 커밋 기록에서 05 스크린샷 제거
+  - GitHub: 계정 Jiwoong-im98, 저장소 https://github.com/Jiwoong-im98/fridge-raid 로 공개 (2026-12-08). origin = 이 주소, push는 main만 (백업 태그는 올리지 않음). 올리기 전 커밋 기록에서 05 스크린샷 제거
   - 실제 냉장고 사진: 사용자가 나중에 넣기로 함
   - 사용자 최종 승인 → 커밋 → GitHub 공개
 

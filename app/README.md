@@ -67,8 +67,8 @@ AI를 포함한 모든 처리를 **내 PC 안에서만** 돌린다. 유료 AI AP
 ### 2. 실행
 
 ```powershell
-git clone https://github.com/Jiwoong-im98/side_project.git
-cd side_project/app
+git clone https://github.com/Jiwoong-im98/fridge-raid.git
+cd fridge-raid/app
 copy .env.example .env
 docker compose up -d --build
 ```

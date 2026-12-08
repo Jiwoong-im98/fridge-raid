@@ -188,7 +188,9 @@ def test_db_three_or_more_skips_llm(client, llm, session_factory, seeded, caplog
     body = recommend(client, aid, ["계란", "대파"]).json()
     assert llm.calls == []
     assert "LLM 생성 생략" in caplog.text
-    assert body["db_count"] == len(body["recommendations"]) == 10  # POL-MATCH-05 최대 10개
+    # POL-MATCH-05 최대 10개. 08 POL-MATCH-06 으로 대파만 겹치는 50% 결과(콩나물국 등)는 빠진다
+    assert 3 <= body["db_count"] == len(body["recommendations"]) <= 10
+    assert "콩나물국" not in {r["title"] for r in body["recommendations"]}
     assert body["generated_count"] == 0 and body["shortfall"] == 0
     assert {r["source"] for r in body["recommendations"]} == {"seed"}
     rates = [r["match_rate"] for r in body["recommendations"]]

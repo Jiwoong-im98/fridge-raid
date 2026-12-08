@@ -193,6 +193,34 @@ try {
   timings.recommendMs = Date.now() - t0;
   await sleep(500);
   await shot("04-results");
+
+  // FR-REC-06 필터: 받은 결과를 화면에서 거른다 (재요청 없음). 끝나면 전부 '전체'로 되돌린다
+  const pick = (group, label) => evaluate(`[...document.querySelectorAll('[role="group"][aria-label="${group}"] button')].find(b => b.textContent.trim() === "${label}").click()`);
+  const metas = () => evaluate(`[...document.querySelectorAll('ol > li article')].map(a => a.innerText.match(/(\\d+)분 · (쉬움|보통|어려움) · (\\d+)인분/)?.slice(1)).filter(Boolean)`);
+  const all = await metas();
+  await pick("조리 시간", "20분 이하");
+  await sleep(300);
+  const under20 = await metas();
+  if (under20.some(([t]) => Number(t) > 20)) throw new Error("filter time: " + JSON.stringify(under20));
+  await pick("난이도", "보통");
+  await sleep(300);
+  const normal = await metas();
+  if (normal.some(([t, d]) => Number(t) > 20 || d !== "보통")) throw new Error("filter level: " + JSON.stringify(normal));
+  timings.filterCounts = { all: all.length, under20: under20.length, under20Normal: normal.length, expected: all.filter(([t, d]) => Number(t) <= 20 && d === "보통").length };
+  if (normal.length !== timings.filterCounts.expected) throw new Error("filter count: " + JSON.stringify(timings.filterCounts));
+  await shot("04-results-filtered");
+  await pick("인분", "2인분 이상");
+  await pick("난이도", "어려움");
+  await sleep(300);
+  timings.filterEmpty = await evaluate(`document.body.innerText.includes("조건에 맞는 레시피가 없어요")`);
+  if (timings.filterEmpty) {
+    await shot("04-results-filter-empty");
+    await clickText("필터 해제");
+  } else {
+    for (const g of ["조리 시간", "난이도", "인분"]) await pick(g, "전체");
+  }
+  await sleep(300);
+  if ((await metas()).length !== all.length) throw new Error("filter reset");
   await shot("04-results-full", true);
 
   // 새로고침 복구 (sessionStorage 를 지워서 API-04 로만 복구)
@@ -300,13 +328,13 @@ try {
   await waitFor(`location.pathname === "/recipes" && location.search.includes("q=")`, 10000, "SCR-08 back");
   timings.browseKeptFilter = await evaluate(`decodeURIComponent(location.search)`);
 
-  // 08: 저장된 레시피 먼저 → AI 부족분은 결과 화면에서 이어서 (인식만 가로채고 추천은 실제 서버)
+  // 08: 저장된 레시피 먼저 → AI 부족분은 결과 화면에서 이어서 (사과·배: DB 1개 = 배 깍두기. 인식만 가로채고 추천은 실제 서버)
   await goto(BASE + "/");
   await setFile(photo);
   await mock("/api/analyze", 200, { analysis_id: analysisPath.split("/")[2], status: "awaiting_confirmation",
-    ingredients: [ing("바나나", "", 0.9)], unregistered: [], model_version: "qwen2.5vl:3b", prompt_version: "recognize_v3", elapsed_ms: 3000 }, 500);
+    ingredients: [ing("사과", "", 0.9), ing("배", "", 0.9)], unregistered: [], model_version: "qwen2.5vl:3b", prompt_version: "recognize_v3", elapsed_ms: 3000 }, 500);
   await clickText("재료 분석");
-  await waitFor(`document.body.innerText.includes("바나나")`, 20000, "banana chip");
+  await waitFor(`document.body.innerText.includes("사과")`, 20000, "fruit chips");
   await unmock();
   const tDb = Date.now();
   await clickText("레시피 추천");
@@ -321,6 +349,7 @@ try {
   await sleep(800);
   await shot("04-results-generated");
   timings.cardsAfterGeneration = await evaluate(`document.querySelectorAll('ol > li article').length`);
+
 } catch (e) {
   log("FAIL", e.message);
   await shot("zz-failure").catch(() => {});

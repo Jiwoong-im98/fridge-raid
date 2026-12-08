@@ -4,6 +4,7 @@
 - 기본 양념 토글이 켜져 있으면 기본 양념은 필수 재료에서 뺀다 (보유로 본다)
 - 일치율 = 보유 필수 재료 ÷ 필수 재료. 필수 재료가 0개면 후보에서 뺀다 (#2)
 - 표시 기준(D-03) 이상만, 일치율 ↓ → 부족 재료 수 ↑ → 조리 시간 ↑, 최대 10개
+- 일치율이 기준과 같으면 주재료(처음 나오는 양념 아닌 필수 재료)가 있어야 한다 (POL-MATCH-06, 08)
 """
 
 from dataclasses import dataclass
@@ -70,10 +71,31 @@ def candidates(db: Session) -> list[Recipe]:
     return list(db.scalars(stmt))
 
 
+def main_ingredient(recipe: Recipe, dic: Dictionary) -> RecipeIngredient | None:
+    """주재료: 재료 목록에서 처음 나오는 필수 재료 중 양념이 아닌 것 (POL-MATCH-06)"""
+    for ri in recipe.ingredients:
+        if not ri.is_optional and not dic.is_seasoning(ri.raw_name, ri.ingredient_id):
+            return ri
+    return None
+
+
+def keeps(m: Match, owned: Owned, min_rate: float) -> bool:
+    """표시 기준 통과 여부 (POL-MATCH-04 + POL-MATCH-06, 08).
+    주재료가 없으면 기준에 '걸친' 결과(일치율 = 기준)는 뺀다. 필수 재료 2개 중 곁재료(우유 등)
+    하나만 있어도 50%가 되어 '장어찜' 같은 결과가 나오던 문제. 첫 재료가 늘 주재료는 아니라서
+    (계란볶음밥의 밥) 기준을 넘는 결과는 그대로 둔다."""
+    if m.rate < min_rate:
+        return False
+    if m.rate > min_rate:
+        return True
+    main = main_ingredient(m.recipe, owned.dic)
+    return main is None or owned.has(main)
+
+
 def find(
     db: Session, dictionary: Dictionary, confirmed: list[str], seasoning_on: bool, *, min_rate: float, limit: int
 ) -> list[Match]:
     owned = Owned(dictionary, confirmed, seasoning_on)
-    matches = [m for r in candidates(db) if (m := score(r, owned)) is not None and m.rate >= min_rate]
+    matches = [m for r in candidates(db) if (m := score(r, owned)) is not None and keeps(m, owned, min_rate)]
     matches.sort(key=lambda m: m.sort_key)
     return matches[:limit]

@@ -25,7 +25,7 @@ PRD의 ID(G, FR, POL, AI, NFR, API, SCR, AC, D)는 그대로 쓰고, 이 문서�
 
 | 버전 | 일자 | 변경 내용 |
 |---|---|---|
-| v0.1.5 | 2026-12-08 | 08 반영: API-08, recipes 컬럼 4개(category·cook_method·image_url·step_images, 마이그레이션 0003), seed 동기화(파일 기준, id 유지), 공공 레시피 변환(`scripts/convert_foodsafety.py`), 생성 프롬프트 generate_v3·과일·음료 제외(TD-09), API-02 `generate`·`generation_pending` 추가(TD-10, 기본값은 이전과 같음) |
+| v0.1.5 | 2026-12-08 | 08 반영: API-08, recipes 컬럼 4개(category·cook_method·image_url·step_images, 마이그레이션 0003), seed 동기화(파일 기준, id 유지), 공공 레시피 변환(`scripts/convert_foodsafety.py`), 생성 프롬프트 generate_v3·과일·음료 제외(TD-09), API-02 `generate`·`generation_pending` 추가(TD-10, 기본값은 이전과 같음), 과일·음료만 있을 때 생성 조건(양념 축소·과일 요리), 매칭 POL-MATCH-06 |
 | v0.1.4 | 2026-12-07 | 07-release 반영: TD-07(D-08 텍스트 모델 미리 불러오기), TD-08(운영 모드 Docker와 개발용 분리), 사설 IP CORS 자동 허용, 사진 30일 자동 삭제(D-05) |
 | v0.1.3 | 2026-12-05 | 06-db-matching 반영: D-02·03·04 확정, 재료 비교 규칙(사전 ID → 뒷부분·낱말 일치), 후보 조회는 seed+검수된 AI 레시피 전체를 읽어 계산(50개 규모), 생성 실패 시 DB 결과 반환, 변경 기록 러너(`app/migrations.py`) |
 | v0.1.2 | 2026-12-04 | 03-ai-validation 1차 측정 반영: 3.2·3.3·4.2 실측값, D-01 텍스트 모델 확정(exaone3.5:7.8b), Ollama 서버 설정(Flash Attention·KV 캐시 q8_0), 영어 인식 → 영한 변환 → 대응표 밖 이름 미등록 처리(D-06 확정) |

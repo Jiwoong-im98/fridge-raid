@@ -73,6 +73,24 @@ def cooking_ingredients(names: list[str], category_of) -> tuple[list[str], list[
     return keep, [n for n in names if n not in keep]
 
 
+# 과일·음료만 있을 때 (08): 볶음·조림 양념을 주면 '바나나 간장 구이'처럼 억지 요리가 나온다.
+# 이때만 양념을 줄이고 과일에 맞는 요리를 하라는 조건을 덧붙인다 (낱말을 베끼는 경향을 거꾸로 이용)
+FRUIT_SEASONINGS = ["설탕", "소금", "식초", "물"]
+FRUIT_ONLY_NOTE = "재료가 과일·음료뿐이다. 과일 샐러드·화채·디저트처럼 과일에 어울리는 간단한 요리만 만든다"
+
+
+def conditions(filters: Filters, fruit_only: bool) -> str:
+    base = describe_filters(filters)
+    if not fruit_only:
+        return base
+    return FRUIT_ONLY_NOTE if base == "없음" else f"{base}; {FRUIT_ONLY_NOTE}"
+
+
+def only_off_dish(names: list[str], category_of) -> bool:
+    """확정 재료가 모두 과일(레몬·라임 제외)·음료인지"""
+    return bool(names) and all(category_of(n) in OFF_DISH_CATEGORIES and n not in COOKING_FRUITS for n in names)
+
+
 def fill_from_steps(recipe: GeneratedRecipe, available: list[str]) -> list[str]:
     """단계에는 나오는데 재료 목록에 없는 재료·기본 양념을 목록 끝에 채운다 (08).
 
@@ -94,7 +112,7 @@ def fill_from_steps(recipe: GeneratedRecipe, available: list[str]) -> list[str]:
 
 async def generate(
     llm: OllamaClient, settings: Settings, *, ingredients: list[str], filters: Filters, count: int, budget: Budget,
-    avoid_titles: list[str] = (),
+    avoid_titles: list[str] = (), fruit_only: bool = False,
 ) -> Generation:
     gen = Generation(requested=count, model_version=settings.text_model, prompt_version=settings.generate_prompt)
     if count <= 0:
@@ -108,8 +126,8 @@ async def generate(
         prompt = template.format(
             count=need,
             ingredients=", ".join(ingredients),
-            seasonings=", ".join(prompts.BASIC_SEASONINGS),
-            filters=describe_filters(filters),
+            seasonings=", ".join(FRUIT_SEASONINGS if fruit_only else prompts.BASIC_SEASONINGS),
+            filters=conditions(filters, fruit_only),
         )
         gen.calls += 1
         try:

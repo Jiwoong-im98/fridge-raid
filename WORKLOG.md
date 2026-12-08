@@ -104,7 +104,8 @@
 - 문서: PRD v0.2.5(FR-REC-08, API-08, SCR-08, D-09), TRD v0.1.5(TD-09), SCREENS v0.1.2
 - 커밋 규칙(사용자 요청 2026-12-08): Claude 공동 작성자·세션 줄을 넣지 않는다. 기존 커밋의 해당 줄도 기록에서 지우고 강제 push함(filter-branch --msg-filter, 파일 내용은 그대로, 커밋 번호가 바뀜). 정리 전 기록은 로컬 태그 `backup/before-attribution-clean`에만 있고 push하지 않는다
 - 5번 생성 기다림: 저장된 레시피 먼저(0.5초) → 결과 화면에서 AI 부족분 채움 (TD-10, API-02 `generate`). pytest 84개, E2E 통과. 아직 커밋 안 함
-- 남은 것: 실사진 확인(NFR-06), 한국어 포장 OCR 재시험 — 둘 다 사용자 사진 필요
+- 6번 결과 화면 필터(FR-REC-06), 7번 과일·음료만 있을 때 생성 조건, 8번 POL-MATCH-06(기준선 50% 결과는 주재료 필요). pytest 86개. 재측정: DB만 25/39, AI 14건, p90 29.6초(G-1 간신히). 체감은 34/39가 약 3초에 첫 결과
+- 남은 것: 실사진 확인(NFR-06), 한국어 포장 OCR 재시험 — 둘 다 사용자 사진 필요. 사진 폴더 `stages/03-ai-validation/references/user_photos/` + `ground_truth.csv`
 
 **미해결**
 - 없는 분석/레시피의 오류 코드: NOT_FOUND로 둘지, ERR-09를 새로 만들지 사용자 답 없음. 현재는 NOT_FOUND.

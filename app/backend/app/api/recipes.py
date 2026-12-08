@@ -19,7 +19,7 @@ from app.schemas.api import (
 )
 from app.services import matcher, recommender
 from app.services.budget import Budget
-from app.services.generator import Generation, cooking_ingredients, generate
+from app.services.generator import Generation, cooking_ingredients, generate, only_off_dish
 from app.services.normalizer import Dictionary, clean, key
 from app.services.ollama_client import OllamaClient
 
@@ -89,7 +89,8 @@ async def recommend(
         try:
             gen = await generate(llm, settings, ingredients=gen_names, filters=req.filters, count=need,
                                  budget=Budget(settings.llm_timeout_sec, "recommend"),
-                                 avoid_titles=[m.recipe.title for m in db_matches])
+                                 avoid_titles=[m.recipe.title for m in db_matches],
+                                 fruit_only=only_off_dish(names, dictionary.category))
         except AppError as e:
             if not db_matches:
                 analysis.timings = {**timings, "recommend_ms": ms(t0), "recommend_db_ms": db_ms}

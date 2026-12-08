@@ -11,6 +11,18 @@ export type Chip = {
   needsCheck: boolean; // 신뢰도 0.5 미만 → '확인 필요' (FR-ING-02)
 };
 
+/** 조리 시간 상한(분), 난이도, 인분 (0 = 전체) */
+export type ResultFilter = { maxTime: 0 | 20 | 30; difficulty: "" | "쉬움" | "보통" | "어려움"; servings: 0 | 1 | 2 };
+export const NO_FILTER: ResultFilter = { maxTime: 0, difficulty: "", servings: 0 };
+
+export function passes(f: ResultFilter, r: { cook_time_min: number; difficulty: string; servings: number }): boolean {
+  if (f.maxTime && r.cook_time_min > f.maxTime) return false;
+  if (f.difficulty && r.difficulty !== f.difficulty) return false;
+  if (f.servings === 1 && r.servings !== 1) return false;
+  if (f.servings === 2 && r.servings < 2) return false;
+  return true;
+}
+
 export type AnalysisSession = {
   chips: Chip[];
   unregistered: string[];
@@ -18,6 +30,8 @@ export type AnalysisSession = {
   thumbnail?: string;
   detectedCount?: number;
   result?: RecommendResponse;
+  /** SCR-04 필터 (FR-REC-06). 상세에 갔다 돌아와도 유지한다 */
+  resultFilter?: ResultFilter;
   /** 추천 요청 중 새로고침했는지 알기 위한 표시. 있으면 API-04 로 서버 상태를 다시 본다 */
   pending?: "recommend";
 };

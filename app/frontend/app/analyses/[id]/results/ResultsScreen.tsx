@@ -8,6 +8,7 @@ import LoadState from "@/components/LoadState";
 import { AiNotice, BottomBar, PrimaryButton, RecipePhoto, ScreenHeader, SecondaryButton, SourceBadge } from "@/components/ui";
 import { ApiError, CANCELLED, getRecipe, type Recommendation, type RecommendResponse } from "@/lib/api";
 import { continueGeneration } from "@/lib/generation";
+import { NO_FILTER, passes, saveSession, type ResultFilter } from "@/lib/session";
 import { useAnalysis } from "@/lib/useAnalysis";
 
 /** SCR-04 추천 결과 */
@@ -28,6 +29,15 @@ export default function ResultsScreen({ params }: { params: Promise<{ id: string
   const result = fresh ?? session?.result;
   const recs = result?.recommendations ?? [];
   const pending = !!result?.generation_pending;
+
+  // FR-REC-06: 받은 결과를 화면에서 거른다 (재요청 없음)
+  const [picked, setPicked] = useState<ResultFilter | null>(null);
+  const filter = picked ?? session?.resultFilter ?? NO_FILTER;
+  const setFilter = (f: ResultFilter) => {
+    setPicked(f);
+    saveSession(id, { resultFilter: f });
+  };
+  const shown = recs.filter((r) => passes(filter, r));
 
   // 08: 저장된 레시피를 먼저 보여 주고, 부족분은 여기서 AI 로 채운다
   useEffect(() => {
@@ -70,9 +80,24 @@ export default function ResultsScreen({ params }: { params: Promise<{ id: string
       ) : (
         <>
           <div className="flex flex-col gap-3 px-4 py-5">
-            <p className="text-sm text-zinc-500">일치율 → 부족 재료 수 → 조리 시간 순</p>
+            <FilterBar filter={filter} onChange={setFilter} />
+            <p className="text-sm text-zinc-500">
+              {shown.length === recs.length ? "" : `${recs.length}개 중 ${shown.length}개 · `}일치율 → 부족 재료 수 → 조리 시간 순
+            </p>
+            {shown.length === 0 && recs.length > 0 ? (
+              <section className="rounded-xl border border-zinc-200 bg-zinc-50 p-5 text-center">
+                <h2 className="font-bold">조건에 맞는 레시피가 없어요</h2>
+                <button
+                  type="button"
+                  onClick={() => setFilter(NO_FILTER)}
+                  className="mt-3 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium"
+                >
+                  필터 해제
+                </button>
+              </section>
+            ) : null}
             <ol className="flex flex-col gap-3">
-              {recs.map((r) => (
+              {shown.map((r) => (
                 <li key={r.recipe_id}>
                   <RecipeCard id={id} r={r} />
                 </li>
@@ -95,6 +120,55 @@ export default function ResultsScreen({ params }: { params: Promise<{ id: string
         </>
       )}
     </main>
+  );
+}
+
+const TIME_OPTIONS: { v: ResultFilter["maxTime"]; label: string }[] = [
+  { v: 0, label: "전체" },
+  { v: 20, label: "20분 이하" },
+  { v: 30, label: "30분 이하" },
+];
+const LEVEL_OPTIONS: { v: ResultFilter["difficulty"]; label: string }[] = [
+  { v: "", label: "전체" },
+  { v: "쉬움", label: "쉬움" },
+  { v: "보통", label: "보통" },
+  { v: "어려움", label: "어려움" },
+];
+const SERVING_OPTIONS: { v: ResultFilter["servings"]; label: string }[] = [
+  { v: 0, label: "전체" },
+  { v: 1, label: "1인분" },
+  { v: 2, label: "2인분 이상" },
+];
+
+/** SCR-04 필터 (FR-REC-06, P1). 조리 시간·난이도·인분 칩, 그룹마다 하나씩 고른다 */
+function FilterBar({ filter, onChange }: { filter: ResultFilter; onChange: (f: ResultFilter) => void }) {
+  const group = <K extends keyof ResultFilter>(key: K, title: string, options: { v: ResultFilter[K]; label: string }[]) => (
+    <div role="group" aria-label={title} className="flex items-center gap-1.5 overflow-x-auto">
+      <span className="w-14 shrink-0 text-xs text-zinc-500">{title}</span>
+      {options.map((o) => {
+        const on = filter[key] === o.v;
+        return (
+          <button
+            key={o.label}
+            type="button"
+            aria-pressed={on}
+            onClick={() => onChange({ ...filter, [key]: o.v })}
+            className={`shrink-0 rounded-full border px-2.5 py-0.5 text-sm ${
+              on ? "border-orange-500 bg-orange-500 text-white" : "border-zinc-300 bg-white text-zinc-700"
+            }`}
+          >
+            {o.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+  return (
+    <div className="flex flex-col gap-1.5 rounded-xl border border-zinc-200 p-3">
+      {group("maxTime", "조리 시간", TIME_OPTIONS)}
+      {group("difficulty", "난이도", LEVEL_OPTIONS)}
+      {group("servings", "인분", SERVING_OPTIONS)}
+    </div>
   );
 }
 

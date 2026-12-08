@@ -156,3 +156,38 @@ def test_recommend_db_first_then_generate(client, llm, session_factory):
     llm.push(THREE)
     second = client.post("/api/recipes/recommend", json=body).json()
     assert second["generation_pending"] is False and second["generated_count"] == 3 and len(llm.calls) == 1
+
+
+def test_fruit_only_generation_prompt(client, llm, session_factory, seeded):
+    """과일만 있으면 볶음·조림 양념을 빼고 과일 요리 조건을 붙인다. 다른 재료가 섞이면 그대로 (08)."""
+    from app.services.generator import FRUIT_ONLY_NOTE
+    from tests.test_recommend import THREE, new_analysis
+
+    aid = new_analysis(session_factory)
+    llm.push(THREE)
+    client.post("/api/recipes/recommend", json={"analysis_id": aid, "ingredients": ["바나나", "사과"]})
+    prompt = llm.calls[-1]["prompt"]
+    assert FRUIT_ONLY_NOTE in prompt and "간장" not in prompt.split("기본 양념:")[1].splitlines()[0]
+
+    aid = new_analysis(session_factory)
+    llm.push(THREE)
+    client.post("/api/recipes/recommend", json={"analysis_id": aid, "ingredients": ["바나나", "레몬"]})
+    prompt = llm.calls[-1]["prompt"]
+    assert FRUIT_ONLY_NOTE not in prompt and "간장" in prompt  # 레몬은 요리 재료로 본다
+
+
+def test_boundary_match_needs_main_ingredient(seeded, session_factory):
+    """POL-MATCH-06: 일치율이 기준(50%)과 같으면 주재료가 있어야 한다. 기준을 넘으면 그대로."""
+    from app.models import Recipe, RecipeIngredient
+    from tests.test_matcher import by_title, find
+
+    with session_factory() as db:
+        for title, names in (("장어 우유찜", ["장어", "우유"]), ("우유 계란빵", ["우유", "계란"])):
+            r = Recipe(title=title, cook_time_min=10, difficulty="쉬움", servings=1, steps=["a", "b", "c"], source="seed")
+            r.ingredients = [RecipeIngredient(raw_name=n, amount="1", position=i) for i, n in enumerate(names)]
+            db.add(r)
+        db.commit()
+        titles = by_title(find(db, ["우유"], limit=50))
+        assert "장어 우유찜" not in titles  # 곁재료 우유만 → 50%, 주재료 장어 없음
+        assert "우유 계란빵" in titles  # 주재료 우유 있음 → 50%여도 남는다
+        assert "계란볶음밥" in by_title(find(db, ["계란", "대파"], limit=50))  # 67%: 첫 재료(밥)가 없어도 남는다

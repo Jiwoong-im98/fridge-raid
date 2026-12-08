@@ -34,7 +34,7 @@ function StepIcon({ state, n }: { state: StepState; n: number }) {
 const RUNNING_TEXT: Record<Phase, { title: string; hint: string }> = {
   // 예상 시간은 03·04 측정값 기준 (인식 2~14초, 추천 25~50초)
   recognize: { title: "재료를 찾고 있어요", hint: "보통 15초 안에 끝나요" },
-  recommend: { title: "레시피를 고르고 있어요", hint: "AI가 레시피를 만들어요 · 보통 40초 안팎, 처음에는 1분 가까이 걸릴 수 있어요" },
+  recommend: { title: "레시피를 고르고 있어요", hint: "저장된 레시피를 찾고, 없으면 AI가 만들어요 · AI가 만들 때는 30초 안팎, 처음에는 1분 가까이 걸릴 수 있어요" },
 };
 
 /** 오류 코드별 해결 방법 (SCREENS SCR-02 예외 표) */

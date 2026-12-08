@@ -187,8 +187,7 @@ try {
   // SCR-02 추천 → SCR-04
   t0 = Date.now();
   await clickText("레시피 추천");
-  await sleep(3000);
-  await shot("02-recommending");
+  // 08 이후 DB 결과는 0.5초 만에 와서 이 자리에서는 진행 화면을 못 찍는다. 02-recommending 은 끝에서 응답을 늦춰 찍는다
   await waitFor(`location.pathname.endsWith("/results") && document.body.innerText.includes("재료 다시 고르기")`, 90000, "SCR-04");
   timings.recommendMs = Date.now() - t0;
   await sleep(500);
@@ -202,13 +201,13 @@ try {
   await sleep(300);
   const under20 = await metas();
   if (under20.some(([t]) => Number(t) > 20)) throw new Error("filter time: " + JSON.stringify(under20));
+  await shot("04-results-filtered");
   await pick("난이도", "보통");
   await sleep(300);
   const normal = await metas();
   if (normal.some(([t, d]) => Number(t) > 20 || d !== "보통")) throw new Error("filter level: " + JSON.stringify(normal));
   timings.filterCounts = { all: all.length, under20: under20.length, under20Normal: normal.length, expected: all.filter(([t, d]) => Number(t) <= 20 && d === "보통").length };
   if (normal.length !== timings.filterCounts.expected) throw new Error("filter count: " + JSON.stringify(timings.filterCounts));
-  await shot("04-results-filtered");
   await pick("인분", "2인분 이상");
   await pick("난이도", "어려움");
   await sleep(300);
@@ -349,6 +348,17 @@ try {
   await sleep(800);
   await shot("04-results-generated");
   timings.cardsAfterGeneration = await evaluate(`document.querySelectorAll('ol > li article').length`);
+
+  // SCR-02 '레시피를 고르는 중': 응답을 5초 늦춰 진행 화면을 찍는다
+  await goto(BASE + (await evaluate(`location.pathname.replace("/results", "")`)));
+  await waitFor(`document.body.innerText.includes("레시피 추천")`, 10000, "confirm again");
+  await mock("/api/recipes/recommend", 200, () => ({ analysis_id: analysisPath.split("/")[2], status: "completed", recommendations: [], generated_count: 0, shortfall: 3, empty_reason: "no_match", elapsed_ms: 5000 }), 5000);
+  await clickText("레시피 추천");
+  await waitFor(`document.body.innerText.includes("레시피를 고르고 있어요")`, 5000, "recommending overlay");
+  await sleep(1500);
+  await shot("02-recommending");
+  await waitFor(`location.pathname.endsWith("/results")`, 20000, "after delayed recommend");
+  await unmock();
 
 } catch (e) {
   log("FAIL", e.message);

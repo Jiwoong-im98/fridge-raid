@@ -119,3 +119,5 @@ PRD v0.2 · TRD v0.1 · 화면정의서 v0.1을 함께 읽고 찾은 충돌·누
 | D-05 | 사진 보관 기간 (권장 30일) | 07-release |
 | D-06 | 인식 정확도 미달 대응 | 03-ai-validation |
 | D-07 | 진행 상태 전달 방식 | 8번으로 MVP 방식 확정 (완료) |
+
+> 2026-12-08 추가: #5(b) 실제 GitHub 저장소 이름은 사용자가 만든 `Jiwoong-im98/side_project`가 됐다. 문서와 Docker Compose의 프로젝트 이름 `fridge-raid`는 그대로 쓴다.

@@ -1,6 +1,6 @@
 # 냉장고 레시피 (FridgeRaid) — 포트폴리오 정리
 
-작성 2026-12-07 · 개인 사이드 프로젝트 · 저장소 `fridge-raid`
+작성 2026-12-07 · 개인 사이드 프로젝트 · 저장소 [Jiwoong-im98/side_project](https://github.com/Jiwoong-im98/side_project)
 
 이 문서는 두 가지 용도로 쓴다.
 1. 프로젝트를 처음 보는 사람(면접관, 포트폴리오 방문자)에게 **무엇을, 왜, 어떻게** 만들었는지 설명한다.

@@ -27,7 +27,7 @@
 
 ## 저장소
 - GitHub 저장소 `Jiwoong-im98/side_project` (2026-12-08 공개, 계획 이름은 `fridge-raid`) = 이 작업 폴더 전체. Docker Compose 프로젝트 이름은 `fridge-raid` 그대로. 화면 표시 이름은 "냉장고 레시피"
-- 기준 문서: `stages/01-planning/output/` 의 PRD.md(v0.2.3)·TRD.md(v0.1.3)·SCREENS.md(v0.1.1)·decisions.md
+- 기준 문서: `stages/01-planning/output/` 의 PRD.md(v0.2.4)·TRD.md(v0.1.4)·SCREENS.md(v0.1.1)·decisions.md
 
 ## 언어
 - 문서·커밋 메시지·UI 문구: 한국어

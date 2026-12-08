@@ -11,8 +11,8 @@
 | 02-setup | 205e993 | Docker Compose(db·backend·frontend), FastAPI·Next.js 뼈대, Ollama 설치 | `stages/02-setup/output/` |
 | 03-ai-validation | c8c7ee4 | **D-01** 텍스트 모델 exaone3.5:7.8b(비상업 라이선스, 조리 가능 19/20). **D-06** 비전 qwen2.5vl:3b + recognize_v3(영어 인식) → 영한 대응표, 대응표에 없는 이름은 `unregistered`. 사진 40장: 재현율 83%, 오인식 21% | `measurements.md`, `model-decision.md` |
 | 04-backend-api | f5e1f61 | API-01~06, 60초 예산, 오류 ERR-01~07 매핑. 처음 추천(콜드) 50.1초 | `api-notes.md` |
-| 05-frontend | f55b307 | SCR-01~05. 인식 9.9~20.7초, AI 추천 37~44초. 새로고침 복구(API-04). 스크린샷 23장 | `frontend-notes.md`, `screenshots/` |
-| 06-db-matching | eb8153e | seed: 재료 137개, 레시피 50개(직접 작성). DB 우선 매칭, 3개 미만일 때만 AI 생성. **D-02·03(50%)·04(검수된 AI만 재사용) 확정**. pytest 62개. 실제 스택에서 AC-07 확인(32ms) | `matching-notes.md` |
+| 05-frontend | 92ba78c | SCR-01~05. 인식 9.9~20.7초, AI 추천 37~44초. 새로고침 복구(API-04). 스크린샷 23장 | `frontend-notes.md`, `screenshots/` |
+| 06-db-matching | be74163 | seed: 재료 137개, 레시피 50개(직접 작성). DB 우선 매칭, 3개 미만일 때만 AI 생성. **D-02·03(50%)·04(검수된 AI만 재사용) 확정**. pytest 62개. 실제 스택에서 AC-07 확인(32ms) | `matching-notes.md` |
 
 ## 2. 실행 방법 (이 PC)
 
@@ -90,7 +90,7 @@
 - 바탕화면 `냉장고레시피_산출물`: 포트폴리오 PDF·Word(포트폴리오 + README + 인수 기준 + 회고), 프로젝트 문서 PDF·Word.
 - **남은 것**
   - 실제 냉장고 사진 5~10장 (NFR-06): 사용자 사진 필요. `user_photos/`에 넣고 `eval_ocr.py --set user`
-  - 05 스크린샷: **저장소에서 빼기로 결정(2026-12-07)**. `git rm --cached` + .gitignore, 로컬 파일은 남김. 단 이전 커밋 f55b307에 남아 있어 GitHub에 올리기 전 기록 정리 방법을 사용자와 정해야 함 (원격 저장소 아직 없음)
+  - 05 스크린샷: **저장소에서 빼기로 결정(2026-12-07)**. `git rm --cached` + .gitignore, 로컬 파일은 남김. 2026-12-08 커밋 기록에서도 지움(filter-branch, 이후 커밋 번호가 바뀜). 정리 전 기록은 로컬 태그 `backup/before-history-clean`에만 있고 push하지 않는다
   - 코드 라이선스: **MIT 확정(2026-12-07)**, 저작자 '임지웅'. 루트 `LICENSE`, README 라이선스 항목 추가
   - GitHub: 계정 Jiwoong-im98, 저장소 `fridge-raid`로 공개 (2026-12-08). 올리기 전 커밋 기록에서 05 스크린샷 제거
   - 실제 냉장고 사진: 사용자가 나중에 넣기로 함

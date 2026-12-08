@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { use, useEffect } from "react";
+import { use, useEffect, useRef, useState } from "react";
 
 import LoadState from "@/components/LoadState";
 import { AiNotice, BottomBar, PrimaryButton, ScreenHeader, SecondaryButton, SourceBadge } from "@/components/ui";
-import type { Recommendation } from "@/lib/api";
+import { ApiError, CANCELLED, getRecipe, type Recommendation } from "@/lib/api";
 import { useAnalysis } from "@/lib/useAnalysis";
 
 /** SCR-04 추천 결과 */
@@ -81,43 +81,114 @@ export default function ResultsScreen({ params }: { params: Promise<{ id: string
   );
 }
 
+type Steps = { kind: "loading" } | { kind: "ready"; steps: string[] } | { kind: "error"; message: string };
+
+/** 카드 윗부분을 누르면 조리 방법을 그 자리에서 펼친다 (08). 단계는 처음 펼칠 때 API-03 으로 받는다 */
 function RecipeCard({ id, r }: { id: string; r: Recommendation }) {
   const pct = Math.round(r.match_rate * 100);
+  const [open, setOpen] = useState(false);
+  const [steps, setSteps] = useState<Steps | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const panelId = `recipe-${r.recipe_id}-steps`;
+
+  useEffect(() => () => abortRef.current?.abort(), []);
+
+  const load = () => {
+    abortRef.current?.abort();
+    const ac = new AbortController();
+    abortRef.current = ac;
+    setSteps({ kind: "loading" });
+    getRecipe(r.recipe_id, id, ac.signal)
+      .then((d) => setSteps({ kind: "ready", steps: d.steps }))
+      .catch((e) => {
+        if (e instanceof ApiError && e.code === CANCELLED) return;
+        setSteps({ kind: "error", message: e instanceof ApiError ? e.message : "조리 방법을 불러오지 못했어요" });
+      });
+  };
+
+  const toggle = () => {
+    const next = !open;
+    setOpen(next);
+    if (next && (steps === null || steps.kind === "error")) load();
+  };
+
   return (
-    <Link
-      href={`/analyses/${id}/recipes/${r.recipe_id}`}
-      className="block rounded-xl border border-zinc-200 p-4 transition hover:border-orange-300 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-orange-600"
+    <article
+      className={`rounded-xl border p-4 transition ${open ? "border-orange-300 shadow-sm" : "border-zinc-200"}`}
     >
-      <div className="flex items-start justify-between gap-2">
-        <h2 className="text-lg font-bold">{r.title}</h2>
-        <SourceBadge source={r.source} />
-      </div>
-      <div className="mt-2 flex items-center gap-3">
-        <div
-          role="meter"
-          aria-label="일치율"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={pct}
-          className="h-2 flex-1 overflow-hidden rounded-full bg-zinc-200"
-        >
-          <div className="h-full rounded-full bg-orange-500" style={{ width: `${pct}%` }} />
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={toggle}
+        className="block w-full text-left focus-visible:outline-2 focus-visible:outline-orange-600"
+      >
+        <div className="flex items-start justify-between gap-2">
+          <h2 className="text-lg font-bold">{r.title}</h2>
+          <SourceBadge source={r.source} />
         </div>
-        <span className="w-24 text-right text-sm font-semibold">일치율 {pct}%</span>
-      </div>
-      <p className="mt-2 text-sm text-zinc-600">
-        {r.cook_time_min}분 · {r.difficulty} · {r.servings}인분
-      </p>
-      <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
-        {r.missing.length === 0 ? (
-          <span className="rounded bg-green-100 px-2 py-0.5 text-green-800">✓ 부족 재료 없음</span>
-        ) : (
-          <>
-            <span className="rounded bg-red-100 px-2 py-0.5 text-red-800">✕ 부족 재료 {r.missing.length}개</span>
-            <span className="text-zinc-700">{r.missing.join(", ")}</span>
-          </>
-        )}
-      </p>
-    </Link>
+        <div className="mt-2 flex items-center gap-3">
+          <div
+            role="meter"
+            aria-label="일치율"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={pct}
+            className="h-2 flex-1 overflow-hidden rounded-full bg-zinc-200"
+          >
+            <div className="h-full rounded-full bg-orange-500" style={{ width: `${pct}%` }} />
+          </div>
+          <span className="w-24 text-right text-sm font-semibold">일치율 {pct}%</span>
+        </div>
+        <p className="mt-2 text-sm text-zinc-600">
+          {r.cook_time_min}분 · {r.difficulty} · {r.servings}인분
+        </p>
+        <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+          {r.missing.length === 0 ? (
+            <span className="rounded bg-green-100 px-2 py-0.5 text-green-800">✓ 부족 재료 없음</span>
+          ) : (
+            <>
+              <span className="rounded bg-red-100 px-2 py-0.5 text-red-800">✕ 부족 재료 {r.missing.length}개</span>
+              <span className="text-zinc-700">{r.missing.join(", ")}</span>
+            </>
+          )}
+        </p>
+        <p className="mt-3 text-sm font-medium text-orange-700">{open ? "조리 방법 접기 ▴" : "조리 방법 보기 ▾"}</p>
+      </button>
+
+      {open ? (
+        <div id={panelId} className="mt-3 border-t border-zinc-200 pt-3">
+          {steps === null || steps.kind === "loading" ? (
+            <p role="status" className="text-sm text-zinc-500">
+              조리 방법을 불러오는 중이에요…
+            </p>
+          ) : steps.kind === "error" ? (
+            <div role="alert" className="flex items-center justify-between gap-2 text-sm">
+              <span className="text-red-700">{steps.message}</span>
+              <button type="button" onClick={load} className="shrink-0 rounded border border-zinc-300 px-2 py-1">
+                다시 시도
+              </button>
+            </div>
+          ) : (
+            <ol className="flex flex-col gap-2 text-sm">
+              {steps.steps.map((s, i) => (
+                <li key={i} className="flex gap-2">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-xs text-white">
+                    {i + 1}
+                  </span>
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+          <Link
+            href={`/analyses/${id}/recipes/${r.recipe_id}`}
+            className="mt-3 inline-block text-sm font-medium text-zinc-700 underline underline-offset-2"
+          >
+            재료와 자세히 보기 ›
+          </Link>
+        </div>
+      ) : null}
+    </article>
   );
 }

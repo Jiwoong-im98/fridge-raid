@@ -21,6 +21,7 @@ AI를 포함한 모든 처리를 내 PC 안에서 돌린다 (Next.js · FastAPI 
 | [05 화면](stages/05-frontend/output/) | 화면 SCR-01~05, 새로고침 복구 | 화면 노트 |
 | [06 DB 매칭](stages/06-db-matching/output/) | 재료 사전·레시피 seed, 일치율 매칭, DB 우선 추천 | 매칭 노트 |
 | [07 공개](stages/07-release/output/) | 인수 기준 확인, 품질 재측정, README, 회고 | 인수 결과, 회고 |
+| [08 개선](stages/08-improvements/output/) | 공개 후 개선 (결과 카드에서 조리 방법 펼치기 등) | 개선 기록 |
 
 진행 상황과 단계 규칙은 [`CONTEXT.md`](CONTEXT.md), 작업 요약은 [`WORKLOG.md`](WORKLOG.md)에 있다.
 

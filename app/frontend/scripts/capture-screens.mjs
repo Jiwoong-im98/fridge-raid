@@ -202,8 +202,20 @@ try {
   await sleep(500);
   await shot("04-results-recovered-api04");
 
+  // SCR-04 카드 펼치기 (08): 이름을 누르면 조리 방법이 그 자리에서 나온다
+  await evaluate(`document.querySelector('ol > li button[aria-expanded]').click()`);
+  await waitFor(`!!document.querySelector('ol > li [id$="-steps"] ol li')`, 15000, "SCR-04 steps");
+  await sleep(400);
+  await shot("04-results-expanded");
+  timings.expandedSteps = await evaluate(`document.querySelectorAll('ol > li [id$="-steps"] ol li').length`);
+  // 다시 누르면 접힌다
+  await evaluate(`document.querySelector('ol > li button[aria-expanded]').click()`);
+  timings.collapsed = await evaluate(`!document.querySelector('ol > li [id$="-steps"]')`);
+  await evaluate(`document.querySelector('ol > li button[aria-expanded]').click()`);
+  await waitFor(`!!document.querySelector('ol > li [id$="-steps"] a')`, 5000, "SCR-04 reopen");
+
   // SCR-05
-  await evaluate(`document.querySelector('ol a').click()`);
+  await evaluate(`document.querySelector('ol > li [id$="-steps"] a').click()`);
   await waitFor(`document.body.innerText.includes("만드는 법")`, 15000, "SCR-05");
   await sleep(500);
   await shot("05-detail");
@@ -212,9 +224,11 @@ try {
 
   // AI 레시피 상세(있으면)
   await goto(BASE + analysisPath + "/results");
-  const aiIdx = await evaluate(`[...document.querySelectorAll('ol a')].findIndex(a => a.innerText.includes("AI 생성"))`);
+  const aiIdx = await evaluate(`[...document.querySelectorAll('ol > li')].findIndex(li => li.innerText.includes("AI 생성"))`);
   if (aiIdx >= 0) {
-    await evaluate(`document.querySelectorAll('ol a')[${aiIdx}].click()`);
+    await evaluate(`document.querySelectorAll('ol > li')[${aiIdx}].querySelector('button[aria-expanded]').click()`);
+    await waitFor(`!!document.querySelectorAll('ol > li')[${aiIdx}].querySelector('[id$="-steps"] a')`, 15000, "SCR-04 ai open");
+    await evaluate(`document.querySelectorAll('ol > li')[${aiIdx}].querySelector('[id$="-steps"] a').click()`);
     await waitFor(`document.body.innerText.includes("만드는 법")`, 15000, "SCR-05 ai");
     await sleep(500);
     await shot("05-detail-ai-full", true);

@@ -67,24 +67,6 @@ AI까지 전부 노트북 한 대(GPU 6GB) 안에서 돌린다. 유료 AI API �
 | <img src="app/docs/screens/04-results.jpg" width="180"> | <img src="app/docs/screens/04-results-generating.jpg" width="180"> | <img src="app/docs/screens/05-detail.jpg" width="180"> | <img src="app/docs/screens/08-browse.jpg" width="180"> |
 | 일치율·부족 재료·필터 | 저장된 레시피 먼저, AI는 뒤에 | 재료별 있음·부족 표시 | 분류 탭·검색·사진 카드 |
 
-### 전체 흐름 테스트 영상
-
-테스트 사진 한 장으로 실제 앱과 로컬 AI를 모바일 크기에서 처음부터 끝까지 돌려 녹화했다. AI를 기다리는 구간만 3배로 빨리 감았다(영상에 표시).
-
-**[▶ 테스트 영상 보기 (58초, mp4)](app/docs/test-run.mp4)**
-
-<a href="app/docs/test-run.mp4"><img src="app/docs/test-run.jpg" width="640" alt="테스트 영상의 8개 장면: 시작 화면, 재료 인식, 재료 확인, 추천 결과, 필터, 상세, 둘러보기, 검색"></a>
-
-| 항목 | 내용 |
-|---|---|
-| 테스트 사진 | 냉장고 채소 칸 (테스트 사진 40장 중 f08), 정답 재료 마늘·브로콜리·양상추·양파 |
-| AI 인식 | 7개 찾음, 정답 4개 모두 포함 · 사진에 없는 셀러리 1개 오인식 |
-| 사용자 수정 | 셀러리 지우기, 계란 더하기(자동완성) |
-| 추천 | 저장된 레시피에서 10개, 1위 브로콜리무침(일치율 100%) |
-| 걸린 시간 | 재료 인식 약 11초 · 추천 약 1초 |
-
-<sub>테스트 영상 사진: “my sad sad crisper drawer” by mintyfresh, <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a> (<a href="https://www.flickr.com/photos/16843256@N00/353415538">원본</a>)</sub>
-
 ## 기술 스택과 선택 이유
 
 | 영역 | 기술 | 왜 골랐나 |

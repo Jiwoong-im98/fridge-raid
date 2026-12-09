@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>냉장고 레시피 · 포트폴리오</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1c1917;--mute:#57534e;--soft:#78716c;--line:#e7e5e4;--bg2:#fafaf9;--acc:#ea580c;--accs:#fff4ec;--ok:#15803d}
+body{font:10pt/1.55 "IBM Plex Sans KR","Malgun Gothic",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:15mm 15mm 12mm;position:relative;page-break-after:always;overflow:hidden;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+.foot{position:absolute;left:15mm;right:15mm;bottom:7mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--soft)}
+.eyebrow{font-size:8.5pt;font-weight:700;color:var(--acc);letter-spacing:.04em}
+h1{font-size:25pt;line-height:1.15;letter-spacing:-.02em}
+h2{font-size:17pt;line-height:1.2;letter-spacing:-.01em;margin:2mm 0 4mm}
+h3{font-size:11pt;margin:0 0 1.5mm}
+p{margin:0 0 2mm}
+.mute{color:var(--mute)}
+.small{font-size:8.5pt}
+b{font-weight:700}
+/* 1쪽 */
+.hero{display:flex;gap:6mm;align-items:center;margin-bottom:5mm}
+.hero svg{width:22mm;height:22mm;flex:none}
+.lede{font-size:12pt;line-height:1.5;margin-top:1.5mm}
+.meta{display:flex;flex-wrap:wrap;gap:1.5mm 5mm;font-size:8.5pt;color:var(--mute);padding:2.5mm 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:6mm}
+.meta b{color:var(--ink)}
+.cols{display:grid;grid-template-columns:98mm 1fr;gap:7mm}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm}
+.phone{border:1px solid #d6d3d1;border-radius:3mm;overflow:hidden;background:#fff}
+.phone img{display:block;width:100%}
+.cap{font-size:7.5pt;color:var(--mute);text-align:center;margin-top:1mm}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;margin-bottom:5mm}
+.kpi{border:1px solid var(--line);border-radius:2.5mm;padding:3mm 3.5mm;background:#fff}
+.kpi .n{font-size:19pt;font-weight:700;line-height:1.1;color:var(--acc);letter-spacing:-.02em}
+.kpi .n small{font-size:9pt;color:var(--mute);font-weight:500;margin-left:1mm}
+.kpi .l{font-size:8.5pt;font-weight:600;margin-top:1mm}
+.kpi .d{font-size:7.5pt;color:var(--mute);line-height:1.45}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:2.5mm;padding:3.5mm 4mm}
+ul.dots{list-style:none}
+ul.dots li{position:relative;padding-left:3.5mm;margin:0 0 1.6mm}
+ul.dots li::before{content:"";position:absolute;left:0;top:2.1mm;width:1.4mm;height:1.4mm;border-radius:50%;background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:1.5mm;margin-top:2mm}
+.chip{font-size:7.5pt;padding:.6mm 2.2mm;border-radius:5mm;background:#f5f5f4;color:#44403c}
+/* 표 */
+table{border-collapse:collapse;width:100%;font-size:8.8pt}
+th,td{text-align:left;vertical-align:top;padding:2mm 2.2mm;border-bottom:1px solid var(--line)}
+th{font-size:8pt;color:var(--mute);font-weight:600;border-bottom:1.5px solid var(--ink)}
+td b{color:var(--ink)}
+.ok{color:var(--ok);font-weight:700}
+/* 2쪽 */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-bottom:5mm}
+.why div{border-top:2px solid var(--ink);padding-top:2mm;font-size:8.8pt}
+.why b{display:block;font-size:9.5pt;margin-bottom:.8mm}
+figure img{display:block;width:100%}
+figure figcaption{font-size:7.5pt;color:var(--soft);margin-top:1mm}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin-top:4mm}
+.step{border:1px solid var(--line);border-radius:2.5mm;padding:2.5mm 3mm;font-size:8.3pt;line-height:1.5}
+.step i{font-style:normal;display:inline-block;width:5mm;height:5mm;border-radius:50%;background:var(--acc);color:#fff;font-size:7.5pt;font-weight:700;text-align:center;line-height:5mm;margin-bottom:1mm}
+.step b{display:block;font-size:9pt;margin-bottom:.5mm}
+/* 3쪽 */
+.screens{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm 3.5mm}
+.screens .phone{border-radius:2.5mm}
+.screens .t{font-size:8.8pt;font-weight:700;margin-top:1.5mm}
+.screens .s{font-size:7.6pt;color:var(--mute);line-height:1.4}
+/* 4쪽 */
+.cases{display:flex;flex-direction:column;gap:3.4mm}
+.case{display:grid;grid-template-columns:38mm 1fr;gap:4mm;border:1px solid var(--line);border-radius:2.5mm;padding:3.5mm 4mm;break-inside:avoid}
+.case .big{font-size:15pt;font-weight:700;color:var(--acc);line-height:1.15;letter-spacing:-.02em}
+.case .bl{font-size:7.6pt;color:var(--mute);margin-top:1mm}
+.case h3{font-size:10.5pt}
+.case dl{display:grid;grid-template-columns:11mm 1fr;gap:.6mm 2mm;font-size:8.6pt;line-height:1.5}
+.case dt{color:var(--acc);font-weight:700;font-size:8pt;padding-top:.2mm}
+/* 5쪽 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.lesson{border-left:3px solid var(--acc);padding:1mm 0 1mm 3.5mm;margin-bottom:2.5mm;font-size:9pt}
+.links{margin-top:auto;display:flex;gap:6mm;font-size:8.5pt;padding-top:3mm;border-top:1px solid var(--line)}
+.links b{color:var(--acc)}
+.sec{margin-bottom:5mm}
+.tl{margin-top:auto;margin-bottom:6mm}
+.tl h3{margin-bottom:2.5mm}
+.tl ol{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);gap:0;border-top:2px solid var(--ink)}
+.tl li{padding:2mm 1.6mm 0 0;font-size:7.4pt;line-height:1.4;color:var(--mute);position:relative}
+.tl li::before{content:"";position:absolute;top:-1.6mm;left:0;width:2.6mm;height:2.6mm;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.tl li.hot::before{background:var(--acc);border-color:var(--acc)}
+.tl li b{display:block;color:var(--ink);font-size:8.2pt;margin:1.2mm 0 .4mm}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:3.4mm;margin-top:3.4mm}
+.mini{border:1px solid var(--line);border-radius:2.5mm;padding:3mm 3.5mm;font-size:8.4pt;line-height:1.5}
+.mini .big{font-size:12.5pt;font-weight:700;color:var(--acc);line-height:1.2}
+.mini h3{font-size:9.8pt;margin:.8mm 0 1.2mm}
+</style>
+</head>
+<body>
+
+<!-- 1. 한눈에 보기 -->
+<section class="page">
+  <div class="hero">
+    <svg viewBox="0 0 96 96"><rect width="96" height="96" rx="24" fill="#f97316"/><rect x="53" y="9" width="11" height="7" rx="2.5" fill="#fff"/><rect x="25" y="14" width="46" height="70" rx="10" fill="#fff"/><rect x="25" y="33" width="46" height="3" fill="#fdba74"/><rect x="47" y="20" width="16" height="8" rx="2.5" fill="#1c1917"/><circle cx="35" cy="24" r="3.5" fill="#f97316"/><rect x="29" y="43" width="3.5" height="14" rx="1.75" fill="#f97316"/><circle cx="51" cy="60" r="15" fill="#1c1917"/><circle cx="51" cy="60" r="10" fill="#f97316"/><circle cx="51" cy="60" r="5.5" fill="#1c1917"/><circle cx="55" cy="56" r="2.2" fill="#fff"/></svg>
+    <div>
+      <div class="eyebrow">PORTFOLIO · 개인 사이드 프로젝트</div>
+      <h1>냉장고 레시피 <span style="font-weight:500;color:var(--soft)">FridgeRaid</span></h1>
+      <div class="lede">냉장고 사진 한 장으로 지금 있는 재료로 만들 수 있는 요리를 추천하는 웹 앱.<br><b>AI까지 전부 노트북 한 대(GPU 6GB) 안에서</b> 돌린다.</div>
+    </div>
+  </div>
+  <div class="meta">
+    <span><b>역할</b> 1인 개발 (기획 정리 · 모델 검증 · 백엔드 · 프런트엔드 · DB)</span>
+    <span><b>기간</b> 2026-12-04 ~ 12-09</span>
+    <span><b>저장소</b> github.com/Jiwoong-im98/fridge-raid</span>
+  </div>
+
+  <div class="cols">
+    <div>
+      <div class="phones">
+        <div><div class="phone"><img src="../../../../app/docs/screens/01-upload-preview.jpg" alt=""></div><div class="cap">① 사진 올리기</div></div>
+        <div><div class="phone"><img src="../../../../app/docs/screens/03-confirm.jpg" alt=""></div><div class="cap">② 재료 확인</div></div>
+        <div><div class="phone"><img src="../../../../app/docs/screens/04-results.jpg" alt=""></div><div class="cap">③ 추천 결과</div></div>
+      </div>
+      <div class="box" style="margin-top:5mm">
+        <h3>기술 스택</h3>
+        <div class="chips" style="margin-top:0">
+          <span class="chip">Next.js 16 · TypeScript · Tailwind</span><span class="chip">FastAPI · SQLAlchemy</span><span class="chip">PostgreSQL 16</span><span class="chip">Docker Compose</span><span class="chip">Ollama (로컬 LLM)</span><span class="chip">qwen2.5vl:3b (비전)</span><span class="chip">exaone3.5:7.8b (텍스트)</span><span class="chip">pytest · 헤드리스 Chrome E2E</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="kpis">
+        <div class="kpi"><div class="n">83%</div><div class="l">재료 인식 재현율</div><div class="d">목표 70%. 한국어로 묻던 방식(38%)을 바꿔서</div></div>
+        <div class="kpi"><div class="n">0.5<small>초</small></div><div class="l">추천 결과 첫 표시</div><div class="d">처음엔 AI 생성으로 37~44초</div></div>
+        <div class="kpi"><div class="n">19/20</div><div class="l">생성 레시피 조리 가능</div><div class="d">모델 3개를 같은 조건으로 비교해 선정</div></div>
+        <div class="kpi"><div class="n">12/12</div><div class="l">인수 기준 통과</div><div class="d">pytest 86개 + 모바일 E2E 전 흐름</div></div>
+      </div>
+      <h3>핵심 요약</h3>
+      <ul class="dots">
+        <li><b>제약을 설계로 풀었다.</b> 6GB GPU에 비전·언어 모델을 4비트로 줄여 번갈아 올리고, 유료 AI API는 한 번도 부르지 않는다.</li>
+        <li><b>작은 모델의 약점은 코드로 메웠다.</b> 재료는 영어로 인식시키고 한국어 이름은 코드가 붙인다.</li>
+        <li><b>AI를 덜 부르는 구조.</b> 공공 레시피를 더해 1,042개를 먼저 맞추고, 모자란 개수만큼만 AI가 쓴다.</li>
+        <li><b>측정으로 결정했다.</b> 모델·프롬프트·OCR은 사진 40장 정답표로 비교한 뒤 골랐다.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tl">
+    <h3>진행 과정 <span class="mute small" style="font-weight:400">단계마다 입력·할 일·출력·검증을 정하고, 확인한 뒤 다음 단계로</span></h3>
+    <ol>
+      <li><b>01 기획</b>기획 문서를 정리하고 충돌 8개 결정</li>
+      <li><b>02 환경</b>Docker·Ollama, GPU 6GB 설정</li>
+      <li class="hot"><b>03 AI 검증</b>모델 고르기, 사진 40장 측정</li>
+      <li><b>04 백엔드</b>API 8개, 오류 코드, 시간 예산</li>
+      <li><b>05 화면</b>모바일 화면, 진행·복구</li>
+      <li class="hot"><b>06 DB 매칭</b>일치율 매칭, AI 호출 줄이기</li>
+      <li><b>07 공개</b>인수 기준 12/12, 재측정</li>
+      <li class="hot"><b>08 개선</b>레시피 1,042개, 먼저 보여 주기</li>
+    </ol>
+  </div>
+  <div class="foot"><span>냉장고 레시피 · 포트폴리오</span><span>1 / 5</span></div>
+</section>
+
+<!-- 2. 문제와 설계 -->
+<section class="page">
+  <div class="eyebrow">01 · 문제와 설계</div>
+  <h2>왜 만들었고, 어떤 제약을 어떻게 풀었나</h2>
+  <div class="why">
+    <div><b>입력이 귀찮다</b>냉장고에 뭐가 있는지 하나하나 적기 싫다. 사진 한 장이면 충분해야 한다.</div>
+    <div><b>사진이 밖으로 나간다</b>추천 서비스는 보통 클라우드 AI를 쓴다. 비용이 들고 집 안 사진이 외부로 간다.</div>
+    <div><b>기술 도전</b>노트북 GPU 6GB 하나로 사진 보는 AI와 글 쓰는 AI를 둘 다 쓸 수 있을까?</div>
+  </div>
+
+  <table class="sec">
+    <tr><th style="width:36mm">제약</th><th style="width:62mm">설계 결정</th><th>효과</th></tr>
+    <tr><td><b>GPU 6GB</b></td><td>두 모델을 4비트로 줄이고, 동시에 올리지 않고 번갈아 쓴다</td><td>7.8B 모델까지 노트북에서 실행</td></tr>
+    <tr><td><b>3B 비전 모델의 한국어 약점</b></td><td>재료 이름은 영어로 받고, 영한 대응표(코드)로 한국어를 붙인다</td><td>재현율 38% → <b>83%</b></td></tr>
+    <tr><td><b>레시피 생성이 느림 (약 25초)</b></td><td>저장된 레시피 1,042개를 먼저 맞추고, 결과를 먼저 띄운 뒤 모자란 개수만 AI가 채운다</td><td>첫 결과 <b>0.5초</b>, AI 호출 20 → 14건 (사진 39장)</td></tr>
+    <tr><td><b>AI는 틀릴 수 있음</b></td><td>찾은 재료를 사용자가 고친 뒤 추천. 실패는 오류 코드 7종으로 이유와 할 일을 안내</td><td>오인식이 있어도 추천은 맞는 재료로</td></tr>
+  </table>
+
+  <figure>
+    <img src="../../../../app/docs/architecture-overview.png" alt="">
+    <figcaption>구조. 화면·서버·DB는 Docker, AI는 GPU를 쓰려고 Windows에 직접 설치. 바깥으로 나가는 건 공공 레시피 음식 사진 표시뿐이다.</figcaption>
+  </figure>
+
+  <div class="steps">
+    <div class="step"><i>1</i><b>재료 찾기</b>비전 모델이 영어로 답하면 서버가 재료 사전으로 한국어 이름을 붙인다. 약 10초.</div>
+    <div class="step"><i>2</i><b>사용자가 확인</b>틀린 재료를 지우고 빠진 재료를 더한다. 이 동안 글 쓰는 모델을 미리 올린다.</div>
+    <div class="step"><i>3</i><b>저장된 레시피부터</b>재료가 절반 이상 겹치는 레시피를 고른다. 3개 이상이면 AI를 부르지 않는다.</div>
+    <div class="step"><i>4</i><b>모자라면 AI가</b>결과 화면을 먼저 띄우고, 모자란 개수만큼 AI가 써서 이어 붙인다.</div>
+  </div>
+  <div class="foot"><span>냉장고 레시피 · 포트폴리오</span><span>2 / 5</span></div>
+</section>
+
+<!-- 3. 주요 화면 -->
+<section class="page">
+  <div class="eyebrow">02 · 주요 화면</div>
+  <h2>사진 한 장에서 레시피까지</h2>
+  <p class="mute" style="margin-bottom:5mm">휴대폰으로 같은 Wi-Fi의 PC에 접속해 쓴다. 아래 화면은 실제 앱과 로컬 AI를 헤드리스 Chrome으로 끝까지 돌리며 캡처했다 (사진: 식품안전나라 공공 레시피).</p>
+  <div class="screens">
+    <div><div class="phone"><img src="../../../../app/docs/screens/00-splash.jpg" alt=""></div><div class="t">시작 화면</div><div class="s">로고 '냉장고 카메라'. 첫 화면에서만 잠깐</div></div>
+    <div><div class="phone"><img src="../../../../app/docs/screens/01-upload-preview.jpg" alt=""></div><div class="t">사진 올리기</div><div class="s">카메라·앨범, 형식·용량 검사, 서버 상태 경고</div></div>
+    <div><div class="phone"><img src="../../../../app/docs/screens/02-recognizing.jpg" alt=""></div><div class="t">재료 찾는 중</div><div class="s">4단계 진행과 경과 시간, 취소</div></div>
+    <div><div class="phone"><img src="../../../../app/docs/screens/03-confirm.jpg" alt=""></div><div class="t">재료 확인</div><div class="s">지우기·더하기, 자동완성, 기본 양념 켜기</div></div>
+    <div><div class="phone"><img src="../../../../app/docs/screens/04-results.jpg" alt=""></div><div class="t">추천 결과</div><div class="s">일치율·부족 재료, 시간·난이도·인분 필터</div></div>
+    <div><div class="phone"><img src="../../../../app/docs/screens/04-results-generating.jpg" alt=""></div><div class="t">AI가 이어서 채우기</div><div class="s">저장된 레시피 먼저, AI 레시피는 뒤에</div></div>
+    <div><div class="phone"><img src="../../../../app/docs/screens/05-detail.jpg" alt=""></div><div class="t">레시피 상세</div><div class="s">재료마다 있음·부족·없어도 돼요</div></div>
+    <div><div class="phone"><img src="../../../../app/docs/screens/08-browse.jpg" alt=""></div><div class="t">레시피 둘러보기</div><div class="s">1,042개를 분류·검색·사진 카드로</div></div>
+  </div>
+  <div class="foot"><span>냉장고 레시피 · 포트폴리오</span><span>3 / 5</span></div>
+</section>
+
+<!-- 4. 문제 해결 -->
+<section class="page">
+  <div class="eyebrow">03 · 문제 해결</div>
+  <h2>막혔던 문제와 해결</h2>
+  <div class="cases">
+    <div class="case">
+      <div><div class="big">38% → 83%</div><div class="bl">재료 인식 재현율 (사진 40장)</div></div>
+      <div><h3>작은 비전 모델이 한국어 재료 이름을 지어냈다</h3>
+        <dl><dt>원인</dt><dd>틀린 답을 하나씩 보니, 프롬프트 예시 재료를 그대로 베끼거나 "구이자리" 같은 없는 말을 만들었다. 그런데 <b>영어로 답한 사진은 거의 맞았다</b>. 보는 능력은 충분하고 한국어 이름 붙이기가 약했다.</dd>
+        <dt>해결</dt><dd>모델은 영어로만 답하게 하고, 한국어 변환은 영한 대응표(코드)가 맡았다. 대응표에 없는 이름은 '미등록'으로 따로 보여 준다.</dd></dl></div>
+    </div>
+    <div class="case">
+      <div><div class="big">40초 → 0.5초</div><div class="bl">추천 결과 첫 표시</div></div>
+      <div><h3>추천할 때마다 AI가 레시피를 새로 써서 느렸다</h3>
+        <dl><dt>해결</dt><dd>① 레시피를 DB에 넣고 일치율(가진 필수 재료 ÷ 필수 재료)로 먼저 고른다. ② 3개 이상이면 AI를 부르지 않는다. ③ 모자라면 결과 화면을 먼저 띄우고 부족분만 AI가 채운다. ④ 생성이 필요해 보이면 재료를 확인하는 동안 모델을 미리 올린다(첫 생성 38 → 24초).</dd>
+        <dt>결과</dt><dd>사진 39장 중 34장이 약 3초 만에 첫 결과를 본다. 사진 → 결과 p90 <b>29.6초</b>로 목표(30초) 안.</dd></dl></div>
+    </div>
+    <div class="case">
+      <div><div class="big">50 → 1,042개</div><div class="bl">저장된 레시피 (공공 데이터)</div></div>
+      <div><h3>레시피를 20배로 늘렸더니 엉뚱한 추천이 섞였다</h3>
+        <dl><dt>상황</dt><dd>저작권 문제가 없는 식약처 공공 레시피 992개를 변환해 넣자 AI 호출이 20 → 4건으로 줄었다. 그런데 딸기·키위·우유에 '장어찜'이 나왔다. 재료 2개 중 우유만 겹쳐도 50%를 넘었기 때문이다.</dd>
+        <dt>해결</dt><dd>일치율이 기준과 딱 같을 때만 주재료를 요구하도록 규칙을 좁혔다. AI 호출은 14건으로 다시 늘었지만, <b>좋아 보이는 숫자보다 맞는 결과</b>를 택했다.</dd></dl></div>
+    </div>
+    <div class="case">
+      <div><div class="big">5배 빠름 · 미채택</div><div class="bl">작은 모델(2.4B) 비교</div></div>
+      <div><h3>더 빠른 모델이 있었지만 쓰지 않았다</h3>
+        <dl><dt>비교</dt><dd>같은 조건 44건에서 2.4B는 6.5초(7.8B는 31초)로 5배 빨랐다. 그러나 영어가 섞인 레시피가 2 → 11개로 늘고, 새우 요리 3개 모두 익히는 단계가 없었다.</dd>
+        <dt>결정</dt><dd>먹는 사람에게 위험한 오류는 안내 문구로 넘길 수 없다. 7.8B를 유지하고, 기다림은 '먼저 보여 주기'로 줄였다.</dd></dl></div>
+    </div>
+  </div>
+  <div class="minis">
+    <div class="mini"><div class="big">19 / 20</div><h3>6GB에 맞는 언어 모델 고르기</h3>후보 3개를 같은 재료 8세트·같은 프롬프트로 돌려 GPU 적재율·속도·JSON 통과율·사람 검토 20건으로 비교했다. exaone3.5 19/20, qwen3 11/20, qwen2.5 5/20(중국어 섞임). Flash Attention과 KV 캐시 8비트로 생성 39 → 24초.</div>
+    <div class="mini"><div class="big">휴대폰 접속</div><h3>PC에선 되는데 휴대폰에선 버튼이 안 눌렸다</h3>개발 서버가 다른 주소의 화면 스크립트를 막고, 서버는 localhost만 허용했다. 공개용은 빌드한 운영 모드로 띄우고, 사설 IP만 자동 허용했다. PC IP가 바뀌어도 설정 없이 바로 접속된다.</div>
+  </div>
+  <div class="foot"><span>냉장고 레시피 · 포트폴리오</span><span>4 / 5</span></div>
+</section>
+
+<!-- 5. 검증과 회고 -->
+<section class="page">
+  <div class="eyebrow">04 · 검증과 회고</div>
+  <h2>목표를 어떻게 확인했고, 무엇이 남았나</h2>
+  <table class="sec">
+    <tr><th style="width:34mm">목표 (PRD)</th><th style="width:40mm">기준</th><th style="width:44mm">결과</th><th>확인 방법</th></tr>
+    <tr><td><b>빠른 추천</b></td><td>사진 → 결과 p90 30초</td><td><span class="ok">29.6초</span> · 첫 결과 약 3초</td><td>실제 앱으로 사진 40장 재측정</td></tr>
+    <tr><td><b>인식 품질</b></td><td>재현율 70% 이상</td><td><span class="ok">83%</span> (실제 앱 79%)</td><td>사진 40장 정답표와 비교</td></tr>
+    <tr><td><b>추천 충분성</b></td><td>결과 3개 이상 100%</td><td><span class="ok">39/39</span></td><td>같은 재측정</td></tr>
+    <tr><td><b>출력 안정성</b></td><td>AI 응답 JSON 95% 이상</td><td><span class="ok">100%</span> (재시도 0)</td><td>스키마 검사 + 1회 재시도</td></tr>
+    <tr><td><b>요구사항 전체</b></td><td>인수 기준 12개</td><td><span class="ok">12/12 통과</span></td><td>pytest 86개 + 헤드리스 Chrome 모바일 E2E</td></tr>
+  </table>
+
+  <div class="two">
+    <div>
+      <h3>한계와 다음 개선</h3>
+      <table>
+        <tr><th>한계</th><th>다음</th></tr>
+        <tr><td>AI 생성이 필요하면 여전히 약 25초</td><td>설정이 맞는 3~4B 한국어 모델, 생성 결과 흘려 보내기</td></tr>
+        <tr><td>냉장고 전체 사진은 오인식이 많다</td><td>칸별 촬영 안내, 사용자 수정 기록으로 대응표 보강</td></tr>
+        <tr><td>실제 집 냉장고 사진으로 검증 못 함</td><td>사용자 사진 5~10장으로 재측정</td></tr>
+        <tr><td>AI 레시피 검수 화면이 없다</td><td>검수한 AI 레시피를 다시 추천에 쓰기</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>배운 점</h3>
+      <div class="lesson"><b>작은 모델은 잘하는 것과 못하는 것을 나눠 본다.</b> 못하는 부분을 코드가 맡으면 큰 모델 없이도 목표를 넘긴다.</div>
+      <div class="lesson"><b>숫자보다 결과를 먼저 본다.</b> 좋아진 지표 뒤에 엉뚱한 추천이 숨어 있었다.</div>
+      <div class="lesson"><b>좋아 보이는 기술도 재고 나서 넣는다.</b> OCR은 같은 40장에서 효과가 없어 넣지 않았다.</div>
+      <h3 style="margin-top:4mm">일하는 방식</h3>
+      <p class="small mute">기획 문서를 7단계로 나눠 단계마다 입력·할 일·출력·검증을 정했다. 요구사항·화면·API·결정에 ID를 붙여 코드 주석과 테스트 이름까지 이어지게 했다.</p>
+    </div>
+  </div>
+
+  <div class="links">
+    <span><b>코드·실행 방법</b> github.com/Jiwoong-im98/fridge-raid</span>
+    <span><b>테스트 영상</b> README '전체 흐름 테스트 영상' (65초)</span>
+    <span><b>상세 기록</b> 저장소 stages/ 폴더 (단계별 문서)</span>
+  </div>
+  <div class="foot"><span>냉장고 레시피 · 포트폴리오</span><span>5 / 5</span></div>
+</section>
+</body>
+</html>

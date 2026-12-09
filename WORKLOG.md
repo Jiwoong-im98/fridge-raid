@@ -113,6 +113,7 @@
 - 전체 흐름 테스트 영상(65초): 같은 식품안전나라 사진으로 실제 앱+로컬 AI 녹화, `app/docs/test-run.mp4`, README '주요 화면' 아래에 바로 재생(GitHub user-attachments). 녹화로 생긴 분석 기록·업로드 사진은 지움
 - 아키텍처 현행화: 활동 다이어그램 `app/docs/architecture.png`에 레시피 1,042개·재료 221개, 텍스트 모델 미리 올리기(D-08), 추천 두 번 부르기(TD-10), 둘러보기(SCR-08·API-08), 사진 외부 주소(D-09), 시작 화면(SCR-09) 반영. TRD v0.1.6(2.2·2.3·4.2·6.2·6.3 본문)
 - README 아키텍처를 처음 보는 사람 기준으로 다시 씀: 한눈에 보는 구조 그림(`app/docs/architecture-overview.png`, 브라우저가 서버를 직접 부름), 부분별 표, 쉬운 말 4단계, 자세한 흐름 그림은 내부 ID 대신 일상어 + 읽는 법
+- 포트폴리오를 읽는 사람 기준 5쪽으로 새로 만듦(`stages/08-improvements/output/portfolio/` HTML 원본+PDF): 한눈에 보기·문제와 설계·주요 화면·문제 해결·검증과 회고. README도 같은 순서로 재구성해 겹치는 절(기술 스택·아키텍처·테스트·회고)을 합치고, 자세한 흐름·화면 이동 그림은 접어 둠
 - 남은 것: 실사진 확인(NFR-06), 한국어 포장 OCR 재시험 — 둘 다 사용자 사진 필요. 사진 폴더 `stages/03-ai-validation/references/user_photos/` + `ground_truth.csv`
 
 **미해결**

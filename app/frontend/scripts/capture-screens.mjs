@@ -120,8 +120,19 @@ try {
   await send("Network.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
 
-  // SCR-01
+  // SCR-09 시작 화면: 처음 열 때만 로고, 1.6초 안에 사라지고, 같은 탭에서 다시 열면 안 뜬다
+  await send("Page.navigate", { url: BASE + "/" });
+  await waitFor(`!!document.getElementById("splash")`, 15000, "splash");
+  await sleep(700);
+  await shot("00-splash");
+  const tSplash = Date.now();
+  await waitFor(`!document.getElementById("splash")`, 5000, "splash gone");
+  timings.splashGoneMs = Date.now() - tSplash + 700;
   await goto(BASE + "/");
+  timings.splashSkippedOnReload = await evaluate(`document.documentElement.classList.contains("no-splash") && (!document.getElementById("splash") || getComputedStyle(document.getElementById("splash")).display === "none")`);
+  if (!timings.splashSkippedOnReload) throw new Error("splash shown again on reload");
+
+  // SCR-01
   await shot("01-upload-empty");
   const bad = join(tmpdir(), "not-image.txt");
   writeFileSync(bad, "not an image");

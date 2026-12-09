@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import HealthStatus from "@/components/HealthStatus";
+import Logo from "@/components/Logo";
 import ProgressOverlay, { type OverlayState } from "@/components/ProgressOverlay";
 import { BottomBar, PrimaryButton, SecondaryButton } from "@/components/ui";
 import { analyze, ApiError, CANCELLED } from "@/lib/api";
@@ -99,8 +100,9 @@ export default function UploadScreen() {
   return (
     <main className="flex flex-1 flex-col">
       <header className="flex items-center justify-between border-b border-zinc-200 px-4 py-3">
-        <p className="text-lg font-bold">
-          <span aria-hidden>🥕 </span>냉장고 레시피
+        <p className="flex items-center gap-2 text-lg font-bold">
+          <Logo size={28} className="rounded-lg" />
+          냉장고 레시피
         </p>
         <Link href="/recipes" className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-700 hover:border-orange-300">
           레시피 둘러보기

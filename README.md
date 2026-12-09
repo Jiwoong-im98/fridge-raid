@@ -129,7 +129,7 @@ AI까지 전부 노트북 한 대(GPU 6GB) 안에서 돌린다. 유료 AI API �
 
 더미 사진 한 장으로 실제 앱과 로컬 AI를 모바일 크기에서 처음부터 끝까지 돌려 녹화했다(67초). 사진은 앱이 쓰는 식품안전나라 공공 레시피 데이터에서 가져왔다. AI를 기다리는 구간만 3배로 빨리 감았다(영상에 표시).
 
-https://github.com/user-attachments/assets/b0b70de2-4fa8-488f-a6bb-c5035401815d
+https://github.com/user-attachments/assets/3313aa91-1e5a-424b-9329-b2c5034aca63
 
 <sub>재생이 안 되면 [mp4 파일로 보기](app/docs/test-run.mp4)</sub>
 

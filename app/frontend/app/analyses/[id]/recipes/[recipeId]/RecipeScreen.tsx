@@ -7,15 +7,17 @@ import { AiNotice, BottomBar, PrimaryButton, RecipePhoto, ScreenHeader, Secondar
 import { ApiError, CANCELLED, getRecipe, type RecipeDetail } from "@/lib/api";
 import { loadSession } from "@/lib/session";
 
-type Mark = { label: string; className: string; have: boolean };
+type Mark = { label: string; className: string; kind: "have" | "lack" | "skip" };
 
-/** 보유 표시: 색과 글자를 함께 쓴다 (SCR-05 표시 규칙) */
+/** 보유 표시: 색과 글자를 함께 쓴다 (SCR-05 표시 규칙).
+ *  선택 재료가 없을 때는 '부족'이 아니라 회색 '없어도 돼요' — 결과 카드의 부족 재료 수(필수 재료만)와 맞춘다 (08) */
 function markOf(i: RecipeDetail["ingredients"][number], seasoningOn: boolean): Mark | null {
-  if (i.is_basic_seasoning && seasoningOn) return { label: "✓ 기본 양념", className: "bg-green-100 text-green-800", have: true };
+  if (i.is_basic_seasoning && seasoningOn) return { label: "✓ 기본 양념", className: "bg-green-100 text-green-800", kind: "have" };
   if (i.owned === null) return null;
-  return i.owned
-    ? { label: "✓ 있음", className: "bg-green-100 text-green-800", have: true }
-    : { label: "✕ 부족", className: "bg-red-100 text-red-800", have: false };
+  if (i.owned) return { label: "✓ 있음", className: "bg-green-100 text-green-800", kind: "have" };
+  return i.is_optional
+    ? { label: "없어도 돼요", className: "bg-zinc-100 text-zinc-600", kind: "skip" }
+    : { label: "✕ 부족", className: "bg-red-100 text-red-800", kind: "lack" };
 }
 
 /** SCR-05 레시피 상세. id(분석)가 없으면 SCR-08 둘러보기에서 연 상세 (보유 표시 없음) */
@@ -81,9 +83,10 @@ export default function RecipeScreen({ params }: { params: Promise<{ id?: string
     );
   }
 
-  const marks = recipe.ingredients.map((i) => markOf(i, ctx.seasoningOn));
-  const haveCount = marks.filter((m) => m?.have).length;
-  const lackCount = marks.filter((m) => m && !m.have).length;
+  // 둘러보기(분석 없음)에서는 보유 표시를 하지 않는다 — 기본 양념 표시도 숨김
+  const marks = recipe.ingredients.map((i) => (id ? markOf(i, ctx.seasoningOn) : null));
+  const haveCount = marks.filter((m) => m?.kind === "have").length;
+  const lackCount = marks.filter((m) => m?.kind === "lack").length;
 
   return (
     <main className="flex flex-1 flex-col">

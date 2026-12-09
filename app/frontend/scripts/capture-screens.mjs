@@ -238,6 +238,9 @@ try {
   await send("Page.reload");
   await waitFor(`document.body.innerText.includes("재료 다시 고르기")`, 20000, "recover");
   await sleep(500);
+  // 시작 화면은 첫 화면(/)에서만 — 결과 주소로 바로 열면 가리지 않아야 한다 (08)
+  timings.splashHiddenOnDeepLink = await evaluate(`!document.getElementById("splash") || getComputedStyle(document.getElementById("splash")).display === "none"`);
+  if (!timings.splashHiddenOnDeepLink) throw new Error("splash covers results on deep link");
   await shot("04-results-recovered-api04");
 
   // SCR-04 카드 펼치기 (08): 이름을 누르면 조리 방법이 그 자리에서 나온다
@@ -253,11 +256,15 @@ try {
   await waitFor(`!!document.querySelector('ol > li [id$="-steps"] a')`, 5000, "SCR-04 reopen");
 
   // SCR-05
+  const cardLack = await evaluate(`(() => { const t = document.querySelector('ol > li').innerText; const m = t.match(/부족 재료 (\\d+)개/); return m ? +m[1] : 0; })()`);
   await evaluate(`document.querySelector('ol > li [id$="-steps"] a').click()`);
   await waitFor(`document.body.innerText.includes("만드는 법")`, 15000, "SCR-05");
   await sleep(500);
   await shot("05-detail");
   await shot("05-detail-full", true);
+  // 상세의 '부족' 수는 결과 카드의 부족 재료 수(필수 재료만)와 같아야 한다. 선택 재료는 '없어도 돼요' (08)
+  timings.detailLack = await evaluate(`(() => { const m = document.body.innerText.match(/부족 (\\d+)/); return m ? +m[1] : -1; })()`);
+  if (timings.detailLack !== cardLack) throw new Error(`detail lack ${timings.detailLack} != card ${cardLack}`);
   timings.detailLabels = await evaluate(`[...document.querySelectorAll('article ul li')].map(l => l.innerText.replace(/\\s+/g," ").trim())`);
 
   // AI 레시피 상세(있으면)
@@ -333,6 +340,9 @@ try {
   await sleep(2000);
   await shot("08-detail");
   await shot("08-detail-full", true);
+  // 둘러보기 상세는 분석이 없으니 보유 표시(기본 양념 포함)가 하나도 없어야 한다 (08)
+  timings.browseDetailMarks = await evaluate(`/기본 양념|✓ 있음|✕ 부족|없어도 돼요/.test(document.querySelector("main ul").innerText)`);
+  if (timings.browseDetailMarks) throw new Error("browse detail shows ownership marks");
   timings.detailPhotos = await evaluate(`[...document.querySelectorAll('main img')].filter(i => i.complete && i.naturalWidth > 0).length`);
   await clickText("다른 레시피 둘러보기");
   await waitFor(`location.pathname === "/recipes" && location.search.includes("q=")`, 10000, "SCR-08 back");

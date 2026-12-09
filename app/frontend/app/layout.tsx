@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 };
 
 // 이 탭에서 시작 화면을 이미 봤으면 그리기 전에 숨긴다 (새로고침·뒤로 가기에서 깜빡이지 않게)
-const splashScript = `try{if(sessionStorage.getItem(${JSON.stringify(SPLASH_KEY)}))document.documentElement.classList.add("no-splash")}catch(e){}`;
+// 첫 화면(/)으로 들어올 때만 보인다. 결과·상세·둘러보기 주소로 바로 열거나 새로고침하면 화면을 가리지 않는다 (08)
+const splashScript = `try{if(location.pathname!=="/"||sessionStorage.getItem(${JSON.stringify(SPLASH_KEY)}))document.documentElement.classList.add("no-splash")}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

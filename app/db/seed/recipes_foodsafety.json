@@ -1,7 +1,7 @@
 {
  "source": "식품의약품안전처 「조리식품의 레시피 DB」 (식품안전나라 Open API COOKRCP01, 공공데이터포털 15060073). 2026-12-08 내려받음. 이용허락범위 제한 없음",
  "license": "공공데이터. 출처: 식품의약품안전처 식품안전나라 (https://www.foodsafetykorea.go.kr)",
- "note": "scripts/convert_foodsafety.py 로 변환. 재료 이름은 사전에 맞춰 바꿨고, 소스·양념·장식 묶음, 양념·견과 분류, 사전에 없는 양념류(…가루·즙·청·소스 등)는 optional. 사전에 없는 주재료는 필수. 조리 시간·난이도는 추정, 분량은 원문(1인분 기준). 사진은 쓰지 않음",
+ "note": "scripts/convert_foodsafety.py 로 변환. 재료 이름은 사전에 맞춰 바꿨고, 소스·양념·장식 묶음, 양념·견과 분류, 사전에 없는 양념류(…가루·즙·청·소스 등)는 optional. 사전에 없는 주재료와 요리 이름에 나온 재료(된장국의 된장)는 필수. 조리 시간·난이도는 추정, 분량은 원문(1인분 기준). 사진은 쓰지 않음",
  "recipes": [
   {
    "title": "새우 두부 계란찜",
@@ -219,12 +219,12 @@
     {
      "name": "순두부",
      "amount": "40g(1/8봉지)",
-     "optional": true
+     "optional": false
     },
     {
      "name": "사과",
      "amount": "50g(1/3개)",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -318,7 +318,7 @@
     {
      "name": "된장",
      "amount": "10g(2작은술)",
-     "optional": true
+     "optional": false
     },
     {
      "name": "물",
@@ -385,7 +385,7 @@
     {
      "name": "된장",
      "amount": "5g(1작은술)",
-     "optional": true
+     "optional": false
     },
     {
      "name": "물",
@@ -608,7 +608,7 @@
     {
      "name": "시금치우유 소스",
      "amount": "5g(1작은술)",
-     "optional": true
+     "optional": false
     },
     {
      "name": "아몬드",
@@ -633,12 +633,12 @@
     {
      "name": "시금치",
      "amount": "10g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "우유",
      "amount": "10g(2작은술)",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -859,12 +859,12 @@
     {
      "name": "두유",
      "amount": "50g(3⅓큰술)",
-     "optional": true
+     "optional": false
     },
     {
      "name": "요거트",
      "amount": "20g(1⅓큰술)",
-     "optional": true
+     "optional": false
     },
     {
      "name": "레몬즙",
@@ -916,7 +916,7 @@
     {
      "name": "석류",
      "amount": "200g(1/2개)",
-     "optional": true
+     "optional": false
     },
     {
      "name": "잣",
@@ -1102,7 +1102,7 @@
     {
      "name": "함초",
      "amount": "3g(1/2작은술)",
-     "optional": true
+     "optional": false
     },
     {
      "name": "버섯",
@@ -1137,7 +1137,7 @@
     {
      "name": "냉이",
      "amount": "35g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "간장",
@@ -1199,7 +1199,7 @@
     {
      "name": "된장",
      "amount": "20g(1½큰술)",
-     "optional": true
+     "optional": false
     },
     {
      "name": "고추",
@@ -1291,7 +1291,7 @@
     {
      "name": "된장",
      "amount": "15g(1큰술)",
-     "optional": true
+     "optional": false
     },
     {
      "name": "베이컨",
@@ -1651,7 +1651,7 @@
     {
      "name": "파프리카",
      "amount": "140g(1½개)",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -1728,7 +1728,7 @@
     {
      "name": "고추장",
      "amount": "15g(1큰술)",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -1857,7 +1857,7 @@
     {
      "name": "된장",
      "amount": "30g",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -7404,7 +7404,7 @@
     {
      "name": "아몬드",
      "amount": "5g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "밀가루",
@@ -11428,12 +11428,12 @@
     {
      "name": "참깨",
      "amount": "20g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "흑임자",
      "amount": "20g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "파프리카",
@@ -15886,7 +15886,7 @@
     {
      "name": "조개",
      "amount": "30g",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -17953,7 +17953,7 @@
     {
      "name": "비트",
      "amount": "2g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "절임물",
@@ -19154,7 +19154,7 @@
     {
      "name": "오렌지",
      "amount": "50g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "설탕",
@@ -20061,7 +20061,7 @@
     {
      "name": "버섯",
      "amount": "10g",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -21097,7 +21097,7 @@
     {
      "name": "두유",
      "amount": "40g(2⅔큰술)",
-     "optional": true
+     "optional": false
     },
     {
      "name": "마요네즈",
@@ -21213,7 +21213,7 @@
     {
      "name": "된장",
      "amount": "15g(1큰술)",
-     "optional": true
+     "optional": false
     },
     {
      "name": "고추장",
@@ -22626,7 +22626,7 @@
     {
      "name": "두유",
      "amount": "20g(1⅓큰술)",
-     "optional": true
+     "optional": false
     },
     {
      "name": "생크림",
@@ -22893,7 +22893,7 @@
     {
      "name": "된장",
      "amount": "10g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "표고버섯가루",
@@ -22991,7 +22991,7 @@
     {
      "name": "된장",
      "amount": "20g",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -23059,7 +23059,7 @@
     {
      "name": "된장",
      "amount": "1g",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -23157,7 +23157,7 @@
     {
      "name": "된장",
      "amount": "1g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "참기름",
@@ -23268,7 +23268,7 @@
     {
      "name": "된장",
      "amount": "10g",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -23497,7 +23497,7 @@
     {
      "name": "된장",
      "amount": "5g",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -23598,7 +23598,7 @@
     {
      "name": "된장",
      "amount": "8g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "콩가루",
@@ -23686,7 +23686,7 @@
     {
      "name": "된장",
      "amount": "10g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "콩가루",
@@ -23804,7 +23804,7 @@
     {
      "name": "된장",
      "amount": "10g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "멸치",
@@ -23942,7 +23942,7 @@
     {
      "name": "된장",
      "amount": "10g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "물",
@@ -24015,7 +24015,7 @@
     {
      "name": "된장",
      "amount": "7g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "콩가루",
@@ -25804,7 +25804,7 @@
     {
      "name": "된장",
      "amount": "25g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "소금",
@@ -29331,7 +29331,7 @@
     {
      "name": "토마토",
      "amount": "80g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "설탕",
@@ -30191,7 +30191,7 @@
     {
      "name": "된장",
      "amount": "30g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "소금",
@@ -30332,7 +30332,7 @@
     {
      "name": "유자청",
      "amount": "30g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "소금",
@@ -31557,7 +31557,7 @@
     {
      "name": "겨자",
      "amount": "1.25g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "연유",
@@ -33698,7 +33698,7 @@
     {
      "name": "콩가루",
      "amount": "20g",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -34372,7 +34372,7 @@
     {
      "name": "된장",
      "amount": "20g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "쌈채",
@@ -34591,7 +34591,7 @@
     {
      "name": "겨자",
      "amount": "20g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "어린잎",
@@ -34971,7 +34971,7 @@
     {
      "name": "머스터드",
      "amount": "50g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "양파",
@@ -36792,7 +36792,7 @@
     {
      "name": "된장",
      "amount": "5g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "맛술",
@@ -38664,12 +38664,12 @@
     {
      "name": "토마토",
      "amount": "30g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "토마토소스",
      "amount": "50g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "마늘",
@@ -39956,7 +39956,7 @@
     {
      "name": "버터",
      "amount": "10g",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -40140,7 +40140,7 @@
     {
      "name": "미숫가루",
      "amount": "10g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "오징어",
@@ -40540,7 +40540,7 @@
     {
      "name": "호두",
      "amount": "2g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "식용유",
@@ -41106,7 +41106,7 @@
     {
      "name": "토마토",
      "amount": "100g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "사과",
@@ -42503,7 +42503,7 @@
     {
      "name": "된장",
      "amount": "20g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "로즈마리",
@@ -43817,7 +43817,7 @@
     {
      "name": "고추장",
      "amount": "5g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "양파",
@@ -44642,7 +44642,7 @@
     {
      "name": "홍시",
      "amount": "30g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "요거트",
@@ -46625,7 +46625,7 @@
     {
      "name": "미숫가루",
      "amount": "70g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "베이킹파우더",
@@ -50157,7 +50157,7 @@
     {
      "name": "버터",
      "amount": "30g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "바나나",
@@ -52004,7 +52004,7 @@
     {
      "name": "고추장",
      "amount": "5g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "소금",
@@ -57003,7 +57003,7 @@
     {
      "name": "버터",
      "amount": "2Ts",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -60105,7 +60105,7 @@
     {
      "name": "케첩",
      "amount": "2g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "물",
@@ -60168,7 +60168,7 @@
     {
      "name": "된장",
      "amount": "1.6g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "양파",
@@ -60334,7 +60334,7 @@
     {
      "name": "흑임자",
      "amount": "30g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "연근",
@@ -61199,7 +61199,7 @@
     {
      "name": "된장",
      "amount": "2g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "고추장",
@@ -63393,7 +63393,7 @@
     {
      "name": "흑임자",
      "amount": "5g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "물",
@@ -64176,7 +64176,7 @@
     {
      "name": "된장",
      "amount": "4g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "후추",
@@ -64601,7 +64601,7 @@
     {
      "name": "케첩",
      "amount": "10g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "대파",
@@ -67215,7 +67215,7 @@
     {
      "name": "참깨",
      "amount": "1g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "식용유",
@@ -67341,7 +67341,7 @@
     {
      "name": "토마토소스",
      "amount": "10g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "설탕",
@@ -68244,7 +68244,7 @@
     {
      "name": "호두",
      "amount": "5g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "땅콩",
@@ -68425,7 +68425,7 @@
     {
      "name": "미숫가루",
      "amount": "150g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "이스트",
@@ -70066,7 +70066,7 @@
     {
      "name": "콩비지",
      "amount": "50",
-     "optional": true
+     "optional": false
     },
     {
      "name": "돼지고기",
@@ -70476,7 +70476,7 @@
     {
      "name": "땅콩",
      "amount": "10",
-     "optional": true
+     "optional": false
     },
     {
      "name": "멸치",
@@ -71618,7 +71618,7 @@
     {
      "name": "호두",
      "amount": "15",
-     "optional": true
+     "optional": false
     },
     {
      "name": "올리브유",
@@ -73523,7 +73523,7 @@
     {
      "name": "청국장",
      "amount": "30g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "밥",
@@ -75504,7 +75504,7 @@
     {
      "name": "참깨",
      "amount": "40g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "꿀",
@@ -75577,7 +75577,7 @@
     {
      "name": "고추장",
      "amount": "50g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "튀김가루",
@@ -77549,7 +77549,7 @@
     {
      "name": "굴소스",
      "amount": "0.3g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "간장",
@@ -79182,7 +79182,7 @@
     {
      "name": "겨자",
      "amount": "0.5g",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -80834,7 +80834,7 @@
     {
      "name": "된장",
      "amount": "15g",
-     "optional": true
+     "optional": false
     },
     {
      "name": "마늘",
@@ -81622,7 +81622,7 @@
     {
      "name": "견과류",
      "amount": "15g",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -82239,7 +82239,7 @@
     {
      "name": "된장",
      "amount": "30g",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [
@@ -83107,7 +83107,7 @@
     {
      "name": "키위소스",
      "amount": "20g",
-     "optional": true
+     "optional": false
     }
    ],
    "steps": [

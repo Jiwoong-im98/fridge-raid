@@ -235,6 +235,12 @@ def parse_recipe(row: dict, dict_names, alias_to) -> dict:
 WAY_MINUTES = {"끓이기": 30, "굽기": 25, "볶기": 15, "찌기": 30, "튀기기": 30, "기타": 20}
 
 
+def named_in_title(name: str, title: str) -> bool:
+    """재료 이름(두 글자 이상)이 요리 이름에 그대로 들어 있는가. 띄어쓰기는 무시한다."""
+    n = name.replace(" ", "")
+    return len(n) >= 2 and n in title.replace(" ", "")
+
+
 def finish(p: dict, seasonings: set[str], categories: dict[str, str]) -> dict:
     ings = []
     for i in p["ingredients"]:
@@ -242,6 +248,8 @@ def finish(p: dict, seasonings: set[str], categories: dict[str, str]) -> dict:
                     or (not i["_known"] and bool(SEASONING_LIKE.search(i["name"]))))
         if i["name"] in seasonings:
             optional = False  # 기본 양념은 토글이 다룬다
+        if named_in_title(i["name"], p["title"]):
+            optional = False  # POL-MATCH-07: 요리 이름에 나온 재료(된장국의 된장)는 핵심 재료라 선택으로 두지 않는다
         ings.append({"name": i["name"], "amount": i["amount"], "optional": optional})
     n = len(ings)
     minutes = WAY_MINUTES.get(p["way"], 20) + (5 if n > 10 else 0)
@@ -290,7 +298,7 @@ def main() -> None:
                   "2026-12-08 내려받음. 이용허락범위 제한 없음",
         "license": "공공데이터. 출처: 식품의약품안전처 식품안전나라 (https://www.foodsafetykorea.go.kr)",
         "note": "scripts/convert_foodsafety.py 로 변환. 재료 이름은 사전에 맞춰 바꿨고, 소스·양념·장식 묶음, "
-                "양념·견과 분류, 사전에 없는 양념류(…가루·즙·청·소스 등)는 optional. 사전에 없는 주재료는 필수. 조리 시간·난이도는 추정, 분량은 원문(1인분 기준). 사진은 쓰지 않음",
+                "양념·견과 분류, 사전에 없는 양념류(…가루·즙·청·소스 등)는 optional. 사전에 없는 주재료와 요리 이름에 나온 재료(된장국의 된장)는 필수. 조리 시간·난이도는 추정, 분량은 원문(1인분 기준). 사진은 쓰지 않음",
         "recipes": out,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     req = [sum(1 for i in r["ingredients"] if not i["optional"] and i["name"] not in seasonings) for r in out]

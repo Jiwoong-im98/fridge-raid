@@ -38,6 +38,18 @@ def test_every_seed_recipe_has_non_seasoning_required(seeded, session_factory):
             assert all(i.ingredient_id is not None for i in r.ingredients), r.title
 
 
+def test_title_ingredients_are_required():
+    """POL-MATCH-07: 된장국의 된장처럼 요리 이름에 나온 재료는 선택 재료가 아니다 (공공 레시피 포함)."""
+    files = seed.recipe_files(seed.seed_dir())
+    assert len(files) >= 2
+    for path in files:
+        for r in seed.read_recipes(path):
+            title = r["title"].replace(" ", "")
+            for i in r["ingredients"]:
+                name = i["name"].replace(" ", "")
+                assert not (i.get("optional") and len(name) >= 2 and name in title), (path.name, r["title"], i["name"])
+
+
 def test_problems_rejects_seasoning_only_recipe(seeded, session_factory):
     with session_factory() as db:
         dic = Dictionary(db)

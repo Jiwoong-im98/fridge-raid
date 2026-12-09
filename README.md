@@ -1,14 +1,191 @@
+<div align="center">
+
+<img src="app/frontend/app/icon.svg" width="96" alt="냉장고 레시피 로고">
+
 # 냉장고 레시피 (FridgeRaid)
 
-냉장고 사진 한 장으로 지금 만들 수 있는 요리를 추천하는 로컬 웹 앱. 개인 사이드 프로젝트이자 포트폴리오다.
-AI를 포함한 모든 처리를 내 PC 안에서 돌린다 (Next.js · FastAPI · PostgreSQL · Docker Compose · Ollama).
+**냉장고 사진 한 장으로, 지금 있는 재료로 만들 수 있는 요리를 추천하는 로컬 AI 웹 앱**
 
-![데모](app/docs/demo.gif)
+AI까지 전부 노트북 한 대(GPU 6GB) 안에서 돌린다. 유료 AI API 호출 0회, 사진은 밖으로 나가지 않는다.
 
-- **앱 소개, 실행 방법, 필요 사양, 측정 결과**: [`app/README.md`](app/README.md)
-- **아키텍처 그림**: [`app/docs/architecture.png`](app/docs/architecture.png)
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL_16-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white)
 
-## 이 저장소의 구성
+<img src="app/docs/demo.gif" width="300" alt="사진을 올리면 재료를 찾고 레시피를 추천하는 데모">
+
+<sub>데모·캡처 사진: “Tofu Kimchi [두부김치]” by KFoodaddict, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> (<a href="https://www.flickr.com/photos/61056459@N05/9933948566">원본</a>)</sub>
+
+</div>
+
+## 목차
+
+1. [한눈에 보기](#한눈에-보기)
+2. [주요 화면](#주요-화면)
+3. [기술 스택과 선택 이유](#기술-스택과-선택-이유)
+4. [아키텍처](#아키텍처)
+5. [트러블슈팅](#트러블슈팅)
+6. [테스트와 품질](#테스트와-품질)
+7. [실행 방법](#실행-방법)
+8. [회고](#회고)
+9. [저장소 구성](#저장소-구성)
+
+## 한눈에 보기
+
+| 항목 | 내용 |
+|---|---|
+| **기간** | 2026.12.04 ~ 2026.12.09 (6일) |
+| **인원** | 1인 (기획 정리 · AI 검증 · 백엔드 · 프런트엔드 · DB · 문서) |
+| **환경 제약** | 노트북 RTX 3060 **VRAM 6GB** · RAM 16GB · 전부 로컬 실행 |
+| **AI 모델** | 재료 인식 `qwen2.5vl:3b` · 레시피 생성 `exaone3.5:7.8b` (둘 다 4비트 양자화) |
+| **데이터** | 레시피 1,042개 (직접 작성 50 + 식약처 공공 레시피 992) · 재료 사전 221개 |
+
+### 핵심 성과
+
+| 지표 | 결과 |
+|---|---|
+| 재료 인식 재현율 | **38% → 83%** (테스트 사진 40장, 목표 70%) |
+| 추천 응답 | AI 생성 약 40초 → **DB 매칭 0.03초** (저장된 레시피로 충분하면 AI를 부르지 않음) |
+| 첫 결과까지 | 사진 40장 중 34장이 **약 3초** 안에 첫 결과 표시 |
+| 사진 → 결과 p90 | 38.5초 → **29.6초** (목표 30초 이내) |
+| AI 레시피 품질 | 사람 검토 **20건 중 19건 조리 가능** (모델 3종 비교 후 선정) |
+| 테스트 | pytest **86개** + 헤드리스 Chrome 모바일 E2E · 인수 기준 **12/12 통과** |
+
+## 주요 화면
+
+| 시작 화면 | 사진 올리기 | 재료 찾는 중 | 재료 확인 |
+|:---:|:---:|:---:|:---:|
+| <img src="app/docs/screens/00-splash.jpg" width="180"> | <img src="app/docs/screens/01-upload-preview.jpg" width="180"> | <img src="app/docs/screens/02-recognizing.jpg" width="180"> | <img src="app/docs/screens/03-confirm.jpg" width="180"> |
+| 로고 '냉장고 카메라' | 카메라·앨범, 형식·용량 검사 | 단계·경과 시간, 취소 | 칩 수정·삭제·추가, 자동완성 |
+
+| 추천 결과 | AI가 이어서 채우기 | 레시피 상세 | 레시피 둘러보기 |
+|:---:|:---:|:---:|:---:|
+| <img src="app/docs/screens/04-results.jpg" width="180"> | <img src="app/docs/screens/04-results-generating.jpg" width="180"> | <img src="app/docs/screens/05-detail.jpg" width="180"> | <img src="app/docs/screens/08-browse.jpg" width="180"> |
+| 일치율·부족 재료·필터 | 저장된 레시피 먼저, AI는 뒤에 | 재료별 있음·부족 표시 | 분류 탭·검색·사진 카드 |
+
+## 기술 스택과 선택 이유
+
+| 영역 | 기술 | 왜 골랐나 |
+|---|---|---|
+| Frontend | Next.js 16 (App Router) · TypeScript · Tailwind | 휴대폰에서 바로 쓰는 웹. 새로고침해도 서버의 분석 상태로 복구 |
+| Backend | FastAPI · SQLAlchemy · Pydantic | AI 응답을 스키마로 검증하고 1회 재시도 |
+| DB | PostgreSQL 16 | 레시피·재료 사전·동의어·분석 기록 5개 테이블 |
+| AI 실행 | Ollama (Windows 직접 설치) | Docker 안 GPU 설정을 피하고, 서버 컨테이너가 `host.docker.internal`로 호출 |
+| 모델 운용 | 4비트 양자화 · 한 번에 하나만 로드 | 두 모델을 동시에 올리면 8.4GB로 6GB 초과 → 인식 → 생성 순서로 교대 |
+| 배포 | Docker Compose | 새 PC에서 빌드부터 첫 화면까지 67초 |
+
+## 아키텍처
+
+<img src="app/docs/architecture.png" alt="사용자 → 화면 → 서버 → AI → DB 다섯 레인 활동 다이어그램">
+
+**추천 흐름 요약**
+1. 비전 모델이 재료를 **영어로** 찾고, 코드가 영한 대응표로 한국어 이름을 붙인다.
+2. 사용자가 재료를 확인하는 동안, DB 후보가 모자라 보이면 텍스트 모델을 **미리 올려 둔다**.
+3. 저장된 레시피에서 일치율 50% 이상을 찾는다. 3개 이상이면 AI를 부르지 않는다.
+4. 모자라면 결과 화면을 먼저 띄우고, **모자란 수만큼만** AI가 만들어 이어서 채운다.
+
+### 화면 이동
+
+<img src="app/docs/navigation.png" alt="버튼별 화면 이동과 브라우저 기록 다이어그램">
+
+분석 흐름의 ‹ 버튼은 앞 단계로 **새로 이동**해서 휴대폰 뒤로가 진행 화면으로 돌아가지 않게 했고, 둘러보기의 ‹ 버튼은 휴대폰 뒤로와 같이 **기록을 되돌려** 고른 분류·검색어가 남게 했다.
+
+## 트러블슈팅
+
+<details open>
+<summary><b>1. 작은 비전 모델이 한국어 재료 이름을 지어낸다 — 재현율 38% → 83%</b></summary>
+
+- **문제**: 3B 비전 모델에 "재료를 한국어로" 물으니 재현율 38%. 프롬프트 예시 재료를 사진과 상관없이 베끼고, 예시를 빼면 "구이자리" 같은 없는 단어를 만들었다.
+- **원인**: 틀린 답을 하나씩 보니 **영어로 답한 사진은 거의 다 맞았다.** 보는 능력은 충분하고 한국어 이름 붙이기가 약했다.
+- **해결**: 모델은 영어로만 답하고, 영어 → 한국어는 코드(대응표 120여 개)가 맡는다. 표에 없는 이름은 "미등록"으로 따로 보여 준다.
+- **결과**: 재현율 **83%**, 응답 p50 2.1초.
+
+</details>
+
+<details>
+<summary><b>2. 추천이 40초 걸린다 — DB 우선 매칭 + 먼저 보여 주기</b></summary>
+
+- **문제**: 모든 추천을 AI가 생성해 37~44초. 목표 30초 초과.
+- **해결**:
+  - 일치율(가진 필수 재료 ÷ 필수 재료)로 저장된 레시피부터 찾고, 3개 미만일 때만 모자란 수만큼 생성.
+  - 추천 API에 `generate` 옵션을 더해 DB 결과로 화면을 먼저 띄우고(0.5초), AI 레시피는 결과 화면에서 이어서 채움.
+- **결과**: 흔한 재료는 **0.03초**, 사진 40장 중 34장이 약 3초에 첫 결과.
+
+</details>
+
+<details>
+<summary><b>3. 레시피를 20배로 늘렸더니 '딸기 + 우유 → 장어찜'</b></summary>
+
+- **문제**: 공공 레시피 992개를 더하자 필수 재료 2개짜리 레시피가 곁재료 하나만으로 일치율 50%를 넘었다.
+- **시도**: "주재료가 없으면 제외"로 막자 계란+대파 결과가 10개 → 3개로 줄었다('계란볶음밥'의 첫 재료는 밥).
+- **해결**: 일치율이 기준과 **정확히 같을 때만** 주재료를 요구하도록 좁혔다.
+- **배운 점**: 처음의 좋은 숫자(p90 11초)에 엉뚱한 결과가 섞여 있었다. 숫자보다 결과가 맞는지를 먼저 봤다.
+
+</details>
+
+<details>
+<summary><b>4. 5배 빠른 작은 모델을 쓰지 않은 이유</b></summary>
+
+- **실험**: 같은 계열 2.4B 모델을 같은 조건(요청 44개)으로 비교. 요청 시간 중앙값 31.3초 → **6.5초**.
+- **문제**: 영어가 섞인 레시피 2 → 11개, 새우 요리 3개 모두 **새우를 익히는 단계가 없음**.
+- **결정**: 7.8B 유지. 먹는 사람에게 위험한 오류는 안내 문구로 넘길 수 없다. 기다림은 '먼저 보여 주기'로 줄였다.
+
+</details>
+
+<details>
+<summary><b>5. 6GB GPU에 언어 모델 고르기 — 19/20 조리 가능</b></summary>
+
+- 7B급 후보 3개(exaone3.5 · qwen2.5 · qwen3)를 같은 재료 8세트로 비교: GPU 적재율, 속도, JSON 통과율, 사람 검토 품질.
+- exaone3.5 **19/20**, qwen3 11/20, qwen2.5 5/20(중국어 섞임).
+- GPU에 81%만 올라가 느렸던 문제는 Flash Attention + KV 캐시 8비트로 평균 39초 → 23.9초.
+
+</details>
+
+<details>
+<summary><b>6. 휴대폰에서 버튼이 안 눌린다</b></summary>
+
+- **원인**: 개발 서버가 다른 주소의 스크립트 요청을 막았고, 서버 CORS는 `localhost`만 허용.
+- **해결**: 공개용은 빌드한 운영 모드로 띄우고, 사설 IP(192.168.x.x 등)의 3000 포트만 자동 허용.
+- **결과**: PC IP가 바뀌어도 설정 변경 없이 같은 와이파이의 휴대폰에서 바로 접속.
+
+</details>
+
+## 테스트와 품질
+
+- **측정으로 결정**: 모델·프롬프트·OCR 도입 여부를 같은 테스트 사진 40장과 정답 표로 비교한 뒤 결정 (OCR은 효과 없음을 확인하고 넣지 않음).
+- **오류 코드 체계**: ERR-01~07 (형식·용량, AI 연결, 응답 형식, 시간 초과, GPU 메모리). 화면이 코드별로 할 일을 안내.
+- **자동 테스트**: pytest 86개(가짜 AI 클라이언트로 인식·추천·매칭·오류 검사) + 헤드리스 Chrome으로 모바일 화면 흐름 전체를 실제 AI와 함께 실행.
+- **문서 추적**: 요구사항·화면·API·결정에 ID(FR, SCR, API, D, ERR …)를 붙이고 코드 주석·테스트 이름에 같은 ID를 적음.
+- **개인정보**: 사진은 1280px로 줄여 저장, 30일 뒤 자동 삭제. 외부로 나가는 요청 없음.
+
+## 실행 방법
+
+```powershell
+# 1. Ollama 설치 후 모델 받기 (Windows)
+ollama pull qwen2.5vl:3b
+ollama pull exaone3.5:7.8b
+
+# 2. 앱 실행 (Docker Desktop 필요)
+git clone https://github.com/Jiwoong-im98/fridge-raid.git
+cd fridge-raid/app
+copy .env.example .env
+docker compose up -d --build
+```
+
+http://localhost:3000 에서 열고, 같은 와이파이의 휴대폰에서는 `http://<PC IP>:3000` 으로 접속한다. 필요 사양, 측정 결과, 문제 해결은 [`app/README.md`](app/README.md)에 있다.
+
+## 회고
+
+- **작은 모델은 잘하는 일과 못하는 일을 나눠 본다.** 못하는 부분(한국어 이름, 재료 목록 채우기)을 코드로 대신하니 큰 모델 없이 목표를 넘겼다.
+- **좋아 보이는 기술보다 측정.** OCR·작은 모델 모두 비교해 보고 넣지 않기로 했다.
+- **기다림은 줄이거나, 보여 준다.** 생성 시간을 더 줄일 수 없을 때 화면 흐름을 바꿔 체감 시간을 줄였다.
+- **다음 과제**: 실제 집 냉장고 사진으로 재측정, 한국어 포장 사진 OCR 재실험, AI 레시피 검수 화면.
+
+## 저장소 구성
 
 기획부터 공개까지를 단계(stage)로 나눠 진행했다. 각 단계는 앞 단계의 산출물을 입력으로 받아 문서·측정 기록·코드를 남긴다.
 
@@ -20,11 +197,15 @@ AI를 포함한 모든 처리를 내 PC 안에서 돌린다 (Next.js · FastAPI 
 | [04 백엔드](stages/04-backend-api/output/) | API-01~06, 프롬프트, JSON 검증·재시도, 오류 코드 | API 노트 |
 | [05 화면](stages/05-frontend/output/) | 화면 SCR-01~05, 새로고침 복구 | 화면 노트 |
 | [06 DB 매칭](stages/06-db-matching/output/) | 재료 사전·레시피 seed, 일치율 매칭, DB 우선 추천 | 매칭 노트 |
-| [07 공개](stages/07-release/output/) | 인수 기준 확인, 품질 재측정, README, 회고 | 인수 결과, 회고 |
-| [08 개선](stages/08-improvements/output/) | 공개 후 개선 (결과 카드에서 조리 방법 펼치기 등) | 개선 기록 |
+| [07 공개](stages/07-release/output/) | 인수 기준 확인, 품질 재측정, README, 회고 | 인수 결과, 회고, [포트폴리오 정리](stages/07-release/output/portfolio.md) |
+| [08 개선](stages/08-improvements/output/) | 공개 레시피 1,042개, 둘러보기, 먼저 보여 주기, 필터, 작은 모델 비교, 시작 화면·로고 | 개선 기록, 재측정 |
 
-진행 상황과 단계 규칙은 [`CONTEXT.md`](CONTEXT.md), 작업 요약은 [`WORKLOG.md`](WORKLOG.md)에 있다.
+| 위치 | 내용 |
+|---|---|
+| [`app/`](app/) | 실제 소스 코드 (frontend · backend · Docker Compose) |
+| [`CONTEXT.md`](CONTEXT.md) | 단계 규칙과 진행 상황 |
+| [`WORKLOG.md`](WORKLOG.md) | 작업 요약 |
 
 ## 라이선스
 
-코드와 문서는 [MIT](LICENSE). 앱이 쓰는 AI 모델 두 개는 각자의 비상업 라이선스를 따른다 (자세한 내용은 [`app/README.md`](app/README.md#사용-모델과-라이선스)).
+코드와 문서는 [MIT](LICENSE). 앱이 쓰는 AI 모델 두 개(qwen2.5vl:3b, exaone3.5:7.8b)는 각자의 비상업 라이선스를 따르며 저장소에 포함하지 않는다 ([자세히](app/README.md#사용-모델과-라이선스)).

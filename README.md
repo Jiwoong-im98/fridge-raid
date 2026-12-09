@@ -18,7 +18,7 @@ AI까지 전부 노트북 한 대(GPU 6GB) 안에서 돌린다. 유료 AI API �
 
 <img src="app/docs/demo.gif" width="300" alt="사진을 올리면 재료를 찾고 레시피를 추천하는 데모">
 
-<sub>데모·캡처 사진: “Tofu Kimchi [두부김치]” by KFoodaddict, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> (<a href="https://www.flickr.com/photos/61056459@N05/9933948566">원본</a>)</sub>
+<sub>데모·캡처 사진: 식품의약품안전처 식품안전나라 「조리식품의 레시피 DB」 '토마토오리볶음' 조리 과정 사진 (공공데이터, 이용허락범위 제한 없음)</sub>
 
 </div>
 

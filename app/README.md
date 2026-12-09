@@ -5,7 +5,7 @@ AI를 포함한 모든 처리를 **내 PC 안에서만** 돌린다. 유료 AI AP
 
 ![데모](docs/demo.gif)
 
-<sub>데모 사진: “Tofu Kimchi [두부김치]” by KFoodaddict, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([원본](https://www.flickr.com/photos/61056459@N05/9933948566))</sub>
+<sub>데모 사진: 식품의약품안전처 식품안전나라 「조리식품의 레시피 DB」 '토마토오리볶음' 조리 과정 사진 (공공데이터, 이용허락범위 제한 없음)</sub>
 
 ## 무엇을 하나
 
@@ -106,7 +106,7 @@ PC의 IP는 PowerShell `ipconfig`의 'Wi-Fi'의 IPv4 주소다. 같은 와이파
 | 이 저장소의 코드와 문서 (직접 작성한 seed 레시피·재료 사전 포함) | [MIT](../LICENSE) — 출처와 라이선스 문구를 남기면 자유롭게 쓰고 고칠 수 있다 |
 | AI 모델 (qwen2.5vl:3b, exaone3.5:7.8b) | 위 표의 각 모델 라이선스 (비상업). 저장소에 포함되지 않는다 |
 | 공공 레시피 (`db/seed/recipes_foodsafety.json`) | 공공데이터, 이용허락범위 제한 없음. 출처: 식품의약품안전처 식품안전나라 |
-| 데모 사진 (`docs/demo.gif`) | CC BY 2.0, 원저작자 KFoodaddict (맨 위 출처 표기) |
+| 데모 사진 (`docs/demo.gif`, `docs/screens/`) | 식품안전나라 공공 레시피 사진 (공공데이터, 이용허락범위 제한 없음. 맨 위 출처 표기) |
 
 ## 품질과 속도 (PRD 8.2)
 

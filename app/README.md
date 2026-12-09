@@ -18,7 +18,9 @@ AI를 포함한 모든 처리를 **내 PC 안에서만** 돌린다. 유료 AI AP
 
 ## 아키텍처
 
-![활동 다이어그램](docs/architecture.png)
+![한눈에 보는 구조](docs/architecture-overview.png)
+
+![전체 흐름 (활동 다이어그램)](docs/architecture.png)
 
 | 구성 | 기술 | 실행 위치 |
 |---|---|---|

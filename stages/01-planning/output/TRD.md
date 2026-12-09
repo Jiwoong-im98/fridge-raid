@@ -1,4 +1,4 @@
-# 냉장고 레시피 기술 요구사항 정의서 (TRD) v0.1.5
+# 냉장고 레시피 기술 요구사항 정의서 (TRD) v0.1.6
 
 > 시스템 아키텍처 · 로컬 AI 런타임(양자화) · API · 데이터 · 운영
 >
@@ -25,6 +25,7 @@ PRD의 ID(G, FR, POL, AI, NFR, API, SCR, AC, D)는 그대로 쓰고, 이 문서�
 
 | 버전 | 일자 | 변경 내용 |
 |---|---|---|
+| v0.1.6 | 2026-12-09 | 08 현행화: 2.2 구성 요소(SCR-08·09, API-08), 2.3 레시피 사진 외부 주소(D-09), 4.2 추천 두 번 부르기(TD-10) 메모, 6.2 후보 계산 규모(1,042개), 6.3 seed 동기화 방식. 활동 다이어그램(`app/docs/architecture.png`) 갱신 |
 | v0.1.5 | 2026-12-08 | 08 반영: API-08, recipes 컬럼 4개(category·cook_method·image_url·step_images, 마이그레이션 0003), seed 동기화(파일 기준, id 유지), 공공 레시피 변환(`scripts/convert_foodsafety.py`), 생성 프롬프트 generate_v3·과일·음료 제외(TD-09), API-02 `generate`·`generation_pending` 추가(TD-10, 기본값은 이전과 같음), 과일·음료만 있을 때 생성 조건(양념 축소·과일 요리), 매칭 POL-MATCH-06 |
 | v0.1.4 | 2026-12-07 | 07-release 반영: TD-07(D-08 텍스트 모델 미리 불러오기), TD-08(운영 모드 Docker와 개발용 분리), 사설 IP CORS 자동 허용, 사진 30일 자동 삭제(D-05) |
 | v0.1.3 | 2026-12-05 | 06-db-matching 반영: D-02·03·04 확정, 재료 비교 규칙(사전 ID → 뒷부분·낱말 일치), 후보 조회는 seed+검수된 AI 레시피 전체를 읽어 계산(50개 규모), 생성 실패 시 DB 결과 반환, 변경 기록 러너(`app/migrations.py`) |
@@ -71,8 +72,8 @@ PRD의 ID(G, FR, POL, AI, NFR, API, SCR, AC, D)는 그대로 쓰고, 이 문서�
 
 | 구성 요소 | 실행 위치 | 포트 | 책임 | 호출 대상 |
 |---|---|---|---|---|
-| frontend (Next.js) | Docker 컨테이너 | 3000 | SCR-01~05 렌더링, 사진 미리보기·리사이즈 전 검증, 진행 단계 표시(FR-COM-01) | backend |
-| backend (FastAPI) | Docker 컨테이너 | 8000 | API-01~07, 이미지 검증·리사이즈, 정규화·매칭, Ollama 호출·검증·재시도, 상태 기록 | db, Ollama |
+| frontend (Next.js) | Docker 컨테이너 | 3000 | SCR-01~05·08·09 렌더링, 사진 미리보기·리사이즈 전 검증, 진행 단계 표시(FR-COM-01) | backend |
+| backend (FastAPI) | Docker 컨테이너 | 8000 | API-01~06·08 (API-07은 P2), 이미지 검증·리사이즈, 정규화·매칭, Ollama 호출·검증·재시도, 상태 기록 | db, Ollama |
 | db (PostgreSQL) | Docker 컨테이너 + 볼륨 pgdata | 5432 | 레시피·재료 사전·분석·추천 저장 | - |
 | uploads 볼륨 | Docker 볼륨 (바인드 마운트 제안) | - | 리사이즈된 사진 저장 (POL-IMG-01) | - |
 | Ollama | Windows 네이티브 | 11434 | 모델 로드/언로드, 추론, JSON 스키마 출력 | GPU |
@@ -82,6 +83,7 @@ PRD의 ID(G, FR, POL, AI, NFR, API, SCR, AC, D)는 그대로 쓰고, 이 문서�
 - 브라우저는 frontend(3000)에서 화면을 받고, 데이터 요청은 backend(8000)의 /api/*로 보낸다. 화면은 FastAPI만 호출한다 (PRD 6.1).
 - backend 컨테이너는 host.docker.internal:11434로 Windows의 Ollama에 접근한다. Docker Desktop은 이 이름을 기본 제공하지만, compose에 extra_hosts: host-gateway를 명시해 Linux에서도 동작하게 한다.
 - Ollama는 기본값(127.0.0.1)으로만 열어 둔다. 컨테이너에서 접근이 안 되면 OLLAMA_HOST=0.0.0.0으로 바꾸되 Windows 방화벽에서 외부 접근은 막는다.
+- 예외: 공공 레시피 사진은 브라우저가 식품안전나라(`www.foodsafetykorea.go.kr`) 원본 주소에서 직접 불러온다 (D-09). 서버·AI는 외부로 요청하지 않는다. 인터넷이 없으면 사진 자리만 숨긴다.
 - CORS는 http://localhost:3000만 허용한다. 모바일 확인 시에는 같은 Wi-Fi의 PC IP를 .env의 CORS_ORIGINS에 추가한다.
 
 ### 2.4 기술 결정 기록
@@ -205,6 +207,8 @@ Q4_K_M 크기는 Ollama 라이브러리 표기, FP16·Q8_0은 매개변수 수 �
 
 합계 예상은 20~30초(가정)로 G-1·NFR-03(p90 30초)에 맞춘다. 03 실측으로는 DB만 쓰는 경로가 약 4~13초(모델 콜드 로드 여부에 따라), 생성 경로가 평균 약 26초·최대 약 40초다. 생성 경로는 30초를 넘을 수 있지만 60초 예산(#1) 안에는 든다. 서버는 단계별 소요 시간을 analyses.timings(JSONB)에 기록한다 (NFR-07).
 
+08부터 5~8단계는 두 번에 나눈다 (TD-10): 먼저 `generate=false`로 6·8단계만 처리해 결과 화면을 띄우고(약 0.5초), 결과가 3개 미만이면(`generation_pending`) 결과 화면이 `generate=true`로 다시 불러 7단계를 처리해 카드를 이어서 채운다. DB 결과가 0개면 재료 확인 화면에서 생성까지 기다린다. 또 4단계 뒤 DB 후보가 3개 미만으로 보이면 사용자가 재료를 확인하는 동안 텍스트 모델을 미리 올려 둔다 (D-08, TD-07).
+
 ### 4.3 상태 전이
 
 업로드완료 → 인식중 → 확인대기 → 추천중 → 추천완료. 어느 단계든 재시도 후 실패, 타임아웃, Ollama 연결 실패면 오류로 바꾸고 error_code와 failed_step을 기록한다. 오류 후 다시 시도하면 실패한 단계부터 다시 시작한다: 인식 단계 실패는 API-01 재호출, 추천 단계 실패는 저장된 confirmed_json으로 API-02 재호출 (FR-COM-02, AC-11).
@@ -247,7 +251,7 @@ Q4_K_M 크기는 Ollama 라이브러리 표기, FP16·Q8_0은 매개변수 수 �
 
 - 확정 재료 이름을 ingredients.name 또는 aliases와 비교해 ID 집합 H로 바꾼다 (AI-02). 영어 이름은 영한 대응표로 먼저 바꾼다.
 - 기본 양념 토글이 켜져 있으면 is_basic_seasoning인 재료를 모두 보유로 본다.
-- 후보는 source=seed 또는 reviewed=true인 레시피다 (D-04 확정). 레시피가 적은 동안(seed 50개)은 모두 읽어 계산하고, 수천 개가 되면 아래 SQL로 H의 재료를 포함한 레시피만 가져온다.
+- 후보는 source=seed 또는 reviewed=true인 레시피다 (D-04 확정). 레시피가 적은 동안은 모두 읽어 계산하고(08 기준 1,042개, 매칭 약 0.5초), 수천 개가 되면 아래 SQL로 H의 재료를 포함한 레시피만 가져온다.
 - 사전에 없는 이름은 공백 무시 일치, 뒷부분 일치(표고버섯 ↔ 버섯), 띄어 쓴 낱말 일치(다진 마늘 ↔ 마늘)로 비교한다. 앞부분만 같으면 다른 재료다(오이 ↔ 오이피클).
 - AI 생성이 실패해도 DB 결과가 있으면 그 결과로 응답하고 `generation_error`, `shortfall`을 담는다.
 - 레시피별 필수 재료 R(선택 재료 제외, 토글이 켜져 있으면 기본 양념 제외)에 대해 일치율 = |R ∩ H| ÷ |R|, 부족 재료 = R − H. |R| = 0인 레시피는 후보에서 제외한다 (#2).
@@ -264,7 +268,7 @@ GROUP BY r.id;
 
 ### 6.3 seed 데이터
 
-db/seed/에 ingredients.csv(재료 사전, 동의어 포함)와 recipes.json(직접 작성한 한식 가정식 50개, D-02 확정)을 두고, backend 시작 시 테이블이 비어 있으면 적재한다. 출처와 라이선스는 seed 파일 머리에 기록한다 (PRD 8.3).
+db/seed/에 ingredients.csv(재료 사전 221개, 동의어 포함), recipes.json(직접 작성한 한식 가정식 50개, D-02 확정), recipes_foodsafety.json(식품안전나라 공공 레시피 992개, 08 추가)을 둔다. backend를 시작할 때마다 파일 기준으로 DB에 없는 재료·레시피를 더하고, 같은 제목의 seed 레시피는 id를 유지한 채 내용을 맞춘다 (08부터). 출처와 라이선스는 seed 파일 머리에 기록한다 (PRD 8.3).
 
 ## 7. AI 연동 상세
 

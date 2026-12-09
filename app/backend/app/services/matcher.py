@@ -62,7 +62,7 @@ def score(recipe: Recipe, owned: Owned) -> Match | None:
 
 def candidates(db: Session) -> list[Recipe]:
     """seed 와 검수된 AI 레시피 (D-04: 검수되지 않은 AI 레시피는 재사용하지 않는다).
-    레시피 수가 작아(seed 50개) 모두 읽어 계산한다. 수천 개가 되면 TRD 6.2 의 SQL 후보 조회로 좁힌다."""
+    레시피 수가 작아(08 기준 1,042개) 모두 읽어 계산한다. 수천 개가 되면 TRD 6.2 의 SQL 후보 조회로 좁힌다."""
     stmt = (
         select(Recipe)
         .where(or_(Recipe.source == "seed", Recipe.reviewed.is_(True)))
